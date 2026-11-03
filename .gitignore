@@ -1,0 +1,16 @@
+# Raw downloaded sources (third-party, ~357 MB): re-fetch with ./run_all.sh
+corpus/*/pdf/
+corpus/*/html/
+blobs/
+inbox/
+
+# Environments and runtime files
+.venv-mineru/
+.mineru-service.lock
+logs/
+__pycache__/
+*.pyc
+
+# OS / editor junk
+.DS_Store
+~$*
