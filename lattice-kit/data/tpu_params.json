@@ -1,0 +1,17 @@
+{
+  "status": "PROVISIONAL (no tensile data in data/tensile/): datasheet E, replace with a test",
+  "E_mpa": 26.0,
+  "mooney_rivlin": {
+    "C10_mpa": 3.466666666666667,
+    "C01_mpa": 0.8666666666666667,
+    "note": "C10:C01 = 4:1 split is an assumption"
+  },
+  "neo_hookean": {
+    "C10_mpa": 4.333333333333333,
+    "mu_mpa": 8.666666666666666
+  },
+  "nu_small_strain": 0.45,
+  "E_small_strain_mpa": 26.000000000000004,
+  "strain_limit": 0.3,
+  "density_g_cm3": 1.21
+}

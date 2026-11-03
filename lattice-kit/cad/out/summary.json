@@ -1,0 +1,60 @@
+{
+  "parts": [
+    {
+      "part": "sleeve",
+      "material": "TPU",
+      "volume_mm3": 4124.1,
+      "area_mm2": 4659.8,
+      "mass_g_solid": 4.99
+    },
+    {
+      "part": "stabilizer",
+      "material": "PLA",
+      "volume_mm3": 25320.7,
+      "area_mm2": 14627.5,
+      "mass_g_solid": 31.4,
+      "mass_g_20pct_infill_est": 23.69
+    },
+    {
+      "part": "pump_topper",
+      "material": "TPU",
+      "volume_mm3": 5830.4,
+      "area_mm2": 4479.3,
+      "mass_g_solid": 7.05
+    }
+  ],
+  "checks": {
+    "sleeve": {
+      "valid": true,
+      "single_solid": true,
+      "wing_tip_r": 30.0
+    },
+    "stabilizer": {
+      "valid": true,
+      "single_solid": true
+    },
+    "pump_topper": {
+      "valid": true,
+      "single_solid": true
+    }
+  },
+  "figures": [
+    "/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/figures/cad_sleeve.png",
+    "/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/figures/cad_sleeve_closeup.png",
+    "/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/figures/cad_stabilizer.png",
+    "/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/figures/cad_pump_topper.png",
+    "/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/figures/cad_pump_topper_use.png",
+    "/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/figures/cad_sleeve_pattern.png"
+  ],
+  "sleeve_derived": {
+    "pitch_s": 3.665191429188092,
+    "p_z": 6.185709205935732,
+    "hc": 4.18485586628797,
+    "d": 2.1840025266402074,
+    "hole_gap": 2.7571276178071953,
+    "hole_w_bore": 2.8651914291880916,
+    "strut_t_outer": 1.1428571428571428,
+    "band_h": 15.000000000000002
+  },
+  "note": "TPU parts assume 100% infill (typical for flexible lattices); PLA 20% estimate = 1.2 mm skin under all surface area + 20% of the core"
+}
