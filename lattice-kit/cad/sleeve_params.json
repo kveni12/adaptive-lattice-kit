@@ -1,5 +1,7 @@
 {
   "params": {
+    "cell": "rhombic",
+    "wings": false,
     "bore_d": 14.0,
     "height": 15.0,
     "wall": 3.0,
@@ -17,23 +19,20 @@
     "rib_w": 0.8,
     "n_wings": 2
   },
+  "cell": "rhombic",
   "r_in": 7.0,
   "r_out": 10.0,
-  "r_ref": 7.0,
-  "pitch_s": 3.665191429188092,
-  "d": 2.1840025266402074,
-  "o": 0.6222895307441649,
-  "p_z": 6.185709205935732,
-  "hc": 4.18485586628797,
-  "hole_gap": 2.7571276178071953,
-  "hole_w_bore": 2.8651914291880916,
-  "hole_w_outer": 4.093130613125845,
-  "strut_t_outer": 1.1428571428571428,
-  "min_edge_deg": 49.99999999999999,
-  "z0": -4.407145397032135,
-  "z1": 10.592854602967867,
-  "band_h": 15.000000000000002,
-  "skew_tan": 0.0,
+  "r_ref": 8.5,
+  "pitch_s": 4.4505895925855405,
+  "p_z": 7.5,
+  "strut_angle_deg": 59.31460011155264,
+  "strut_len": 4.360554658573572,
+  "hole_inscribed_bore": 2.493006198781294,
+  "hole_inscribed_mid": 3.0274284532544593,
+  "foot_width": 0.9302516604956954,
+  "z0": 0.0,
+  "z1": 15.0,
+  "band_h": 15.0,
   "pad_span_deg": 30.0,
   "wing_angles_deg": [
     15.0,
@@ -41,9 +40,9 @@
   ],
   "units": "mm, deg",
   "notes": [
-    "pattern is defined at r_ref = r_in (bore); s = arc length at r_ref",
-    "cuts are radial: in-plane s-dimensions scale with r / r_ref through the wall",
-    "theta_deg = re-entrant rib angle from the hoop (s) direction",
-    "row j centred at z = j*p_z (before shear), shifted by (j%2)*pitch_s/2"
+    "rhombic: same geometry as sim/unitcell_sweep.py build_mesh(); pitch_s = C/n_theta with C = 2*pi*r_ref at MID-WALL (r_ref), p_z = H/n_z",
+    "struts of width t join each cell's 4 corners to its centre; strut_angle_deg is measured from the hoop direction",
+    "cuts: grid scales with radius but strut width stays t through the wall",
+    "band z from 0 to H; edges are the open half-diamonds (no rims)"
   ]
 }

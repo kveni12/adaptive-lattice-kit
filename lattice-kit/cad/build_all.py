@@ -1,4 +1,7 @@
-"""Build the three kit parts with defaults, check, export, render, report mass.
+"""Build the kit parts with defaults, check, export, render, report mass.
+
+Parts: liner (rhombic lattice sleeve, no wings), winged sleeve variant, strap-clamp
+handle + strap, body stabilizer, pump topper.
 
     python build_all.py
 
@@ -33,6 +36,7 @@ sys.path.insert(0, HERE)
 import sleeve as sleeve_mod                      # noqa: E402
 import stabilizer as stab_mod                    # noqa: E402
 import pump_topper as topper_mod                 # noqa: E402
+import strap_clamp as clamp_mod                   # noqa: E402
 
 OUT = os.path.join(HERE, "out")
 FIG = os.path.normpath(os.path.join(HERE, "..", "figures"))
@@ -119,23 +123,27 @@ def _edges(shape, diag):
 
 def render(wp, path, azim=40.0, elev=25.0, zoom=1.0, focus=None, size=(1400, 1050),
            color="#b9bec6", edges=True, title=None):
+    """Render one shape, or a list of (shape, colour) pairs (assembly)."""
     import pyvista as pv
     pv.OFF_SCREEN = True
-    shape = wp.val() if isinstance(wp, cq.Workplane) else wp
-    bb = shape.BoundingBox()
+    items = wp if isinstance(wp, list) else [(wp, color)]
+    shapes = [(w.val() if isinstance(w, cq.Workplane) and len(w.vals()) == 1 else
+               cq.Compound.makeCompound(w.vals()) if isinstance(w, cq.Workplane) else w, col)
+              for w, col in items]
+    bb = cq.Compound.makeCompound([sh for sh, _ in shapes]).BoundingBox()
     c = np.array([(bb.xmin + bb.xmax) / 2, (bb.ymin + bb.ymax) / 2, (bb.zmin + bb.zmax) / 2])
     diag = bb.DiagonalLength
-    mesh = _polydata(shape, diag * 3e-4)
 
     pl = pv.Plotter(off_screen=True, window_size=size, lighting="none")
     pl.set_background("#f6f6f4")
-    pl.add_mesh(mesh, color=color, smooth_shading=True, split_sharp_edges=True,
-                feature_angle=35, specular=0.35, specular_power=25, ambient=0.18,
-                diffuse=0.8, pbr=False)
-    if edges:
-        ed = _edges(shape, diag)
-        if ed is not None:
-            pl.add_mesh(ed, color="#2a2d33", line_width=1.2)
+    for shape, col in shapes:
+        pl.add_mesh(_polydata(shape, diag * 3e-4), color=col, smooth_shading=True,
+                    split_sharp_edges=True, feature_angle=35, specular=0.35, specular_power=25,
+                    ambient=0.18, diffuse=0.8, pbr=False)
+        if edges:
+            ed = _edges(shape, diag)
+            if ed is not None:
+                pl.add_mesh(ed, color="#2a2d33", line_width=1.2)
     # key light near the camera + dim fill (same idea as breprender)
     pl.add_light(pv.Light(light_type="headlight", intensity=0.75))
     pl.add_light(pv.Light(position=(c[0] - diag, c[1] - diag, c[2] + 2 * diag),
@@ -155,36 +163,60 @@ def render(wp, path, azim=40.0, elev=25.0, zoom=1.0, focus=None, size=(1400, 105
 
 
 def plot_pattern(pl_, path):
-    """Unrolled lattice pattern at the bore radius (what the FEA unit cell uses)."""
+    """Unrolled lattice pattern at r_ref (mid-wall for rhombic, as in the FEA)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.patches import Polygon, Rectangle
-    pat = sleeve_mod.pattern(pl_)
+    pr = pl_["params"]
     circ = 2 * math.pi * pl_["r_ref"]
+    if pl_["cell"] == "rhombic":
+        holes, notches = sleeve_mod.rhombic_polygons(pl_, pl_["r_ref"])
+        w, hz = pl_["pitch_s"], pl_["p_z"]
+        skel = []
+        for i in range(pr["n_theta"]):
+            for j in range(pr["n_z"]):
+                cx, cz = (i + 0.5) * w, (j + 0.5) * hz
+                for x0, z0 in ((i * w, j * hz), ((i + 1) * w, j * hz),
+                               (i * w, (j + 1) * hz), ((i + 1) * w, (j + 1) * hz)):
+                    skel.append([(x0, z0), (cx, cz)])
+        desc = (f"rhombic, n_theta={pr['n_theta']}, n_z={pr['n_z']}, t={pr['t']:g} mm, "
+                f"strut {pl_['strut_angle_deg']:.1f} deg from hoop")
+    else:
+        pat = sleeve_mod.pattern(pl_)
+        holes, notches = pat["holes"], pat["notches"]
+        skel = [poly + [poly[0]] for poly in pat["skeleton"]]
+        desc = (f"re-entrant, n_theta={pr['n_theta']}, n_z={pr['n_z']}, "
+                f"theta={pr['theta_deg']:g} deg, t={pr['t']:g} mm")
     fig, ax = plt.subplots(figsize=(10, 3.6))
     ax.add_patch(Rectangle((0, pl_["z0"]), circ, pl_["band_h"], color="#9aa3ad", zorder=0))
-    for key, col in (("holes", "white"), ("notches", "white")):
-        for poly in pat[key]:
-            for shift in (-circ, 0, circ):
-                ax.add_patch(Polygon([(s + shift, z) for s, z in poly], closed=True,
-                                     facecolor=col, edgecolor="none", zorder=1))
-    for poly in pat["skeleton"]:
-        xs = [s for s, _ in poly] + [poly[0][0]]
-        zs = [z for _, z in poly] + [poly[0][1]]
-        ax.plot(xs, zs, lw=0.5, color="#c0392b", zorder=2)
+    for poly in holes + notches:
+        for shift in (-circ, 0, circ):
+            ax.add_patch(Polygon([(s_ + shift, z) for s_, z in poly], closed=True,
+                                 facecolor="white", edgecolor="none", zorder=1))
+    for poly in skel:
+        ax.plot([q[0] for q in poly], [q[1] for q in poly], lw=0.5, color="#c0392b", zorder=2)
     ax.set_xlim(0, circ)
     ax.set_ylim(pl_["z0"] - 0.5, pl_["z1"] + 0.5)
     ax.set_aspect("equal")
-    ax.set_xlabel("s = arc length at bore (mm)")
+    ax.set_xlabel(f"s = arc length at r = {pl_['r_ref']:.1f} mm")
     ax.set_ylabel("z (mm)")
-    pr = pl_["params"]
-    ax.set_title(f"Sleeve lattice, unrolled at r = {pl_['r_ref']:.1f} mm: n_theta={pr['n_theta']}, "
-                 f"n_z={pr['n_z']}, theta={pr['theta_deg']:g} deg, t={pr['t']:g} mm "
-                 f"(red = rib centrelines)", fontsize=9)
+    ax.set_title(f"Liner lattice, unrolled: {desc} (red = strut centrelines)", fontsize=9)
     fig.tight_layout()
     fig.savefig(path, dpi=180)
     plt.close(fig)
+
+
+def wing_tip_check(s, r_w):
+    BRepTools.Clean_s(s.wrapped)
+    verts, _ = s.tessellate(0.01, 0.05)
+    r_max = max(math.hypot(v.x, v.y) for v in verts)
+    ok = abs(r_max - r_w) < 0.05
+    print(f"  [sleeve_winged] wing tip r = {r_max:.3f} mm; target r_w = {r_w}"
+          f"  {'OK' if ok else '<-- MISMATCH'}")
+    if not ok:
+        raise RuntimeError("wing tip radius mismatch")
+    return r_max
 
 
 # ----------------------------------------------------------------------
@@ -193,62 +225,67 @@ def plot_pattern(pl_, path):
 
 def main():
     t_all = time.time()
-    rows, checks = [], {}
+    rows, checks, built = [], {}, {}
 
-    # ---------------- sleeve ----------------
-    t0 = time.time()
+    def part(name, fn, material, infill=None):
+        t0 = time.time()
+        wp = fn()
+        print(f"{name} built in {time.time() - t0:.1f} s")
+        s_ = check(name, wp)
+        checks[name] = dict(valid=True, single_solid=True)
+        export(name, wp)
+        rows.append(mass_report(name, s_, material, infill=infill))
+        built[name] = wp
+        return wp, s_
+
+    # ---------------- liner (kit default: rhombic, no wings) ----------------
     sp = sleeve_mod.SleeveParams()
     pl_ = sleeve_mod.plan(sp)
-    sl = sleeve_mod.build(sp)
-    print(f"sleeve built in {time.time() - t0:.1f} s")
-    s = check("sleeve", sl)
-    # wing tip radius: farthest point of the solid from the Z axis
-    BRepTools.Clean_s(s.wrapped)
-    verts, _ = s.tessellate(0.01, 0.05)
-    r_max = max(math.hypot(v.x, v.y) for v in verts)
-    bb = s.BoundingBox()
-    r_bb = max(abs(bb.xmin), abs(bb.xmax), abs(bb.ymin), abs(bb.ymax))
-    tip_ok = abs(r_max - sp.r_w) < 0.05
-    print(f"  [sleeve] wing tip r = {r_max:.3f} mm (bbox {r_bb:.3f}); target r_w = {sp.r_w}"
-          f"  {'OK' if tip_ok else '<-- MISMATCH'}")
-    if not tip_ok:
-        raise RuntimeError("wing tip radius mismatch")
-    checks["sleeve"] = dict(valid=True, single_solid=True, wing_tip_r=round(r_max, 3))
     for n in pl_["notes"]:
         print(f"  note: {n}")
-    export("sleeve", sl)
-    rows.append(mass_report("sleeve", s, "TPU"))
+    liner, _ = part("liner", lambda: sleeve_mod.build(sp), "TPU")
     sleeve_mod.write_params(os.path.join(HERE, "sleeve_params.json"), sp)
 
-    # ---------------- stabilizer ----------------
-    t0 = time.time()
-    st = stab_mod.build()
-    print(f"stabilizer built in {time.time() - t0:.1f} s")
-    s2 = check("stabilizer", st)
-    checks["stabilizer"] = dict(valid=True, single_solid=True)
-    export("stabilizer", st)
-    rows.append(mass_report("stabilizer", s2, "PLA", infill=0.20))
+    # winged sleeve: still buildable (stand-alone use without the strap)
+    sw, s_w = part("sleeve_winged", lambda: sleeve_mod.build(sp, wings=True), "TPU")
+    checks["sleeve_winged"]["wing_tip_r"] = round(wing_tip_check(s_w, sp.r_w), 3)
 
-    # ---------------- pump topper ----------------
-    t0 = time.time()
-    tp = topper_mod.build()
-    print(f"pump_topper built in {time.time() - t0:.1f} s")
-    s3 = check("pump_topper", tp)
-    checks["pump_topper"] = dict(valid=True, single_solid=True)
-    export("pump_topper", tp)
-    rows.append(mass_report("pump_topper", s3, "TPU"))
+    # ---------------- strap clamp ----------------
+    cp = clamp_mod.ClampParams()
+    cpl = clamp_mod.plan(cp)
+    handle, _ = part("handle", lambda: clamp_mod.build_handle(cp), "PLA", infill=0.20)
+    strap, _ = part("strap", lambda: clamp_mod.build_strap(cp), "TPU")
+
+    # ---------------- stabilizer, pump topper ----------------
+    st, _ = part("stabilizer", stab_mod.build, "PLA", infill=0.20)
+    tp, _ = part("pump_topper", topper_mod.build, "TPU")
 
     # ---------------- renders ----------------
     t0 = time.time()
     figs = []
-    figs.append(render(sl, os.path.join(FIG, "cad_sleeve.png"), azim=-60, elev=32, zoom=0.95,
-                       title="Lattice sleeve (TPU), r_w = 30 mm"))
-    # close-up on the lattice, looking at the band between the wings
-    phi = math.radians(90 + 180 / sp.n_theta)
+    figs.append(render(liner, os.path.join(FIG, "cad_liner.png"), azim=-60, elev=30, zoom=1.0,
+                       title="Lattice liner (TPU), rhombic cell, bore 14 mm"))
     rf = pl_["r_out"]
-    focus = (rf * math.cos(phi), rf * math.sin(phi), (pl_["z0"] + pl_["z1"]) / 2)
-    figs.append(render(sl, os.path.join(FIG, "cad_sleeve_closeup.png"), azim=90, elev=12,
-                       zoom=3.2, focus=focus, title="Sleeve lattice close-up"))
+    figs.append(render(liner, os.path.join(FIG, "cad_liner_closeup.png"), azim=0, elev=10,
+                       zoom=2.2, focus=(rf, 0, pl_["band_h"] / 2), title="Liner lattice close-up"))
+    figs.append(render(sw, os.path.join(FIG, "cad_sleeve.png"), azim=-60, elev=32, zoom=0.95,
+                       title="Winged sleeve variant (TPU), r_w = 30 mm"))
+    figs.append(render(handle, os.path.join(FIG, "cad_handle.png"), azim=-55, elev=35,
+                       title=f"Strap-clamp handle (PLA), L = {cp.L_handle:g} mm, print orientation"))
+    figs.append(render(strap, os.path.join(FIG, "cad_strap.png"), azim=-70, elev=40, zoom=1.0,
+                       title=f"Strap (TPU), {cp.strap_w:g} x {cp.strap_t:g} mm, "
+                             f"{cpl['strap_len']:.0f} mm long, print flat"))
+    # assembly: liner shown stretched to the 20 mm dummy cap (display only)
+    cap_d = 20.0
+    liner_fit = sleeve_mod.build(sp, bore_d=cap_d)
+    asm = clamp_mod.assembly(cp, cap_d=cap_d, liner=liner_fit)
+    cols = {"handle": "#d9a441", "strap": "#3f6fb5", "liner": "#7fb07a", "cap": "#c9c9cf"}
+    figs.append(render([(w, cols[n]) for n, w in asm], os.path.join(FIG, "cad_assembly.png"),
+                       azim=-120, elev=40, zoom=1.0,
+                       title="Assembly: handle + strap + liner on a 20 mm dummy cap"))
+    figs.append(render([(w, cols[n]) for n, w in asm], os.path.join(FIG, "cad_assembly_top.png"),
+                       azim=-90, elev=89, zoom=1.0,
+                       title="Assembly, top view (push the grip toward +Y = counter-clockwise to open)"))
     figs.append(render(st, os.path.join(FIG, "cad_stabilizer.png"), azim=-60, elev=30,
                        title="Body stabilizer (PLA), body_d = 35 mm"))
     figs.append(render(tp, os.path.join(FIG, "cad_pump_topper.png"), azim=40, elev=30,
@@ -256,27 +293,32 @@ def main():
     tp_use = tp.rotate((0, 0, 0), (1, 0, 0), 180)
     figs.append(render(tp_use, os.path.join(FIG, "cad_pump_topper_use.png"), azim=40, elev=-25,
                        title="Pump topper, use orientation (from below)"))
-    pat_png = os.path.join(FIG, "cad_sleeve_pattern.png")
+    pat_png = os.path.join(FIG, "cad_liner_pattern.png")
     plot_pattern(pl_, pat_png)
     figs.append(pat_png)
     print(f"renders done in {time.time() - t0:.1f} s")
 
     # ---------------- report ----------------
-    print("\npart          material  volume (mm^3)   mass solid (g)   mass 20% infill est (g)")
+    print("\npart            material  volume (mm^3)   mass solid (g)   mass 20% infill est (g)")
     for r in rows:
         inf = r.get("mass_g_20pct_infill_est")
-        print(f"  {r['part']:12s} {r['material']:5s}  {r['volume_mm3']:12.1f}   {r['mass_g_solid']:12.2f}"
+        print(f"  {r['part']:14s} {r['material']:5s}  {r['volume_mm3']:12.1f}   {r['mass_g_solid']:12.2f}"
               f"   {'' if inf is None else f'{inf:12.2f}'}")
-    tot = sum(r.get("mass_g_20pct_infill_est", r["mass_g_solid"]) for r in rows)
-    print(f"  kit total (TPU solid, PLA at 20%): {tot:.1f} g")
+    kit = [r for r in rows if r["part"] != "sleeve_winged"]
+    tot = sum(r.get("mass_g_20pct_infill_est", r["mass_g_solid"]) for r in kit)
+    print(f"  kit total (liner, strap, handle, stabilizer, topper; TPU solid, PLA at 20%): {tot:.1f} g")
+    print(f"\nstrap clamp: lever from cap axis {cpl['lever_from_cap_axis']} mm, "
+          f"wrap {cpl['wrap_deg']} deg, self-tightening {cpl['tighten_mm_per_rad']} mm/rad, "
+          f"{len(cpl['holes'])} holes")
     with open(os.path.join(OUT, "summary.json"), "w") as f:
-        json.dump(dict(parts=rows, checks=checks, figures=figs,
-                       sleeve_derived={k: pl_[k] for k in
-                                       ("pitch_s", "p_z", "hc", "d", "hole_gap", "hole_w_bore",
-                                        "strut_t_outer", "band_h")},
-                       note=("TPU parts assume 100% infill (typical for flexible lattices); "
+        json.dump(dict(parts=rows, kit_total_g=round(tot, 1), checks=checks, figures=figs,
+                       liner_derived={k: v for k, v in pl_.items() if isinstance(v, float)},
+                       clamp={k: cpl[k] for k in ("lever_from_cap_axis", "wrap_deg",
+                                                  "tighten_mm_per_rad", "path_len", "strap_len",
+                                                  "holes")},
+                       note=("TPU parts assume 100% infill (typical for flexible parts); "
                              "PLA 20% estimate = 1.2 mm skin under all surface area + 20% of the core")),
-                  f, indent=2)
+                  f, indent=2, default=float)
     print("\nfigures:")
     for p in figs:
         print("  " + p)

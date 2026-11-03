@@ -72,3 +72,6 @@ New work goes in **`accessible-cosmetic-packaging/lattice-kit/`** (cad/, sim/, d
 - Every target in §6 has a measured pass/fail in the final table
 
 After approval: save this plan as `accessible-cosmetic-packaging/proposal/PROJECT_PLAN.md` and run step 0.
+
+## Update 2026-11-03: clamp decision
+Phases 1–6 are done (see `lattice-kit/FINDINGS.md`). The tier-1 FEA showed a passive stretch sleeve can't both grip a 15 mm cap and fit a 35 mm one, so the kit now uses a **self-tightening strap clamp** (strap-wrench handle + TPU strap) over a rhombic lattice liner. Phase 7 becomes: strap + liner on a rigid cap with friction, rotate the handle until slip.

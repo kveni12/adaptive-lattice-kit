@@ -59,19 +59,23 @@ class SleeveDesignError(ValueError):
 
 @dataclass
 class SleeveParams:
+    cell: str = "rhombic"      # "rhombic" (default, matches sim/unitcell_sweep.py) or "reentrant"
+    wings: bool = False        # False = plain liner for the strap clamp; True = winged sleeve
     bore_d: float = 14.0       # rest inner bore (wall surface, ribs excluded)
     height: float = 15.0       # band height
     wall: float = 3.0          # radial wall thickness
-    t: float = 0.8             # strut thickness at the bore (min), >= 0.8
+    t: float = 0.8             # strut thickness, >= 0.8 (rhombic: constant through the wall;
+                               #   reentrant: value at the bore, thicker outside)
     n_theta: int = 12          # cells around the circumference (even keeps wings symmetric)
     n_z: int = 2               # cell rows
-    theta_deg: float = 50.0    # re-entrant rib angle from horizontal (>= 45 for no supports)
-    skew_deg: float = 0.0      # chiral shear of the whole pattern (0 = achiral)
+    theta_deg: float = 50.0    # reentrant only: rib angle from horizontal (>= 45 for no supports)
+                               #   (rhombic strut angle is set by the grid: atan(H/n_z / pitch))
+    skew_deg: float = 0.0      # reentrant only: chiral shear of the whole pattern (0 = achiral)
     r_w: float = 30.0          # wing tip radius from the axis
     wing_w: float = 5.0        # wing tangential thickness
     pad_t: float = 2.0         # radial thickness of the solid pad under each wing
     pad_cells: float = 1.0     # pad arc width in cell pitches
-    bore_ribs: bool = True     # small axial grip ribs on the bore
+    bore_ribs: bool = True     # reentrant only: small axial grip ribs on the bore
     rib_h: float = 0.5         # rib protrusion into the bore
     rib_w: float = 0.8         # rib width (tangential)
     n_wings: int = 2
@@ -93,6 +97,14 @@ def plan(p: SleeveParams = None, **kw):
 
     if p.t < MIN_STRUT:
         raise SleeveDesignError(f"strut t={p.t} < {MIN_STRUT} mm (0.4 mm nozzle needs 2 lines)")
+    if p.wings:
+        tip_r = p.wing_w / 2
+        if p.r_w - tip_r <= p.bore_d / 2 + p.wall + p.pad_t:
+            raise SleeveDesignError("r_w too small for the wing to clear the pad")
+    if p.cell == "rhombic":
+        return _plan_rhombic(p, notes)
+    if p.cell != "reentrant":
+        raise SleeveDesignError(f"unknown cell type {p.cell!r} (use 'rhombic' or 'reentrant')")
     if p.theta_deg < 90 - MAX_OVERHANG:
         raise SleeveDesignError(
             f"theta={p.theta_deg} deg: the downward-facing inclined ribs would overhang "
@@ -128,14 +140,10 @@ def plan(p: SleeveParams = None, **kw):
         raise SleeveDesignError(
             f"skew={p.skew_deg} deg makes an inclined rib only {min_edge_deg:.1f} deg from horizontal")
 
-    tip_r = p.wing_w / 2
-    if p.r_w - tip_r <= r_out + p.pad_t:
-        raise SleeveDesignError("r_w too small for the wing to clear the pad")
-
     z0 = -hc - o + FOOT                      # band bottom, row 0 centred at z = 0
     z1 = (p.n_z - 1) * p_z + hc + o - FOOT   # band top
     return dict(
-        params=asdict(p), notes=notes,
+        params=asdict(p), notes=notes, cell="reentrant",
         r_in=r_in, r_out=r_out, r_ref=r_ref, pitch_s=P, d=d, o=o, p_z=p_z, hc=hc,
         hole_gap=hole_gap, hole_w_bore=hole_w, hole_w_outer=hole_w * r_out / r_in,
         strut_t_outer=p.t * r_out / r_in, min_edge_deg=min_edge_deg,
@@ -145,8 +153,104 @@ def plan(p: SleeveParams = None, **kw):
     )
 
 
+def _plan_rhombic(p, notes):
+    """Rhombic lattice, same geometry as sim/unitcell_sweep.py build_mesh():
+    grid vertices (i*w, j*hz) plus cell centres ((i+.5)w, (j+.5)hz), a strut of
+    width t from each cell corner to its centre, w = C/n_theta with C taken at
+    MID-WALL, hz = H/n_z, no hoop members, no rims."""
+    r_in = p.bore_d / 2
+    r_out = r_in + p.wall
+    r_ref = r_in + p.wall / 2                    # mid-wall, as in the FEA
+    w = 2 * math.pi * r_ref / p.n_theta
+    hz = p.height / p.n_z
+    a = math.atan2(hz, w)                        # strut angle from the hoop direction
+    if math.degrees(a) < 90 - MAX_OVERHANG:
+        raise SleeveDesignError(
+            f"strut angle {math.degrees(a):.1f} deg from horizontal < {90 - MAX_OVERHANG:g}: "
+            f"the diamond tops would overhang. Use fewer rows (n_z) or more cells (n_theta).")
+    # clear opening: inscribed circle of the offset diamond, worst at the bore
+    def inscribed(R):
+        A, B = (w * R / r_ref) / 2, hz / 2
+        return 2 * (A * B / math.hypot(A, B) - p.t / 2)
+    hole_bore, hole_mid = inscribed(r_in), inscribed(r_ref)
+    if hole_bore < MIN_HOLE:
+        raise SleeveDesignError(
+            f"diamonds too small at the bore: inscribed opening {hole_bore:.2f} mm < {MIN_HOLE} "
+            f"(reduce t or n_theta / n_z)")
+    if p.skew_deg:
+        notes.append("skew_deg is ignored for the rhombic cell")
+    foot = 2 * (p.t / 2) / math.sin(a)           # width of each V-foot on the bed (at mid-wall)
+    return dict(
+        params=asdict(p), notes=notes, cell="rhombic",
+        r_in=r_in, r_out=r_out, r_ref=r_ref, pitch_s=w, p_z=hz,
+        strut_angle_deg=math.degrees(a), strut_len=math.hypot(w / 2, hz / 2),
+        hole_inscribed_bore=hole_bore, hole_inscribed_mid=hole_mid,
+        foot_width=foot, z0=0.0, z1=p.height, band_h=p.height,
+        pad_span_deg=360.0 / p.n_theta * p.pad_cells,
+        wing_angles_deg=[180.0 / p.n_theta + k * 360.0 / p.n_wings for k in range(p.n_wings)],
+    )
+
+
+def rhombic_polygons(pl, R):
+    """Cut polygons of the rhombic lattice at radius R, in (s_R, z) with s_R = arc length at R.
+
+    The grid is scaled with R but the strut width t is kept constant, so the
+    struts have the same width t through the whole wall (as in the 2D FEA).
+    Returns (holes, notches) with a fixed order, so R1/R2 lists pair up.
+    """
+    pr = pl["params"]
+    n_t, n_z, t, H = pr["n_theta"], pr["n_z"], pr["t"], pl["band_h"]
+    w = pl["pitch_s"] * R / pl["r_ref"]
+    hz = pl["p_z"]
+    A, B = w / 2, hz / 2
+    r_d = A * B / math.hypot(A, B)
+    k = (r_d - t / 2) / r_d
+    a = math.atan2(hz, w)
+    o = (t / 2) / math.cos(a)                    # vertical offset of a strut face
+    ta = math.tan(a)
+    holes, notches = [], []
+
+    def diamond(cx, cz):
+        return [(cx, cz - k * B), (cx + k * A, cz), (cx, cz + k * B), (cx - k * A, cz)]
+
+    for i in range(n_t):
+        for j in range(n_z):                     # diamonds centred on the grid's vertical lines
+            holes.append(diamond(i * w, (j + 0.5) * hz))
+        for j in range(1, n_z):                  # diamonds centred on interior horizontal lines
+            holes.append(diamond((i + 0.5) * w, j * hz))
+    zb = -0.5 * o                                # tools stop above where neighbours would meet
+    for i in range(n_t):
+        xc = (i + 0.5) * w
+        dx = (zb + o) / ta
+        notches.append([(i * w + dx, zb), ((i + 1) * w - dx, zb), (xc, hz / 2 - o)])
+        notches.append([(xc, H - hz / 2 + o), ((i + 1) * w - dx, H - zb), (i * w + dx, H - zb)])
+    return holes, notches
+
+
+def _loft_pair(poly1, poly2, R1, R2):
+    """Ruled loft between two (s_R, z) polygons given at radii R1 and R2 (s = arc length at R)."""
+    phi0 = sum(s for s, _ in poly1) / len(poly1) / R1
+    u = cq.Vector(math.cos(phi0), math.sin(phi0), 0)
+    v = cq.Vector(-math.sin(phi0), math.cos(phi0), 0)
+    wires = []
+    for poly, R in ((poly1, R1), (poly2, R2)):
+        pts = [u * R + v * (R * math.tan(s / R - phi0)) + cq.Vector(0, 0, z) for s, z in poly]
+        wires.append(cq.Wire.makePolygon(pts, close=True))
+    return cq.Solid.makeLoft(wires, ruled=True)
+
+
+def build_band_rhombic(pl):
+    r_in, r_out, H = pl["r_in"], pl["r_out"], pl["band_h"]
+    R1, R2 = r_in - 0.6, r_out + 0.6
+    h1, n1 = rhombic_polygons(pl, R1)
+    h2, n2 = rhombic_polygons(pl, R2)
+    tools = [_loft_pair(a, b, R1, R2) for a, b in zip(h1 + n1, h2 + n2)]
+    tube = cq.Workplane("XY").circle(r_out).circle(r_in).extrude(H)
+    return tube.cut(cq.Workplane().add(cq.Compound.makeCompound(tools)))
+
+
 # ----------------------------------------------------------------------
-# 2D pattern in the unrolled (s, z) plane at r_ref
+# 2D pattern (re-entrant) in the unrolled (s, z) plane at r_ref
 # ----------------------------------------------------------------------
 
 def _line_isect(p1, d1, p2, d2):
@@ -295,9 +399,11 @@ def build_wings(pl):
 
 
 def build(params: SleeveParams = None, **kw):
-    """Full sleeve: lattice band + pads + wings, as one solid."""
+    """Lattice band (liner), plus pads + wings when wings=True, as one solid."""
     pl = plan(params, **kw)
-    band = build_band(pl)
+    band = build_band_rhombic(pl) if pl.get("cell") == "rhombic" else build_band(pl)
+    if not pl["params"]["wings"]:
+        return band.clean()
     return band.union(build_wings(pl)).clean()
 
 
@@ -306,12 +412,23 @@ def write_params(path, params: SleeveParams = None):
     pl = plan(params)
     out = {k: v for k, v in pl.items() if k != "notes"}
     out["units"] = "mm, deg"
-    out["notes"] = pl["notes"] + [
-        "pattern is defined at r_ref = r_in (bore); s = arc length at r_ref",
-        "cuts are radial: in-plane s-dimensions scale with r / r_ref through the wall",
-        "theta_deg = re-entrant rib angle from the hoop (s) direction",
-        "row j centred at z = j*p_z (before shear), shifted by (j%2)*pitch_s/2",
-    ]
+    if pl["cell"] == "rhombic":
+        extra = [
+            "rhombic: same geometry as sim/unitcell_sweep.py build_mesh(); pitch_s = C/n_theta "
+            "with C = 2*pi*r_ref at MID-WALL (r_ref), p_z = H/n_z",
+            "struts of width t join each cell's 4 corners to its centre; strut_angle_deg is "
+            "measured from the hoop direction",
+            "cuts: grid scales with radius but strut width stays t through the wall",
+            "band z from 0 to H; edges are the open half-diamonds (no rims)",
+        ]
+    else:
+        extra = [
+            "reentrant: pattern defined at r_ref = r_in (bore); s = arc length at r_ref",
+            "cuts are radial: in-plane s-dimensions scale with r / r_ref through the wall",
+            "theta_deg = re-entrant rib angle from the hoop (s) direction",
+            "row j centred at z = j*p_z (before shear), shifted by (j%2)*pitch_s/2",
+        ]
+    out["notes"] = pl["notes"] + extra
     with open(path, "w") as f:
         json.dump(out, f, indent=2)
     return out
@@ -321,8 +438,9 @@ if __name__ == "__main__":
     import time
     t0 = time.time()
     pl = plan()
-    for k in ("pitch_s", "p_z", "hc", "d", "hole_gap", "hole_w_bore", "band_h"):
-        print(f"  {k:12s} {pl[k]:.3f}")
+    for k, v in pl.items():
+        if isinstance(v, float):
+            print(f"  {k:20s} {v:.3f}")
     m = build()
     s = m.val()
     print(f"sleeve: valid={s.isValid()} solids={len(m.solids().vals())} "
