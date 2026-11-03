@@ -17,7 +17,7 @@ The kit's torque path is now a **strap-wrench clamp** with the lattice sleeve as
 
 ```bash
 cd lattice-kit/cad
-../../../fenicsx-sim/env/bin/python build_all.py        # about 1.5–4 min, mostly rendering
+../../../fenicsx-sim/env/bin/python build_all.py        # a few minutes, mostly rendering
 ../../../fenicsx-sim/env/bin/python strap_clamp.py      # layout numbers + handle/strap checks
 ../../../fenicsx-sim/env/bin/python sleeve.py           # liner only
 ```
@@ -68,31 +68,44 @@ The handle prints on its flat side; its 21 mm thickness is the Z axis when print
 
 | Feature | Detail |
 |---|---|
-| **V-jaw** | Half-angle 55°, 16 mm flanks. It bears directly on the liner. Any cap from 15 to 35 mm (+ 2 × 3 mm liner) seats in the V at two contact lines. The cap's centre moves along X with size, so the lever from the cap axis is **47.0 / 50.0 / 59.2 mm** for 15 / 20 / 35 mm caps at `L_handle = 50`. |
-| **Grip end** | A 22 mm diameter paddle centred at `L_handle`. Valid range is 30–70; all of them build. |
-| **Anchor (fixed end)** | A T-bar pocket open at the top, behind a slot in the head's +Y front face just above the jaw tip. The strap's T-bar drops in from above and cannot pull out through the slot. |
-| **Free end** | The strap rides over the −Y jaw tip onto the straight lower face of the head. There, 2 blade pegs (2.2 × 8 mm, pointed 45° top and bottom, 8 mm apart) engage 2 of its holes. The tail tucks through a slot (tunnel) in the beam with a 45° peaked roof, which keeps the strap on the pegs. |
+| **V-jaw** | Half-angle 55°, 18 mm flanks. The +Y flank presses the strap onto the liner; the −Y flank bears on the liner directly. Caps from 15 to 35 mm (+ 2 × 3 mm liner) all seat in the V. The cap centre moves along X with size, so the lever from the cap axis is **67.0 / 70.0 / 79.2 mm** for 15 / 20 / 35 mm caps at `L_handle = 70`. |
+| **Grip end** | A 22 mm diameter paddle centred at `L_handle`. Default 70; the valid range 30–70 all builds. |
+| **Beam** | 16 mm deep in the push direction, 21 mm thick. At the 25 N design push (`F_design`), bending stress is **1.0 MPa** at the beam root and **5.1 MPa** at the tail tunnel, where only the floor and roof of the section are left. |
+| **Anchor (fixed end)** | A slot cut into the V apex (open at the top), with a T-bar pocket behind it. The strap leaves the apex and runs out along the +Y flank onto the liner. |
+| **Free end** | The strap comes off the bottom of the cap, rides over the −Y jaw tip, and lies along the head's straight lower face. There, 2 blade pegs (2.2 × 8 mm, pointed 45° top and bottom, 8 mm apart) engage 2 of its holes. The tail tucks through a slot (tunnel) in the beam with a 45° peaked roof. |
 | **Opening action** | Push the grip toward +Y (counter-clockwise from above). |
 
 ### Strap (TPU)
 
-The strap prints flat: 15 × 2 mm, 135 mm long.
+The strap prints flat: 15 × 2.5 mm, 155 mm long.
 
 - **T-bar end:** a 5 mm bar with a 45° roof, for the anchor.
-- **Adjustment holes:** 20 stadium-shaped holes (2.6 × 8.6 mm) at 4 mm pitch, covering 15–35 mm caps (+ liner), so the tightest usable fit is within half a pitch.
+- **Adjustment holes:** 21 stadium-shaped holes (2.6 × 8.6 mm) at 4 mm pitch, covering 15–35 mm caps (+ liner). The web between holes is 1.4 mm, and two pegs share the load.
+
+### Wrap angle
+
+Because the anchor leaves from the V apex, the strap covers the +Y flank side of the cap as well as the far side. Wrap angle against cap diameter (`plan()["wrap_table_deg"]`):
+
+| Cap (mm) | 15 | 18 | 20 | 22 | 24 | 28 | 30 | 32 | 35 |
+|---|---|---|---|---|---|---|---|---|---|
+| Wrap (°) | 204.5 | 216.2 | 223.4 | 230.2 | 236.6 | 247.8 | 252.7 | 257.2 | 263.1 |
+
+Before this change the wrap was 126 / 168 / 259° at 15 / 20 / 35 mm.
 
 ### Geometric assumptions (checked in `plan()`)
 
-**Self-tightening.** When the grip is pushed, the handle pivots about the **+Y jaw contact**. The −Y leg's attachment then moves away from the cap faster than the +Y anchor moves toward it. `plan()` computes the net rate and refuses layouts where it is ≤ 0. Defaults: **+9.7 / +12.9 / +13.7 mm of strap per radian** of handle rotation for 15 / 20 / 35 mm caps. Any slack is taken up within a few degrees of handle swing.
+**Self-tightening.** When the grip is pushed, the handle pivots about the **+Y jaw contact**. The strap attachments (apex and −Y jaw tip) then pull the loop open. `plan()` refuses any layout where this rate is ≤ 0 for a cap in the table. Defaults: **+22.4 / +24.6 / +24.4 mm of strap per radian** at 15 / 20 / 35 mm.
 
-**Wrap angle.** The wrap is short for small caps: **126° / 168° / 259°** for 15 / 20 / 35 mm, because both attachments sit close to the jaw. It still self-tightens (see above), but the capstan gain on small caps is modest. If small caps slip, move the anchor further back along +Y.
+If the handle instead pivoted on the −Y contact, the rate would be +3.1 at 15 mm and negative from 20 mm up (−0.8 at 20 mm, −12.0 at 35 mm). `plan()` reports this as `tighten_if_pivot_on_minus_y`. A bench test should confirm which contact carries the load.
 
-**Strap length.** Path lengths assume a taut strap following straight tangents and the wrap arc, with the strap centreline at the liner radius + 1 mm. For 35 mm caps the jaw tip lies inside the strap's wrap radius, so the strap is assumed to leave the liner at the tip. Hole positions are therefore ±2 mm approximate; TPU stretch takes up the rest.
+**Seating.** The V seats the cap on the mean radius, R_liner + strap_t / 2, because one flank presses the strap and the other presses the liner.
 
-**Strength.**
+**Strap length.** Path lengths assume a taut strap following straight tangents and the wrap arc, with the strap centreline at the liner radius + t/2. Hole positions are therefore ±2 mm approximate; TPU stretch takes up the rest.
+
+**Strength (estimates).**
 - Blade pegs: about 10 MPa in PLA at 30 N each.
-- Beam section at the tail slot: about 5–10 MPa at a 20–40 N push for `L_handle = 50`, and about 18 MPa at 40 N for `L_handle = 70`.
-- Strap: the web between holes is 1.4 mm (TPU). Two pegs share the load.
+- Beam: see the table above.
+- Strap: thickness is now 2.5 mm for margin (it was up to 7.8 MPa against an 8 MPa limit at 2 mm).
 
 ## Stabilizer (PLA)
 

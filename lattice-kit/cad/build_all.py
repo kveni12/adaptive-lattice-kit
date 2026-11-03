@@ -308,13 +308,15 @@ def main():
     tot = sum(r.get("mass_g_20pct_infill_est", r["mass_g_solid"]) for r in kit)
     print(f"  kit total (liner, strap, handle, stabilizer, topper; TPU solid, PLA at 20%): {tot:.1f} g")
     print(f"\nstrap clamp: lever from cap axis {cpl['lever_from_cap_axis']} mm, "
-          f"wrap {cpl['wrap_deg']} deg, self-tightening {cpl['tighten_mm_per_rad']} mm/rad, "
-          f"{len(cpl['holes'])} holes")
+          f"wrap {cpl['wrap_table_deg']} deg, self-tightening {cpl['tighten_mm_per_rad']} mm/rad, "
+          f"beam stress {cpl['beam_stress_mpa']} MPa, {len(cpl['holes'])} holes")
     with open(os.path.join(OUT, "summary.json"), "w") as f:
         json.dump(dict(parts=rows, kit_total_g=round(tot, 1), checks=checks, figures=figs,
                        liner_derived={k: v for k, v in pl_.items() if isinstance(v, float)},
-                       clamp={k: cpl[k] for k in ("lever_from_cap_axis", "wrap_deg",
-                                                  "tighten_mm_per_rad", "path_len", "strap_len",
+                       clamp={k: cpl[k] for k in ("lever_from_cap_axis", "wrap_table_deg",
+                                                  "tighten_mm_per_rad",
+                                                  "tighten_if_pivot_on_minus_y",
+                                                  "beam_stress_mpa", "path_len", "strap_len",
                                                   "holes")},
                        note=("TPU parts assume 100% infill (typical for flexible parts); "
                              "PLA 20% estimate = 1.2 mm skin under all surface area + 20% of the core")),

@@ -46,7 +46,7 @@ import cadquery as cq
 
 @dataclass
 class ClampParams:
-    L_handle: float = 50.0     # grip-end centre to reference cap axis (30-70)
+    L_handle: float = 70.0     # grip-end centre to reference cap axis (30-70)
     ref_cap_d: float = 20.0    # cap the handle is laid out around
     cap_min: float = 15.0      # strap hole range covers caps cap_min..cap_max
     cap_max: float = 35.0
@@ -54,9 +54,10 @@ class ClampParams:
     # handle
     handle_t: float = 21.0     # handle thickness (Z when printing) = strap_w + 6
     beta_deg: float = 55.0     # V-jaw half-angle (flank to symmetry axis)
-    flank_len: float = 16.0    # jaw flank length (fits R up to flank_len*tan(beta))
-    head_back: float = 10.0    # head height beyond the jaw tips on the +Y side
-    beam_w: float = 12.0       # beam width (Y)
+    flank_len: float = 18.0    # jaw flank length (contact for cap_max + liner + strap must fit)
+    head_back: float = 3.0     # head height beyond the +Y jaw tip
+    beam_w: float = 16.0       # beam depth in the push direction (Y)
+    F_design: float = 25.0     # design push at the grip (N), for the beam stress estimate
     grip_d: float = 22.0       # grip paddle diameter (>= 15)
     peg_s: float = 5.0         # first peg, distance from the -Y jaw tip along the head face
     peg_w: float = 2.2         # blade peg thickness along the strap
@@ -65,7 +66,7 @@ class ClampParams:
     corner_r: float = 1.5      # vertical edge rounding
     # strap
     strap_w: float = 15.0
-    strap_t: float = 2.0
+    strap_t: float = 2.5
     hole_pitch: float = 4.0
     hole_w: float = 2.6        # hole length along the strap (peg_w + 0.4)
     hole_h: float = 8.6        # hole length across the strap (peg_h + 0.6)
@@ -108,25 +109,25 @@ def plan(params: ClampParams = None, **kw):
     if p.handle_t < p.strap_w + 5.0:
         raise ValueError("handle_t must be >= strap_w + 5 (tunnel needs a floor and a roof)")
     b = math.radians(p.beta_deg)
-    R_ref = p.ref_cap_d / 2 + p.liner_wall
-    R_max = p.cap_max / 2 + p.liner_wall
-    if p.flank_len < R_max / math.tan(b) + 1.0:
+    st = p.strap_t
+    # the +Y flank bears on the strap, the -Y flank on the liner: seat on the mean radius
+    R_eff = lambda d: d / 2 + p.liner_wall + st / 2
+    if p.flank_len < (p.cap_max / 2 + p.liner_wall + st) / math.tan(b) + 1.0:
         raise ValueError("jaw flanks too short for cap_max")
 
-    x_apex = R_ref / math.sin(b)                     # V apex, cap axis at origin for ref cap
+    x_apex = R_eff(p.ref_cap_d) / math.sin(b)        # V apex; ref cap axis at the origin
     x_tip = x_apex - p.flank_len * math.cos(b)
     y_tip = p.flank_len * math.sin(b)
-    st = p.strap_t
     zs0 = (p.handle_t - p.strap_w) / 2               # strap bottom in handle Z
-    # anchor: slot through the front face just above the +Y jaw tip, T-bar pocket behind it
-    y_slot = y_tip + 1.5                             # strap inner face at the slot
-    x_bar = x_tip + 3.0                              # where the strap meets the T-bar
-    y_top = max(y_slot + p.bar + p.clearance + 2.5, y_tip + p.head_back)   # >= 2.5 mm over the pocket
-    x_head_end = x_bar + p.bar + 3.0                 # top of head, then taper into the beam
+    # anchor: the fixed end leaves through a slot AT THE V APEX and runs out along the +Y
+    # flank (the flank presses it on the liner); its T-bar sits in a pocket behind the apex
+    y_slot = -st / 2                                 # strap centred on the axis in the slot
+    x_bar = x_apex + 4.0
+    y_top = y_tip + p.head_back
+    x_head_end = x_bar + p.bar + 3.0
     x_beam = x_head_end + 5.0
-    # free end: the -Y leg rides over the -Y jaw tip onto the straight lower face of the head
-    # (jaw tip -> beam start). Two blade pegs on that face take the holes; the tail then
-    # tucks through a tunnel in the beam just behind the head.
+    # free end: from the bottom of the cap, over the -Y jaw tip, along the head's lower face
+    # (two blade pegs), then the tail tucks through a tunnel in the beam
     J0 = (x_tip, -y_tip)
     F1 = (x_beam, -p.beam_w / 2)
     face_len = math.dist(J0, F1)
@@ -136,47 +137,61 @@ def plan(params: ClampParams = None, **kw):
         raise ValueError("head lower face too short for two pegs: reduce hole_pitch or peg_s")
     tunnel_x = x_beam + 3.0
 
-    def path_len(cap_d):
-        """Strap centreline length from the T-bar face to peg 1 for a cap of cap_d."""
+    def path(cap_d):
+        """Strap centreline length (T-bar face -> peg 1), wrap angle, take-up per radian."""
         R = cap_d / 2 + p.liner_wall
-        c = (x_apex - R / math.sin(b), 0.0)
+        c = (x_apex - R_eff(cap_d) / math.sin(b), 0.0)
         rho = R + st / 2
-        A = (x_tip, y_slot + st / 2)                 # slot exit (+Y leg)
+        A = (x_apex, 0.0)                            # strap leaves the apex slot
         J = (x_tip, -y_tip - st / 2)                 # -Y jaw tip, strap rides over it
-        phA, lA = _tangent_angle(A, c, rho, +1)
+        phA, lA = _tangent_angle(A, c, rho, +1)      # along the +Y flank onto the liner
         phB, lB = _tangent_angle(J, c, rho, -1)
-        wrap = (phB - phA) % (2 * math.pi)           # CCW from top, round the far side, to bottom
-        seg = [x_bar - x_tip, lA, rho * wrap, lB, pegs_s[0]]
-        # self-tightening check: handle turns CCW (grip pushed +Y) about the +Y jaw contact P.
-        # dL/dtheta = rate at which the attachment points pull the loop open (> 0 = tightens).
-        P = (x_apex - (R / math.tan(b)) * math.cos(b), (R / math.tan(b)) * math.sin(b))
+        wrap = (phB - phA) % (2 * math.pi)           # CCW: +Y flank, top, far side, bottom
+        seg = [x_bar - x_apex, lA, rho * wrap, lB, pegs_s[0]]
+        # self-tightening: handle turns CCW (grip pushed +Y) about a jaw contact P;
+        # dL/dtheta > 0 means the attachments pull the loop open (strap tightens)
         uA = (math.sin(phA), -math.cos(phA))         # leg direction from the cap toward A
         uJ = (-math.sin(phB), math.cos(phB))         # leg direction from the cap toward J
-        vel = lambda Q: (-(Q[1] - P[1]), Q[0] - P[0])
-        rate = sum(u[0] * v[0] + u[1] * v[1] for u, v in ((uA, vel(A)), (uJ, vel(J))))
-        return sum(seg), math.degrees(wrap), rate
+        rates = []
+        for sgn in (+1, -1):                         # pivot on the +Y or the -Y contact
+            dc = R_eff(cap_d) / math.tan(b)
+            P = (x_apex - dc * math.cos(b), sgn * dc * math.sin(b))
+            vel = lambda Q: (-(Q[1] - P[1]), Q[0] - P[0])
+            rates.append(sum(u[0] * v[0] + u[1] * v[1] for u, v in ((uA, vel(A)), (uJ, vel(J)))))
+        return sum(seg), math.degrees(wrap), rates
 
-    L_min, wrap_min, k_min = path_len(p.cap_min)
-    L_ref, wrap_ref, k_ref = path_len(p.ref_cap_d)
-    L_max, wrap_max, k_max = path_len(p.cap_max)
-    if min(k_min, k_ref, k_max) <= 0:
-        raise ValueError("layout does not self-tighten for every cap in range (check anchor position)")
-    # holes (strap coordinate from the T-bar face): cover L_min..L_max for peg 1, +2 pitch for peg 2
+    caps = [p.cap_min, 18, p.ref_cap_d, 22, 24, 28, 30, 32, p.cap_max]
+    table = {d: path(d) for d in caps}
+    for d, (_, _, (k_up, _)) in table.items():
+        if k_up <= 0:
+            raise ValueError(f"layout does not self-tighten at {d} mm (check anchor position)")
+    L_min, L_max = table[p.cap_min][0], table[p.cap_max][0]
     n0 = math.floor(L_min / p.hole_pitch) - 1
     n1 = math.ceil(L_max / p.hole_pitch) + 1 + 2
     holes = [k * p.hole_pitch for k in range(n0, n1 + 1)]
     strap_len = holes[-1] + p.hole_w / 2 + p.tail
+
+    # beam bending (push F_design at the grip centre, in Y): sigma = M / (h * w^2 / 6)
+    F = p.F_design
+    w = p.beam_w
+    tw = st + 0.8
+    h_tunnel = (zs0 - 0.3) + (p.handle_t - (zs0 + p.strap_w + 0.3 + tw / 2))
+    sig_root = F * (p.L_handle - x_beam) / (p.handle_t * w * w / 6)
+    sig_tunnel = F * (p.L_handle - tunnel_x) / (h_tunnel * w * w / 6)
+    key = lambda d: "cap_min" if d == p.cap_min else "cap_max" if d == p.cap_max else (
+        "ref" if d == p.ref_cap_d else f"{d:g}")
     return dict(
         params=asdict(p), x_apex=x_apex, x_tip=x_tip, y_tip=y_tip, y_slot=y_slot, x_bar=x_bar,
-        y_top=y_top, x_head_end=x_head_end, x_beam=x_beam, tunnel_x=tunnel_x, pegs_s=pegs_s, face_J=J0, face_dir=face_dir,
-        face_len=face_len,
-        zs0=zs0, R_ref=R_ref,
-        path_len={"cap_min": round(L_min, 2), "ref": round(L_ref, 2), "cap_max": round(L_max, 2)},
-        tighten_mm_per_rad={"cap_min": round(k_min, 2), "ref": round(k_ref, 2), "cap_max": round(k_max, 2)},
-        wrap_deg={"cap_min": round(wrap_min, 1), "ref": round(wrap_ref, 1), "cap_max": round(wrap_max, 1)},
-        lever_from_cap_axis={k: round(p.L_handle - (x_apex - (d / 2 + p.liner_wall) / math.sin(b)), 2)
-                             for k, d in (("cap_min", p.cap_min), ("ref", p.ref_cap_d),
-                                          ("cap_max", p.cap_max))},
+        y_top=y_top, x_head_end=x_head_end, x_beam=x_beam, tunnel_x=tunnel_x, pegs_s=pegs_s,
+        face_J=J0, face_dir=face_dir, face_len=face_len, zs0=zs0,
+        path_len={key(d): round(v[0], 2) for d, v in table.items()},
+        wrap_deg={key(d): round(v[1], 1) for d, v in table.items()},
+        wrap_table_deg={f"{d:g}": round(v[1], 1) for d, v in table.items()},
+        tighten_mm_per_rad={key(d): round(v[2][0], 2) for d, v in table.items()},
+        tighten_if_pivot_on_minus_y={key(d): round(v[2][1], 2) for d, v in table.items()},
+        lever_from_cap_axis={key(d): round(p.L_handle - (x_apex - R_eff(d) / math.sin(b)), 2)
+                             for d in (p.cap_min, p.ref_cap_d, p.cap_max)},
+        beam_stress_mpa={"F_N": F, "root": round(sig_root, 2), "at_tail_tunnel": round(sig_tunnel, 2)},
         holes=holes, strap_len=strap_len,
     )
 
@@ -223,12 +238,13 @@ def build_handle(params: ClampParams = None, **kw):
             pass                                      # sharp corners are still printable
 
     zs0 = pl["zs0"]
-    # anchor: T-bar pocket (open top, floor at strap bottom) + slot to the front face
+    # anchor: slot in from the V apex (open top, floor at strap bottom) + T-bar pocket behind it
     pent = _pentagon(pl["x_bar"], pl["y_slot"], p.bar, p.clearance)
     pocket = cq.Workplane("XY").workplane(offset=zs0).polyline(pent).close().extrude(T)
+    x0s = pl["x_apex"] - 3.0
     slot = (cq.Workplane("XY").workplane(offset=zs0)
-            .center((pl["x_tip"] - 2 + pl["x_bar"] + 0.5) / 2, pl["y_slot"] + p.strap_t / 2)
-            .rect(pl["x_bar"] + 0.5 - (pl["x_tip"] - 2), p.strap_t + 2 * p.clearance).extrude(T))
+            .center((x0s + pl["x_bar"] + 0.5) / 2, pl["y_slot"] + p.strap_t / 2)
+            .rect(pl["x_bar"] + 0.5 - x0s, p.strap_t + 2 * p.clearance).extrude(T))
     body = body.cut(pocket).cut(slot)
 
     # tunnel through the beam along Y: 2.8 wide, strap_w + 0.6 tall, 45 deg peaked roof
@@ -302,12 +318,12 @@ def assembly(params: ClampParams = None, cap_d=20.0, liner=None, **kw):
     pl = plan(p)
     b = math.radians(p.beta_deg)
     R = cap_d / 2 + p.liner_wall
-    cx = pl["x_apex"] - R / math.sin(b)              # cap centre in the handle frame
+    cx = pl["x_apex"] - (R + p.strap_t / 2) / math.sin(b)   # cap centre in the handle frame
     dz = -pl["zs0"]                                  # strap bottom -> z = 0
     handle = build_handle(p).translate((-cx, 0, dz))
     st, W = p.strap_t, p.strap_w
     rho = R + st / 2
-    A = (pl["x_tip"] - cx, pl["y_slot"] + st / 2)
+    A = (pl["x_apex"] - cx, 0.0)
     J = (pl["x_tip"] - cx, -pl["y_tip"] - st / 2)
     E = (pl["tunnel_x"] - cx, -p.beam_w / 2 - st / 2)
     phA, _ = _tangent_angle(A, (0, 0), rho, +1)
@@ -319,7 +335,7 @@ def assembly(params: ClampParams = None, cap_d=20.0, liner=None, **kw):
                                                                          math.degrees(phA))
     TA = (rho * math.cos(phA), rho * math.sin(phA))
     TB = (rho * math.cos(phB), rho * math.sin(phB))
-    Xb = (pl["x_bar"] - cx, A[1])
+    Xb = (pl["x_bar"] - cx, 0.0)
     Ex = (E[0], p.beam_w / 2 + st / 2)
     P1 = (Ex[0] + 6, Ex[1])
     F1 = (pl["x_beam"] - cx, -p.beam_w / 2 - st / 2)
@@ -336,7 +352,7 @@ def assembly(params: ClampParams = None, cap_d=20.0, liner=None, **kw):
 
 if __name__ == "__main__":
     pl = plan()
-    for k in ("path_len", "wrap_deg", "tighten_mm_per_rad", "lever_from_cap_axis", "strap_len", "tunnel_x", "pegs_s", "face_len"):
+    for k in ("path_len", "wrap_table_deg", "tighten_mm_per_rad", "tighten_if_pivot_on_minus_y", "beam_stress_mpa", "lever_from_cap_axis", "strap_len", "tunnel_x", "pegs_s", "face_len"):
         print(f"  {k:20s} {pl[k]}")
     print(f"  holes: {len(pl['holes'])} from {pl['holes'][0]:.1f} to {pl['holes'][-1]:.1f}")
     for name, fn in (("handle", build_handle), ("strap", build_strap)):

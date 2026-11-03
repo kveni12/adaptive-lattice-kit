@@ -18,12 +18,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
 
 SF = 1.5
-# strap wrap angle (deg) vs cap diameter (mm), from cad/strap_clamp.py plan() at the defaults;
-# both strap ends attach near the jaw, so small caps get a short wrap
-WRAP = [(15, 126), (20, 168), (35, 259)]
+# strap wrap angle (deg) vs cap diameter (mm), from cad/strap_clamp.py plan()["wrap_table_deg"]
+# at the defaults (fixed end leaves through the jaw apex)
+WRAP = [(15, 204.5), (18, 216.2), (20, 223.4), (22, 230.2), (24, 236.6), (28, 247.8),
+        (30, 252.7), (32, 257.2), (35, 263.1)]
 MU = {"dry": 0.5, "wet": 0.2}
 LINER = 3.0                   # liner wall, mm: strap radius = cap radius + liner
-STRAP_W, STRAP_T = 15.0, 2.0  # strap width and thickness, mm
+STRAP_W, STRAP_T = 15.0, 2.5  # strap width and thickness, mm
 TPU = json.load(open(os.path.join(DATA, "tpu_params.json")))
 E_TPU = TPU["E_small_strain_mpa"]
 SIGMA_ALLOW = 8.0             # MPa, working stress for printed TPU 95A (about 1/4 of a typical
@@ -75,8 +76,8 @@ def main():
             flags = []
             if out["strap_stress_mpa"] > SIGMA_ALLOW:
                 flags.append(f"strap {out['strap_stress_mpa']:.1f} MPa > {SIGMA_ALLOW}")
-            if out["F_push_L50_N"] > F_PALM:
-                flags.append(f"push at 50 mm {out['F_push_L50_N']:.0f} N > {F_PALM}")
+            if out["F_push_L70_N"] > F_PALM:
+                flags.append(f"push at 70 mm {out['F_push_L70_N']:.0f} N > {F_PALM}")
             rows.append({"id": c["id"], "cap_d_mm": d, "tau_nm": tau,
                          **{k: round(v, 3) for k, v in out.items()},
                          "flag": "; ".join(flags) or "ok"})
@@ -86,7 +87,7 @@ def main():
         w.writeheader()
         w.writerows(rows)
 
-    print(f"strap {STRAP_W:.0f} x {STRAP_T:.0f} mm TPU, SF {SF}; wrap angle from the CAD; jaw-contact "
+    print(f"strap {STRAP_W:g} x {STRAP_T:g} mm TPU, SF {SF}; wrap angle from the CAD; jaw-contact "
           f"torque ignored (conservative)\n")
     print(f"{'id':4} {'d':>3} {'wrap':>4} {'tau':>5} {'T1 dry':>7} {'T1 wet':>7} {'p dry':>6} {'p wet':>6} "
           f"{'strap':>6} {'eps':>5} {'F@30':>5} {'F@50':>5} {'F@70':>5} {'L22':>4}  flag")

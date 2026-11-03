@@ -22,20 +22,23 @@ PROVISIONAL: datasheet E ≈ 26 MPa, Mooney-Rivlin C10 = 3.47 and C01 = 0.87 MPa
 ## 5. Parametric CAD (`cad/`, see `cad/README.md`; renders in `figures/cad_*.png`)
 - **Kit after the clamp decision:**
   - **Rhombic lattice liner** (TPU, 1.1 g): n_θ 12, n_z 2, t 0.8, struts at 59° from the hoop direction. Same geometry as the FEA.
-  - **Strap-wrench handle** (PLA, about 12 g at 20% infill, L_handle 50 mm).
-  - **Strap** (TPU, 15 × 2 × 135 mm, 4.2 g): T-bar anchor and 20 adjustment holes, covering 15–35 mm caps.
+  - **Strap-wrench handle** (PLA, about 16.6 g at 20% infill): **L_handle 70 mm**, beam 16 mm deep, designed for a 25 N push.
+  - **Strap** (TPU, **15 × 2.5 × 155 mm**, 6.1 g): T-bar anchor and 21 adjustment holes, covering 15–35 mm caps.
   - **Stabilizer and pump topper**, unchanged.
   - The winged sleeve still builds (`sleeve_winged`) for comparison.
-- **Total: about 48 g**, with PLA parts at 20% infill. Every part is a valid single solid and support-free.
-- Rebuild: `cd cad && ../../../fenicsx-sim/env/bin/python build_all.py` (about 4 min, mostly rendering).
-- **Self-tightening:** the handle pivots on its jaw. `plan()` checks that rotating the handle takes up strap (+10 to +14 mm per radian) and refuses layouts where it doesn't.
-- **Weak spot:** the strap wraps only **126° on a 15 mm cap** (168° at 20 mm, 259° at 35 mm), because both strap ends attach near the jaw. Moving the anchor further back is the next change if small caps slip.
+- **Total: about 54.5 g**, with PLA parts at 20% infill. Every part is a valid single solid and support-free.
+- Rebuild: `cd cad && ../../../fenicsx-sim/env/bin/python build_all.py` (about 40 s).
+- **Strap route:** the fixed end leaves through a slot in the jaw apex and runs out along the +Y jaw face. It goes around the cap and over the −Y jaw tip to two locking pegs.
+- **Wrap angle:** 204° at 15 mm (was 126°), 223° at 20 mm, 263° at 35 mm.
+- **Take-up:** 22–25 mm of strap per radian of handle swing (was 10–14).
+- **Beam stress at 25 N:** 1.0 MPa at the root and 5.1 MPa at the tail tunnel.
+- **Biggest open risk:** self-tightening assumes the handle pivots on the **+Y** jaw contact. If it pivots on −Y, the strap loosens on caps of 20 mm and up. `plan()` reports this as `tighten_if_pivot_on_minus_y`. **Bench-test this first** on a printed kit.
 
 ## 5b. Strap clamp sizing (`sim/clamp_calcs.py` → `data/clamp_calcs.csv`)
 - **Model:** capstan law at slip, T1/T2 = exp(μφ), using each cap's wrap angle from the CAD. SF is 1.5, and torque carried at the jaw contact is ignored (conservative).
-- **Grip comes from the push itself.** Tight-side tension is 36–149 N dry and 61–233 N with lotion. That presses the cap at **205–1070 kPa**, well above the 65–460 kPa the passive sleeve needed and couldn't deliver.
-- **Strap stress** is 2.0–7.8 MPa, under the 8 MPa working limit for printed TPU, but with **no margin on the 28–30 mm, 1.1–1.5 N·m caps**. Strap stretch there is 24–30%, which adds handle travel before it grips. For high-torque caps, use a thicker strap (3 mm) or sew in nylon webbing.
-- **Push force:** a 50 mm handle keeps the push at or below 22.2 N (the palm limit) on every container except the 28–30 mm caps (23–31 N). **A 70 mm handle passes all of them.** It also passes the pinch limit (11.1 N) for every cap up to 0.58 N·m.
+- **Grip comes from the push itself.** Tight-side tension is 34–144 N dry and 53–219 N with lotion. That presses the cap at **191–973 kPa**, well above the 65–460 kPa the passive sleeve needed and couldn't deliver.
+- **Strap stress** is 1.4–5.8 MPa, under the 8 MPa working limit for printed TPU with margin on every container. Strap stretch is at most 22%, on the 30 mm, 1.54 N·m cap.
+- **Push force:** with the 70 mm handle, **every container passes the 22.2 N palm limit**; the worst is 22.0 N on the 1.54 N·m cap. Every cap up to 0.58 N·m also passes the 11.1 N pinch limit.
 
 ## 6. Lattice FEA, tier 1 (`sim/unitcell_sweep.py` → `sim/unitcell_sweep.csv`, `figures/unitcell_tradeoff.png`)
 - **Model:** the sleeve wall unrolled into a 53.4 × 15 mm band, cut into a **rhombic strut lattice**. Hoop stretch bends the struts (compliant); θz shear stretches them (stiff). 2D plane stress with P2 elements and gripped hoop and shear tests. No periodic BCs, because `dolfinx_mpc` isn't installed.
@@ -53,5 +56,5 @@ PROVISIONAL: datasheet E ≈ 26 MPa, Mooney-Rivlin C10 = 3.47 and C01 = 0.87 MPa
 ## Not done yet (needs your input or depends on the above)
 - **Phase 2 measurements:** product names, cap torque, pump force (blank columns in `data/containers.csv`).
 - **Phase 7, tier-2 model, now for the clamp:** the strap on the liner on a rigid cap, with Coulomb friction (μ 0.5 / 0.2) and the handle rotated until slip. Report slip torque, handle rotation (including strap stretch) and peak liner and strap strain at 15 and 35 mm. Then check it against one printed kit.
-- **Next CAD change:** a 70 mm handle default and a longer wrap on small caps.
+- **First bench test:** confirm which jaw contact the handle pivots on (§5).
 - **Phases 8–12:** optimize, slice and cost, physical tests, figures, write-up.
