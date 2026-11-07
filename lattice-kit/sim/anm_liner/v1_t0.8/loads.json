@@ -1,0 +1,185 @@
+{
+ "reaction": "least_work",
+ "T1_N": 75.10547741158345,
+ "T2_N": 24.041647624349412,
+ "k": 3.1239738051695145,
+ "r_strap_mm": 11.75,
+ "wrap_deg": 204.5,
+ "tau_Nmm": 600.0,
+ "solid_area_fraction_bore": 0.40940819672044715,
+ "solid_area_fraction_outer": 0.3283760003869426,
+ "p_out_peak_nominal_MPa": 0.4768601740417997,
+ "p_in_capstan_peak_nominal_MPa": 0.6676042436585196,
+ "strap_force_N": [
+  98.31270926118802,
+  8.021902862682163,
+  0.0
+ ],
+ "strap_moment_Nmm": 602.622707299687,
+ "jaw_force_N": [
+  -98.31270926118809,
+  -8.021902862682156,
+  0.0
+ ],
+ "jaw_moment_Nmm": -6.95450641519102e-15,
+ "jaw_contact_deg": [
+  35.0,
+  -35.0
+ ],
+ "jaw_half_deg": 12.0,
+ "jaw_peak_nominal_MPa": [
+  1.606790888457412,
+  1.2728355229598622
+ ],
+ "cap_capstan_force_N": [
+  -103.7990629170728,
+  3.8107126678715457,
+  0.0
+ ],
+ "cap_capstan_moment_Nmm": -604.2124784966728,
+ "cap_correction_force_N": [
+  103.79906291707259,
+  -3.810712667871576,
+  0.0
+ ],
+ "cap_correction_moment_Nmm": 1.5897711969847454,
+ "cap_total_force_N": [
+  -1.9437229603624928e-13,
+  -3.277933480205775e-14,
+  0.0
+ ],
+ "cap_total_moment_Nmm": -602.6227072996869,
+ "cap_p_nominal_min_MPa": 3.2455743859274353e-43,
+ "imbalance_before_cleanup": [
+  -2.78388423424758e-14,
+  2.3037127760972e-15,
+  0.0,
+  -0.10880629453995955,
+  0.034761757730070286,
+  1.609823385706477e-14
+ ],
+ "cleanup_max_nodal_N": 4.6600770327752615e-06,
+ "imbalance_after": [
+  5.954032178992182e-15,
+  2.1788342851670247e-14,
+  -1.1947399721021906e-18,
+  2.6815676517136493e-14,
+  -7.223415320208558e-14,
+  6.381617273737514e-13
+ ],
+ "total_load_norm_N": 10.00882106010991,
+ "least_work": {
+  "qp_success": true,
+  "qp_msg": "Optimization terminated successfully",
+  "n_hat": 71,
+  "hat_deg": 4.0,
+  "jaw_zone_deg": 15.0,
+  "smooth_w": 0.05,
+  "eq_residual": 7.771561172376096e-15,
+  "compliance_Nmm": 112.16884609011322,
+  "compliance_unconstrained_unsmoothed_Nmm": 107.32947566036455,
+  "compliance_no_correction_Nmm": 49316.254093890886
+ },
+ "pins": {
+  "A": 18048,
+  "B": 12954,
+  "C": 16707,
+  "C_comp": "y"
+ },
+ "pin_dofs": [
+  54144,
+  54145,
+  54146,
+  38862,
+  38863,
+  50122
+ ],
+ "load_at_pins_N": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "mesh": {
+  "nodes": 29185,
+  "tets": 98298,
+  "h_mm": 0.4
+ },
+ "linear_max_u_plain_mm": 29.379481819393725,
+ "linear_compliance_plain_Nmm": 315.0630186483527,
+ "linear_max_u_least_work_mm": 2.9103154452524,
+ "linear_compliance_least_work_Nmm": 112.16855924570405,
+ "plain_variant": {
+  "reaction": "capstan+flank_patches",
+  "T1_N": 75.10547741158345,
+  "T2_N": 24.041647624349412,
+  "k": 3.1239738051695145,
+  "r_strap_mm": 11.75,
+  "wrap_deg": 204.5,
+  "tau_Nmm": 600.0,
+  "solid_area_fraction_bore": 0.40940819672044715,
+  "solid_area_fraction_outer": 0.3283760003869426,
+  "p_out_peak_nominal_MPa": 0.4768601740417997,
+  "p_in_capstan_peak_nominal_MPa": 0.6676042436585196,
+  "strap_force_N": [
+   98.31270926118802,
+   8.021902862682163,
+   0.0
+  ],
+  "strap_moment_Nmm": 602.622707299687,
+  "jaw_force_N": [
+   -98.31270926118809,
+   -8.021902862682156,
+   0.0
+  ],
+  "jaw_moment_Nmm": -6.95450641519102e-15,
+  "jaw_contact_deg": [
+   35.0,
+   -35.0
+  ],
+  "jaw_half_deg": 12.0,
+  "jaw_peak_nominal_MPa": [
+   1.606790888457412,
+   1.2728355229598622
+  ],
+  "cap_capstan_force_N": [
+   -103.7990629170728,
+   3.8107126678715457,
+   0.0
+  ],
+  "cap_capstan_moment_Nmm": -604.2124784966728,
+  "cap_correction_force_N": [
+   103.7990629170729,
+   -3.8107126678715924,
+   0.0
+  ],
+  "cap_correction_moment_Nmm": -5.904998712225051e-15,
+  "cap_total_force_N": [
+   1.2276291094792668e-13,
+   -4.984901380566953e-14,
+   0.0
+  ],
+  "cap_total_moment_Nmm": -604.212478496673,
+  "cap_p_nominal_min_MPa": 0.06609069196265657,
+  "imbalance_before_cleanup": [
+   2.937372567402008e-13,
+   -1.454392162258955e-14,
+   0.0,
+   -0.07697368452789971,
+   0.018117810922145483,
+   -1.5897711969843225
+  ],
+  "cleanup_max_nodal_N": 5.7643698697388666e-05,
+  "imbalance_after": [
+   -6.361272491021367e-16,
+   1.9818402561405657e-15,
+   9.93252009774074e-19,
+   8.622907889024173e-14,
+   -3.856323787249506e-14,
+   -4.804523207231626e-13
+  ],
+  "total_load_norm_N": 10.593156499795278
+ }
+}

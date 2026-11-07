@@ -4,7 +4,7 @@ Target (deformed) shape = the CAD rhombic liner built for a 15 mm bore (bore_d=1
 else default: wall 3, height 15, n_theta 12, n_z 2, t 0.8, cell="rhombic", wings=False), i.e. the
 liner sitting perfectly on the 15 mm cap. Meshed with gmsh into linear tets.
 
-    ../../../../fenicsx-sim/env/bin/python make_mesh.py [h_mm]     (default h = 0.38 mm)
+    ../../../../fenicsx-sim/env/bin/python make_mesh.py [h_mm] [t_mm]   (default h = 0.38 mm, t = 0.8 mm)
 
 Writes liner_target.step and mesh.npz (x [N,3] mm, tets [T,4], tri [F,3] boundary faces,
 tag [F]: 1 = bore (r = R), 2 = outer (r = R + wall), 0 = other).
@@ -21,10 +21,11 @@ sys.path.insert(0, CAD)
 import sleeve  # noqa: E402
 
 H_MESH = float(sys.argv[1]) if len(sys.argv) > 1 else 0.38
+T_STRUT = float(sys.argv[2]) if len(sys.argv) > 2 else 0.8   # target strut width; the rest shape thins it
 
 t0 = time.time()
-pl = sleeve.plan(bore_d=15.0)
-wp = sleeve.build(bore_d=15.0)
+pl = sleeve.plan(bore_d=15.0, t=T_STRUT)
+wp = sleeve.build(bore_d=15.0, t=T_STRUT)
 s = wp.val()
 print(f"CAD: valid={s.isValid()} solids={len(wp.solids().vals())} vol={s.Volume():.1f} mm^3 "
       f"r_in={pl['r_in']} r_out={pl['r_out']} strut angle {pl['strut_angle_deg']:.1f} deg "

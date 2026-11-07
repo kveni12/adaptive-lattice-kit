@@ -1,0 +1,18 @@
+{
+ "3-2-1 pins only (as the inverse solve)": {
+  "lambda_cr": 0.02213727923070068,
+  "linear_max_u_mm": 2.362208127749928
+ },
+ "all 6 rigid modes constrained (mean motion), no pins": {
+  "lambda_cr": 0.0822366008754289,
+  "linear_max_u_mm": 1.0661472373140675
+ },
+ "rigid modes + bore radial springs 100 N/mm^3 (bilateral cap)": {
+  "lambda_cr": 0.32575427641202487,
+  "linear_max_u_mm": 0.48079220220876834
+ },
+ "3-2-1 pins + stick springs k=10 N/mm^3 (bore contact + strap/jaw, tangential+axial)": {
+  "lambda_cr": 0.987684526750527,
+  "linear_max_u_mm": 1.1455818267507702
+ }
+}

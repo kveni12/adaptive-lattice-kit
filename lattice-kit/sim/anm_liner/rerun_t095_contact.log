@@ -1,0 +1,46 @@
+  [designed] lambda 0.1: Newton x6, residual 1.1e-12, t=37s
+  [designed] lambda 0.1: Newton x6, residual 1.1e-12, t=77s
+  [designed] lambda 0.2: Newton x7, residual 1.1e-12, t=121s
+  [designed] lambda 0.2: Newton x7, residual 1.1e-12, t=165s
+  [designed] lambda 0.2: Newton x6, residual 1.1e-12, t=203s
+  [designed] lambda 0.3: Newton x6, residual 1.1e-12, t=240s
+  [designed] lambda 0.4: Newton x7, residual 1.1e-12, t=284s
+  [designed] lambda 0.4: Newton x7, residual 1.1e-12, t=327s
+  [designed] lambda 0.5: Newton x8, residual 1.1e-12, t=377s
+  [designed] lambda 0.5: Newton x8, residual 1.1e-12, t=426s
+  [designed] lambda 0.6: Newton x8, residual 1.1e-12, t=475s
+  [designed] lambda 0.6: Newton x8, residual 1.1e-12, t=524s
+  [designed] lambda 0.7: Newton x8, residual 1.1e-12, t=573s
+  [designed] lambda 0.7: Newton x8, residual 1.1e-12, t=622s
+  [designed] lambda 0.8: Newton x7, residual 1.1e-12, t=666s
+  [designed] lambda 0.8: Newton x8, residual 1.1e-12, t=716s
+  [designed] lambda 0.9: Newton x9, residual 1.1e-12, t=772s
+  [designed] lambda 0.9: Newton x8, residual 1.2e-12, t=822s
+  [designed] lambda 1.0: Newton x7, residual 3.5e-11, t=865s
+  [designed] lambda 1.0: Newton x8, residual 1.2e-12, t=915s
+designed: max |z - target| 0.018 mm; bore {'max_gap_mm': 0.003816750278658354, 'rms_gap_mm': 0.005781016566552475, 'max_abs_mm': 0.0184287406497603, 'liftoff_area_frac': 0.0, 'liftoff_arc_frac': 0.0, 'max_penetration_mm': 0.0184287406497603, 'shift_mm': [-0.0004301408457142897, 0.0012021623480557191]}; contact force sum 285.7 N (prescribed 286.1 N); spring force sum 3.0 N
+  [naive] lambda 0.1: Newton x14, residual 1.2e-12, t=94s
+  [naive] lambda 0.1: Newton x4, residual 1.2e-12, t=119s
+  [naive] lambda 0.2: Newton x4, residual 1.2e-12, t=144s
+  [naive] lambda 0.2: Newton x3, residual 1.2e-12, t=162s
+  [naive] lambda 0.2: Newton x3, residual 1.2e-12, t=180s
+  [naive] lambda 0.3: Newton x3, residual 1.2e-12, t=199s
+  [naive] lambda 0.4: Newton x3, residual 1.2e-12, t=217s
+  [naive] lambda 0.4: Newton x3, residual 1.2e-12, t=235s
+  [naive] lambda 0.5: Newton x3, residual 1.2e-12, t=254s
+  [naive] lambda 0.5: Newton x3, residual 1.2e-12, t=272s
+  [naive] lambda 0.6: Newton x3, residual 1.2e-12, t=291s
+  [naive] lambda 0.6: Newton x3, residual 1.2e-12, t=309s
+  [naive] lambda 0.7: Newton x3, residual 1.2e-12, t=328s
+  [naive] lambda 0.7: Newton x3, residual 1.2e-12, t=346s
+  [naive] lambda 0.8: Newton x3, residual 1.2e-12, t=365s
+  [naive] lambda 0.8: Newton x3, residual 1.2e-12, t=384s
+  [naive] lambda 0.9: Newton x3, residual 1.2e-12, t=403s
+  [naive] lambda 0.9: Newton x3, residual 1.2e-12, t=422s
+  [naive] lambda 1.0: Newton x3, residual 1.2e-12, t=442s
+  [naive] lambda 1.0: Newton x3, residual 1.2e-12, t=461s
+naive: max |z - target| 0.381 mm; bore {'max_gap_mm': 0.031982237429731164, 'rms_gap_mm': 0.008582140665419988, 'max_abs_mm': 0.031982237429731164, 'liftoff_area_frac': 0.0, 'liftoff_arc_frac': 0.0, 'max_penetration_mm': 0.02493666480324208, 'shift_mm': [0.0035486105508026945, 0.002182978746495584]}; contact force sum 266.4 N (prescribed 286.1 N); spring force sum 154.0 N
+designed {'stick_force_bore_N': 1.825, 'stick_force_outer_N': 1.155, 'contact_normal_total_N': 285.712, 'prescribed_normal_total_N': 286.051, 'contact_normal_free_arcs_N': 8.606, 'contact_normal_jaw_zones_N': 119.428, 'contact_normal_rms_diff_vs_design_N_per_node': 0.004, 'contact_area_frac': 0.853}
+naive {'stick_force_bore_N': 89.763, 'stick_force_outer_N': 64.229, 'contact_normal_total_N': 266.423, 'prescribed_normal_total_N': 286.051, 'contact_normal_free_arcs_N': 11.18, 'contact_normal_jaw_zones_N': 110.347, 'contact_normal_rms_diff_vs_design_N_per_node': 0.033, 'contact_area_frac': 0.82}
+prescribed normal on free arcs: 6.749660369657987
+figures written, magnification 4.0

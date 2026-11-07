@@ -1,0 +1,139 @@
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:235: RuntimeWarning: divide by zero encountered in matmul
+  df = (B6.T @ lam).reshape(-1, 3)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:235: RuntimeWarning: overflow encountered in matmul
+  df = (B6.T @ lam).reshape(-1, 3)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:235: RuntimeWarning: invalid value encountered in matmul
+  df = (B6.T @ lam).reshape(-1, 3)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/setup_loads.py:28: RuntimeWarning: divide by zero encountered in matmul
+  comp = float(f.ravel() @ u.ravel())
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/setup_loads.py:28: RuntimeWarning: overflow encountered in matmul
+  comp = float(f.ravel() @ u.ravel())
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/setup_loads.py:28: RuntimeWarning: invalid value encountered in matmul
+  comp = float(f.ravel() @ u.ravel())
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:178: RuntimeWarning: divide by zero encountered in matmul
+  Q = Bk.T @ KB; q = Bk.T @ Kf
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:178: RuntimeWarning: overflow encountered in matmul
+  Q = Bk.T @ KB; q = Bk.T @ Kf
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:178: RuntimeWarning: invalid value encountered in matmul
+  Q = Bk.T @ KB; q = Bk.T @ Kf
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:191: RuntimeWarning: divide by zero encountered in matmul
+  Wd = smooth_w * np.trace(Q) / nb * (D.T @ D)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:191: RuntimeWarning: overflow encountered in matmul
+  Wd = smooth_w * np.trace(Q) / nb * (D.T @ D)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:191: RuntimeWarning: invalid value encountered in matmul
+  Wd = smooth_w * np.trace(Q) / nb * (D.T @ D)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:197: RuntimeWarning: divide by zero encountered in matmul
+  obj = lambda a_: (a_ @ Hm @ a_ + 2 * q @ a_, 2 * (Hm @ a_) + 2 * q)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:197: RuntimeWarning: overflow encountered in matmul
+  obj = lambda a_: (a_ @ Hm @ a_ + 2 * q @ a_, 2 * (Hm @ a_) + 2 * q)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:197: RuntimeWarning: invalid value encountered in matmul
+  obj = lambda a_: (a_ @ Hm @ a_ + 2 * q @ a_, 2 * (Hm @ a_) + 2 * q)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:209: RuntimeWarning: divide by zero encountered in matmul
+  compliance_Nmm=float(a @ Q @ a + 2 * q @ a + f0 @ Kf),
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:209: RuntimeWarning: overflow encountered in matmul
+  compliance_Nmm=float(a @ Q @ a + 2 * q @ a + f0 @ Kf),
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:209: RuntimeWarning: invalid value encountered in matmul
+  compliance_Nmm=float(a @ Q @ a + 2 * q @ a + f0 @ Kf),
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:212: RuntimeWarning: divide by zero encountered in matmul
+  lw_info["compliance_unconstrained_unsmoothed_Nmm"] = float(a_free @ Q @ a_free + 2 * q @ a_free + f0 @ Kf)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:212: RuntimeWarning: overflow encountered in matmul
+  lw_info["compliance_unconstrained_unsmoothed_Nmm"] = float(a_free @ Q @ a_free + 2 * q @ a_free + f0 @ Kf)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:212: RuntimeWarning: invalid value encountered in matmul
+  lw_info["compliance_unconstrained_unsmoothed_Nmm"] = float(a_free @ Q @ a_free + 2 * q @ a_free + f0 @ Kf)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:213: RuntimeWarning: divide by zero encountered in matmul
+  lw_info["compliance_no_correction_Nmm"] = float(f0 @ Kf)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:213: RuntimeWarning: overflow encountered in matmul
+  lw_info["compliance_no_correction_Nmm"] = float(f0 @ Kf)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:213: RuntimeWarning: invalid value encountered in matmul
+  lw_info["compliance_no_correction_Nmm"] = float(f0 @ Kf)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:220: RuntimeWarning: divide by zero encountered in matmul
+  f_cap_corr = (Bk @ a).reshape(-1, 3)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:220: RuntimeWarning: overflow encountered in matmul
+  f_cap_corr = (Bk @ a).reshape(-1, 3)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:220: RuntimeWarning: invalid value encountered in matmul
+  f_cap_corr = (Bk @ a).reshape(-1, 3)
+K factorized in 6.2s  (91764 free dofs)
+--- plain capstan reaction + cap patches under the jaw flanks
+capstan: T1 75.11 N  T2 24.04 N  k 3.1240  r 11.75 mm  wrap 204.5 deg  tau 600 N*mm
+  solid area fraction: bore 0.475, outer 0.384
+  strap (outer, wrap)    F = (   98.306,     8.189,  0.0e+00) N   Mz =   603.710 N*mm
+  jaw flanks (outer)     F = (  -98.306,    -8.189,  0.0e+00) N   Mz =     0.000 N*mm
+  cap capstan (bore)     F = ( -103.800,     3.854,  0.0e+00) N   Mz =  -603.936 N*mm
+  cap correction (bore)  F = (  103.800,    -3.854,  0.0e+00) N   Mz =    -0.000 N*mm
+  sum                    F = (    0.000,    -0.000,  6.3e-19) N   Mz =     0.000 N*mm
+  jaw flank peaks (+35, -35 deg): 1.611, 1.270 MPa nominal;  cap nominal pressure min/max 0.000 / 2.244 MPa
+  discrete imbalance before cleanup: F 4.44e-14 N, M 2.27e-01 N*mm; cleanup max 1.21e-05 N/node; after: F 1.6e-14 M 5.1e-13
+  linear response [plain]: max|u| 20.161 mm, compliance f.K^-1.f 233.895 N*mm
+--- least-work cap reaction
+  least-work QP: {'qp_success': True, 'qp_msg': 'Optimization terminated successfully', 'n_hat': 71, 'hat_deg': 4.0, 'jaw_zone_deg': 15.0, 'smooth_w': 0.05, 'eq_residual': 2.275957200481571e-15, 'compliance_Nmm': 89.36351037186978, 'compliance_unconstrained_unsmoothed_Nmm': 86.2654040837806, 'compliance_no_correction_Nmm': 36173.99925963239}
+capstan: T1 75.11 N  T2 24.04 N  k 3.1240  r 11.75 mm  wrap 204.5 deg  tau 600 N*mm
+  solid area fraction: bore 0.475, outer 0.384
+  strap (outer, wrap)    F = (   98.306,     8.189,  0.0e+00) N   Mz =   603.710 N*mm
+  jaw flanks (outer)     F = (  -98.306,    -8.189,  0.0e+00) N   Mz =     0.000 N*mm
+  cap capstan (bore)     F = ( -103.800,     3.854,  0.0e+00) N   Mz =  -603.936 N*mm
+  cap correction (bore)  F = (  103.800,    -3.854,  0.0e+00) N   Mz =     0.227 N*mm
+  sum                    F = (   -0.000,     0.000,  3.6e-21) N   Mz =     0.000 N*mm
+  jaw flank peaks (+35, -35 deg): 1.611, 1.270 MPa nominal;  cap nominal pressure min/max 0.000 / 1.835 MPa
+  discrete imbalance before cleanup: F 2.39e-15 N, M 2.68e-02 N*mm; cleanup max 1.33e-06 N/node; after: F 1.7e-14 M 7.5e-13
+  linear response [least-work]: max|u| 1.597 mm, compliance f.K^-1.f 89.363 N*mm
+pins: {'A': 18080, 'B': 13055, 'C': 16549, 'C_comp': 'y'} load at pinned dofs: [0. 0. 0. 0. 0. 0.]
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/anm.py:342: RuntimeWarning: divide by zero encountered in matmul
+  lk = -(Zs[1] @ y2) / (Zs[1] @ y1 + ls[1])
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/anm.py:342: RuntimeWarning: overflow encountered in matmul
+  lk = -(Zs[1] @ y2) / (Zs[1] @ y1 + ls[1])
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/anm.py:342: RuntimeWarning: invalid value encountered in matmul
+  lk = -(Zs[1] @ y2) / (Zs[1] @ y1 + ls[1])
+model: 30590 nodes, 109299 tets, 91764 free dofs; E 26.0 MPa nu 0.45; |g| 10.26 N, sum|g| 790.6 N
+  ANM inverse step 1: a_r=5.720e+02 lambda=1.0000 series residual=1.04e-12 -> Newton x0 residual=1.04e-12  t=16.7s
+ANM: 1 steps, 16.7s; polish 1 Newton its (6.7s) -> residual 8.18e-13; max |X - x| 2.055 mm; pin reactions max 4.95e-14 N; min rest tet volume 1.485e-03 (inverted 0)
+[1] PK1 residual of X at the target: 8.19e-13  (naive X = x: 1.00e+00)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/anm.py:342: RuntimeWarning: divide by zero encountered in matmul
+  lk = -(Zs[1] @ y2) / (Zs[1] @ y1 + ls[1])
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/anm.py:342: RuntimeWarning: overflow encountered in matmul
+  lk = -(Zs[1] @ y2) / (Zs[1] @ y1 + ls[1])
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/anm.py:342: RuntimeWarning: invalid value encountered in matmul
+  lk = -(Zs[1] @ y2) / (Zs[1] @ y1 + ls[1])
+  ANM forward+stick step 1: a_r=3.223e+02 lambda=1.0000 series residual=1.88e-09 -> Newton x1 residual=1.33e-13  t=30.5s
+[2] forward+stick from X: 1 ANM steps, 31s; max |x_fwd - x| 2.66e-15 mm; max nodal spring force 2.26e-15 N
+    springs removed, Newton x0: residual 7.97e-13; max |x_fwd - x| 2.66e-15 mm, mean 2.39e-16 mm; pin reactions max 2.4e-14 N
+    control, wrong rest shape (X + x)/2 with the same guided springs: max miss 0.432 mm, max nodal spring force 0.055 N  (springs do not force the target)
+  ANM forward+stick step 1: a_r=1.333e+02 lambda=1.0000 series residual=5.37e-11 -> Newton x0 residual=5.37e-11  t=22.5s
+[3] naive (rest = target) + stick: 1 ANM steps, 23s; max |x_n - x| 0.864 mm; stick springs carry |f| sum 136.3 N (applied loads sum 596.7 N)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/anm.py:170: RuntimeWarning: invalid value encountered in power
+  return (self.mu * Jn ** (-2 / 3) * I - self.mu / 3 * Jn ** (-2 / 3) * Ic[..., None, None] * Ci
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/anm.py:194: RuntimeWarning: invalid value encountered in power
+  C = _T(F) @ F; Ci = np.linalg.inv(C); Ic = _tr(C); p = J ** (-2 / 3)
+    naive bore [pinned_frame]: {'max_gap_mm': 0.861824457944504, 'rms_gap_mm': 0.42953877038899196, 'max_abs_mm': 0.861824457944504, 'liftoff_area_frac': 0.9099171750548691, 'liftoff_arc_frac': 0.9436201780415431, 'max_penetration_mm': 0.007077299067888454}
+    naive bore [best_fit]: {'max_gap_mm': 0.5735194055071986, 'rms_gap_mm': 0.3568046287111701, 'max_abs_mm': 0.5735194055071986, 'liftoff_area_frac': 1.0, 'liftoff_arc_frac': 1.0, 'max_penetration_mm': 0.0, 'shift_mm': [0.19266888677587582, -0.2696695886846388]}
+    naive pure Newton failed: Factor is exactly singular
+    naive, springs removed, Newton x-1: residual nan (no equilibrium found)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/rest_shape.py:31: RuntimeWarning: divide by zero encountered in matmul
+  U, S, Vt = np.linalg.svd((P - pc).T @ (Q - qc))
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/rest_shape.py:31: RuntimeWarning: overflow encountered in matmul
+  U, S, Vt = np.linalg.svd((P - pc).T @ (Q - qc))
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/rest_shape.py:31: RuntimeWarning: invalid value encountered in matmul
+  U, S, Vt = np.linalg.svd((P - pc).T @ (Q - qc))
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/rest_shape.py:38: RuntimeWarning: divide by zero encountered in matmul
+  Xa = X @ Rm.T + t                                    # rest shape, rigidly aligned to the target
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/rest_shape.py:38: RuntimeWarning: overflow encountered in matmul
+  Xa = X @ Rm.T + t                                    # rest shape, rigidly aligned to the target
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/rest_shape.py:38: RuntimeWarning: invalid value encountered in matmul
+  Xa = X @ Rm.T + t                                    # rest shape, rigidly aligned to the target
+rigid part removed: rotation 4.043 deg, translation [-0.6498 -0.5457 -0.0706] mm; shape change max 0.778 mm, RMS 0.374 mm
+strut width in the rest shape (32833 strut-interior tets): min 0.832 mm, 1st pct 0.880, median 0.940, max 0.988 (target 0.95)
+self-approach proxy: 0 surface node pairs closer than 0.3 mm in the rest shape that were > 1.2 mm apart on the target; inverted tets 0; volume ratio min 0.939 max 1.074
+bore best-fit circle: centre (-0.122, -0.092) mm, radius 7.212 mm (target 7.5); radial deviation from 7.5: -0.622 .. +0.184 mm; out-of-round (max-min of binned r) 0.504 mm; harmonics 1:0.003, 2:0.063, 3:0.085, 4:0.091, 5:0.048, 6:0.038
+wall thickness vs angle: 2.991 .. 3.427 mm (target 3.0); outer-vs-bore pre-twist -4.59 .. +2.11 deg
+  theta     5: bore r 7.106 (low 7.129 mid 7.072 high 7.129)  outer r 10.107  wall 3.001  twist -0.81 deg
+  theta    35: bore r 7.466 (low 7.541 mid 7.367 high 7.532)  outer r 10.893  wall 3.427  twist -0.82 deg
+  theta    65: bore r 7.093 (low 7.080 mid 7.110 high 7.084)  outer r 10.097  wall 3.003  twist +1.68 deg
+  theta    95: bore r 7.073 (low 7.061 mid 7.092 high 7.059)  outer r 10.102  wall 3.028  twist -2.33 deg
+  theta   125: bore r 7.233 (low 7.229 mid 7.237 high 7.229)  outer r 10.277  wall 3.044  twist -2.42 deg
+  theta   155: bore r 7.296 (low 7.298 mid 7.295 high 7.296)  outer r 10.353  wall 3.057  twist -2.33 deg
+  theta   185: bore r 7.272 (low 7.275 mid 7.267 high 7.275)  outer r 10.342  wall 3.070  twist -2.37 deg
+  theta   215: bore r 7.204 (low 7.210 mid 7.193 high 7.214)  outer r 10.282  wall 3.078  twist -2.74 deg
+  theta   245: bore r 7.147 (low 7.163 mid 7.127 high 7.160)  outer r 10.230  wall 3.083  twist -3.40 deg
+  theta   275: bore r 7.129 (low 7.130 mid 7.134 high 7.123)  outer r 10.220  wall 3.091  twist -4.59 deg
+  theta   305: bore r 7.262 (low 7.278 mid 7.238 high 7.279)  outer r 10.287  wall 3.025  twist -0.25 deg
+  theta   335: bore r 7.240 (low 7.288 mid 7.162 high 7.302)  outer r 10.372  wall 3.132  twist +1.16 deg
+wrote /Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/cad/out/liner_anm.stl (48920 triangles)

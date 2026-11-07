@@ -6,6 +6,25 @@ This folder applies the class's ANM inverse elastic shape design (Chen, Zheng, X
 
 Units are mm, N, MPa. Status 2026-11-07. TPU properties are PROVISIONAL datasheet values (`data/tpu_params.json`).
 
+## Current run: target struts 0.95 mm (printable)
+
+The first run (target struts 0.8 mm, the CAD default) thinned some struts to 0.69 mm in the rest shape, below the 0.8 mm two-perimeter limit. Its summaries are kept in `v1_t0.8/`; its STL is `cad/out/liner_anm_t0.8.stl`. The current outputs (all `.json`, `cad/out/liner_anm.stl`, `figures/anm_liner_*.png`) come from rerunning every step with `make_mesh.py 0.4 0.95`: 109,299 tets, 1083 mm³.
+
+| | v1, t 0.8 | **current, t 0.95** |
+|---|---|---|
+| Rest strut width: min / 1st pct / median | 0.69 / 0.73 / 0.79 mm | **0.83 / 0.88 / 0.94 mm** |
+| Rest bore best-fit diameter | 14.22 mm | **14.42 mm** |
+| Rest wall | 2.97–3.51 mm | 2.99–3.43 mm |
+| Shape change, max / RMS | 1.09 / 0.55 mm | 0.78 / 0.37 mm |
+| Outer-vs-bore pre-twist | up to 6.4° | −4.6 to +2.1° |
+| Forward check, max miss | 7e-15 mm | 3e-15 mm |
+| Control from (X+x)/2, miss | 0.56 mm | 0.43 mm |
+| Naive bore gap (prescribed, best-centred), max / RMS | 0.73 / 0.46 mm | 0.57 / 0.36 mm |
+| Contact: cap normal force, naive / designed (design 286 N) | 268 / 285 N | 266 / 286 N |
+| Contact: stick force needed, naive / designed | 157 / 3 N | 154 / 3 N |
+
+The tables further down are from v1. The conclusions are unchanged; the thicker struts make the liner stiffer, so the corrections are smaller. `stability.json` (buckling factors) was not rerun and is still from v1. `rest_shape.py` prints RuntimeWarnings from the macOS Accelerate matmul; the arrays are finite and the numbers are unaffected.
+
 ## Results at a glance
 
 | | Naive: print the target, load it | Designed: print the ANM rest shape, load it |
