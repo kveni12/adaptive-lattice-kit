@@ -1,0 +1,19 @@
+{
+  "_comment": "D4 capability: one row per statistic of human opening-torque ability. Values in N·m; plausible human range 0.05-10.",
+  "columns": {
+    "row_id": {"required": true, "unique": true, "regex": "CAP\\d{3}"},
+    "population": {"required": true},
+    "age_group": {},
+    "sex": {"required": true, "enum": ["F", "M", "All"]},
+    "n": {"type": "int", "min": 1, "max": 1000},
+    "task": {"required": true},
+    "cap_mm": {"type": "float", "min": 5, "max": 120},
+    "statistic": {"required": true},
+    "value_nm": {"required": true, "type": "float", "min": 0.05, "max": 10},
+    "source_id": {"required": true},
+    "source_file": {"required": true, "enum": ["data/silva-pet-torque/opening_torque_tidy.csv", "analysis/opening_torque_dataset.csv"]},
+    "source_locator": {"required": true},
+    "notes": {}
+  },
+  "linkage": {"id_column": "source_file", "file_pattern": "accessible-cosmetic-packaging/{id}"}
+}

@@ -1,0 +1,7 @@
+part,material,infill,mass_g,print_h_est,cost_usd
+liner,TPU,100 %,1.1,0.13,0.03
+strap,TPU,100 %,6.0,0.69,0.15
+handle,PLA,20 %,16.6,0.62,0.29
+stabilizer,PLA,20 %,23.7,0.88,0.42
+pump_topper,TPU,100 %,7.0,0.81,0.17
+TOTAL (2 plates),,,54.4,3.43,1.06

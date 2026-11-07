@@ -1,0 +1,8 @@
+test,target,value,result,n
+"T0 pivot on +Y jaw, strap tightens",all caps,0/0 caps,not tested,0
+T2 push with kit (worst container mean),< 22.2 N,,not tested,0
+T2 push with kit (worst container mean),< 11.1 N (proposal),,not tested,0
+T2 force reduction (worst container),>= 60 %,,not tested,0
+"T3 mu_eff, liner on cap with lotion (min)",>= 0.40,,not tested,0
+T4 durability,"> 200 cycles, < 10 % drift, no cracks",,not tested,0
+T6 total print time,< 3.5 h,,not tested,0
