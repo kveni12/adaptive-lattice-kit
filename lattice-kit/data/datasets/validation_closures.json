@@ -1,0 +1,15 @@
+{
+ "table": "/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/data/datasets/closures.csv",
+ "constraints": "/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/data/datasets/constraints.closures.json",
+ "n_rows": 161,
+ "empty_table": false,
+ "hard_violations": 0,
+ "violations": [],
+ "missing_required": {},
+ "confidence": {
+  "": 161
+ },
+ "linkage_broken": 0,
+ "audit_n": 6,
+ "audit_id_column": "row_id"
+}

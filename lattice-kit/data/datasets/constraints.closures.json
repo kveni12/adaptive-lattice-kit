@@ -1,0 +1,36 @@
+{
+  "_comment": "Contract for closures.csv: one row per reported closure torque value. Torques in N·m (in-lb x 0.113); removal_to_application_ratio rows are dimensionless (unit 'ratio'). closure_size_mm may be blank for size-independent guideline limits and ratio rules. No file linkage: most rows cite web pages, so source_url_or_file is a URL or a path relative to the compdesignandfab folder. value_low <= value_high is checked by the build script, not by this contract.",
+  "columns": {
+    "row_id": {"required": true, "unique": true, "regex": "cl-\\d{3}"},
+    "closure_size_mm": {"required": false, "type": "float", "min": 8, "max": 120},
+    "neck_finish": {"required": false, "regex": "\\d{2,3}-\\d{3}"},
+    "closure_type": {"required": true, "enum": ["continuous-thread", "dropper", "pump-lock", "child-resistant", "other"]},
+    "quantity": {"required": true, "enum": ["application_torque", "removal_torque", "removal_to_application_ratio"]},
+    "value_low": {
+      "required": true, "type": "float", "min": 0, "max": 10,
+      "ranges_by": {"column": "quantity", "ranges": {
+        "application_torque": {"min": 0.3, "max": 6.0},
+        "removal_torque": {"min": 0.1, "max": 4.0},
+        "removal_to_application_ratio": {"min": 0.1, "max": 1.0}}}
+    },
+    "value_high": {
+      "required": true, "type": "float", "min": 0, "max": 10,
+      "ranges_by": {"column": "quantity", "ranges": {
+        "application_torque": {"min": 0.3, "max": 6.0},
+        "removal_torque": {"min": 0.1, "max": 4.0},
+        "removal_to_application_ratio": {"min": 0.1, "max": 1.0}}}
+    },
+    "unit": {"required": true, "enum": ["N·m", "ratio"]},
+    "value_original": {"required": true},
+    "context": {"required": true},
+    "source_type": {"required": true, "enum": ["standard", "industry_guide", "paper", "manufacturer", "thesis"]},
+    "source_title": {"required": true},
+    "source_url_or_file": {"required": true, "regex": "(https?://\\S+|accessible-cosmetic-packaging/\\S+\\.md)"},
+    "source_locator": {"required": true},
+    "accessed": {"required": true, "regex": "\\d{4}-\\d{2}-\\d{2}"},
+    "notes": {}
+  },
+  "missing_tokens": ["", "not stated", "na", "n/a", "unknown"],
+  "faithfulness_columns": ["closure_size_mm", "value_low", "value_high", "value_original"],
+  "id_column": "row_id"
+}

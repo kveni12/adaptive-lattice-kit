@@ -1,0 +1,49 @@
+{
+  "_comment": "Contract for materials.csv: one row per (product, property) from filament TDS and retailer pages (web sources, so no PDF linkage pattern). Value ranges are per property and wide enough for TPU and PLA together; units are case-sensitive. stress_100pct_elongation (secant stress at 100% strain) was added because most TPU TDS report it in place of, or alongside, a Young's modulus.",
+  "columns": {
+    "row_id": {"required": true, "unique": true, "regex": "M\\d{3}"},
+    "material": {"required": true, "enum": ["TPU", "PLA"]},
+    "shore_hardness": {"regex": "\\d{2}[AD]"},
+    "brand": {"required": true},
+    "product": {"required": true},
+    "property": {
+      "required": true,
+      "enum": ["tensile_modulus", "tensile_strength_yield", "tensile_strength_break", "elongation_break",
+               "flexural_modulus", "density", "shore_hardness_value", "price_per_kg", "stress_100pct_elongation"]
+    },
+    "value": {
+      "required": true,
+      "type": "float",
+      "min": 0,
+      "max": 10000,
+      "ranges_by": {
+        "column": "property",
+        "ranges": {
+          "tensile_modulus": {"min": 1, "max": 5000},
+          "flexural_modulus": {"min": 1, "max": 5000},
+          "tensile_strength_yield": {"min": 1, "max": 120},
+          "tensile_strength_break": {"min": 1, "max": 120},
+          "stress_100pct_elongation": {"min": 1, "max": 50},
+          "elongation_break": {"min": 0.5, "max": 1500},
+          "density": {"min": 0.9, "max": 1.5},
+          "shore_hardness_value": {"min": 60, "max": 100},
+          "price_per_kg": {"min": 5, "max": 200}
+        }
+      }
+    },
+    "unit": {"required": true, "enum": ["MPa", "%", "g/cm3", "USD/kg", "Shore A", "Shore D"]},
+    "test_standard": {"required": true},
+    "specimen": {
+      "required": true,
+      "enum": ["printed XY", "printed YZ", "printed Z", "printed XZ (vertical)", "printed (orientation not stated)",
+               "injection-moulded", "not stated", "not applicable"]
+    },
+    "source_url": {"required": true, "regex": "https?://\\S+"},
+    "source_locator": {"required": true},
+    "accessed": {"required": true, "regex": "\\d{4}-\\d{2}-\\d{2}"},
+    "notes": {}
+  },
+  "missing_tokens": ["", "na", "n/a", "unknown"],
+  "faithfulness_columns": ["value", "unit", "specimen"],
+  "id_column": "row_id"
+}

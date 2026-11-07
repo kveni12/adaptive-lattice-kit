@@ -8,12 +8,15 @@ planning estimate otherwise, and writes ../data/hand_calcs.csv plus a printed ta
   no-slip pressure   p      = SF * tau / (mu * 2 pi r^2 h) (sleeve brief: T = mu p 2 pi r^2 h)
   sleeve hoop strain eps    = d / d_rest - 1
 
-Plain Python 3, standard library only. Run: python3 sim/hand_calcs.py
+Plain Python 3, standard library only. Run: python3 sim/hand_calcs.py [--high]
 """
 import csv
 import math
 import os
+import sys
 
+# --high: use the high planning torque (torque_est_high_nm) where nothing was measured
+HIGH = "--high" in sys.argv
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
 
@@ -57,7 +60,7 @@ def main():
     rows = []
     with open(os.path.join(DATA, "containers.csv"), newline="") as f:
         for c in csv.DictReader(f):
-            tau_txt = c["torque_open_nm"] or c["torque_est_nm"]
+            tau_txt = c["torque_open_nm"] or c["torque_est_high_nm" if HIGH else "torque_est_nm"]
             if not tau_txt:
                 rows.append({"id": c["id"], "type": c["type"], "flag": "no twist closure: skipped"})
                 continue
@@ -77,7 +80,7 @@ def main():
 
     fields = ["id", "type", "cap_d_mm", "tau_nm", "tau_source", "F_bare_N", "F_push_N",
               "reduction", "p_dry_kPa", "p_wet_kPa", "hoop_strain", "r_w_needed_mm", "flag"]
-    with open(os.path.join(DATA, "hand_calcs.csv"), "w", newline="") as f:
+    with open(os.path.join(DATA, "hand_calcs_high.csv" if HIGH else "hand_calcs.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)

@@ -1,7 +1,30 @@
-# Findings so far (phases 1–6)
+# Findings so far (phases 1–10)
 
-Status as of 2026-11-03. All results below use **planning estimates** (no containers measured,
+Status as of 2026-11-07. Results use **sourced planning values and estimates** (no containers measured,
 no TPU tensile test yet). Re-run the scripts once `data/containers.csv` and `data/tensile/` are filled.
+
+## Update 2026-11-07: datasets, slip FEA, fabrication, test plan
+
+**Datasets** (`data/datasets/`, see its README). All four pass the `validate-table` gate:
+- **D1 closures** (161 rows): sourced cap torques. The planning removal torque is 0.40 N·m at 15 mm and 1.16 N·m at 35 mm (mid), up to 0.61–1.72 N·m (high).
+- **D2 materials** (116 rows): the TPU strap working stress is **5 MPa**. TPU costs $43/kg and PLA $28/kg.
+- **D3 friction** (40 rows): **no TPU-on-PP or lotion measurement exists anywhere**. The proxy design μ is 0.5 dry and 0.15 with lotion (as low as 0.05).
+- **D4 capability** (141 rows): the weakest 5% of women 56+ produce only 0.61–0.85 N·m.
+
+**Phase 7, clamp slip FEA** (`sim/clamp_fea.py`, `figures/clamp_fea_*.png`):
+- Frictional contact converged in all 4 cases, with moment balance within 0.7% and a mesh-converged slip torque.
+- The plain capstan formula **overpredicted the slip torque 1.3–2.3×**, because the soft liner puts the strap tension at a larger radius than the friction.
+- A **thick-liner capstan**, exp(μφR/r), matches the FEA within 1–10%. `sim/clamp_calcs.py` now uses it.
+
+**Re-sized clamp, using the D1–D3 inputs and the corrected model:**
+- **Push with the 70 mm handle:** ≤ 16.6 N on all 12 containers at mid torque, under the 22.2 N palm limit. At high torque the 32–35 mm caps need 23–25 N.
+- **Strap stress, lotion μ 0.15, mid torque:** 4.5–5.3 MPa, which is **at or just over the 5 MPa limit** on caps of 24 mm and up.
+- **Strap stress, worst cases** (high torque, or μ 0.05): 6–21 MPa, well over the limit.
+- **So the grip with lotion is now the critical design risk.** Next changes: a sewn nylon-webbing strap (or a 3.5 mm TPU strap), a ribbed liner bore to raise μ (Bobjer: grooves recover 25–50%), and a thinner liner (which raises R/r).
+
+**Phase 9, fabrication** (`sim/fabrication.py` → `data/bom.csv`): **$1.92 of filament and about 3.4 h of print time** (an estimate; no slicer installed). Both are inside the < $5 and < 3.5 h targets, with little margin on time.
+
+**Phase 10, testing** (`data/TEST_PROTOCOL.md`, `sim/analyze_tests.py`): tests T0–T6 with blank sheets in `data/tests/`. The analysis was checked on synthetic data (it recovers μ 0.45 to within 0.02). **First tests: T0 (which jaw the handle pivots on) and T3 (μ with lotion).**
 
 ## 1. Claims check (`data/claims_check.md`)
 None of the proposal's motivation numbers is fully supported as written:

@@ -1,0 +1,24 @@
+{
+  "_comment": "Contract for friction.csv: one row per reported friction coefficient for the TPU strap-wrench / cosmetic-cap project. value_low/value_high are dimensionless coefficients; 0-10 covers sticky occluded skin (reported up to ~4) while catching unit slips (e.g. percent). condition is a closed vocabulary with an 'other: <say what>' escape. Linkage checks that source_url_or_file resolves to a file under the starter-kit root; web sources (URLs) cannot resolve and are reported as broken by design.",
+  "columns": {
+    "row_id": {"required": true, "unique": true, "regex": "F\\d{3}"},
+    "material_1": {"required": true},
+    "material_2": {"required": true},
+    "condition": {"required": true, "regex": "(dry|water|lotion/cream|oil|soapy|other: .+)"},
+    "mu_type": {"required": true, "enum": ["static", "kinetic", "peak/not stated"]},
+    "value_low": {"required": true, "type": "float", "min": 0, "max": 10},
+    "value_high": {"type": "float", "min": 0, "max": 10},
+    "normal_load_or_pressure": {},
+    "test_method": {},
+    "source_type": {"required": true, "enum": ["paper", "standard", "handbook", "manufacturer", "thesis"]},
+    "source_title": {"required": true},
+    "source_url_or_file": {"required": true},
+    "source_locator": {"required": true},
+    "accessed": {"required": true, "regex": "\\d{4}-\\d{2}-\\d{2}"},
+    "notes": {}
+  },
+  "missing_tokens": ["", "not stated", "na", "n/a", "unknown"],
+  "faithfulness_columns": ["value_low", "value_high", "condition", "mu_type"],
+  "id_column": "row_id",
+  "linkage": {"id_column": "source_url_or_file", "file_pattern": "{id}"}
+}

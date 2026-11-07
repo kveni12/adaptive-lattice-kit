@@ -279,22 +279,25 @@ def run_case(R, mu, h=0.5, n_beta=20, verbose=True):
 
     Q = fem.functionspace(msh, ("DG", 1))
     def peak(expr, tag):
+        """max and 99th percentile of |expr| over the DG1 dofs of one material (the max sits at
+        the strap/liner separation corners, a stress singularity, so the p99 is also kept)."""
         q = fem.Function(Q)
         q.interpolate(fem.Expression(expr, Q.element.interpolation_points()))
         cells = ct.find(tag)
-        dofs = np.unique(Q.dofmap.list[cells].ravel())
-        return float(np.abs(q.x.array[dofs]).max())
+        a = np.abs(q.x.array[np.unique(Q.dofmap.list[cells].ravel())])
+        return float(a.max()), float(np.percentile(a, 99))
     e = eps(u)
-    e1 = (e[0, 0] + e[1, 1]) / 2 + ufl.sqrt(((e[0, 0] - e[1, 1]) / 2) ** 2 + e[0, 1] ** 2)
-    eps_strap = peak(e1, 2)
-    eps_liner = peak(e1, 1)
-    e_tt = peak(ufl.dot(et, e * et), 1)
-    g_rt = peak(2 * ufl.dot(er, e * et), 1)
-    strut = max(PEAK_PER_HOOP * e_tt, PEAK_PER_SHEAR * g_rt)
+    c_, d_ = (e[0, 0] + e[1, 1]) / 2, ufl.sqrt(((e[0, 0] - e[1, 1]) / 2) ** 2 + e[0, 1] ** 2)
+    e1, e2 = c_ + d_, c_ - d_
+    eps_strap, eps_strap99 = peak(e1, 2)
+    eps_liner, eps_liner99 = peak(ufl.max_value(abs(e1), abs(e2)), 1)
+    e_tt, e_tt99 = peak(ufl.dot(et, e * et), 1)
+    g_rt, g_rt99 = peak(2 * ufl.dot(er, e * et), 1)
+    strut = max(PEAK_PER_HOOP * e_tt99, PEAK_PER_SHEAR * g_rt99)
 
     r_s = R + LW + TS / 2
     ratio = last["T1_N"] / T2
-    k_thick = math.exp(mu * phi * R / (R + LW))
+    k_thick = math.exp(mu * phi * R / (R + LW + TS / 2))   # friction at R, tension at r_s
     res = dict(
         R_mm=R, cap_d_mm=D, mu=mu, wrap_deg=math.degrees(phi), container=cid, tau_ref_Nm=tau_ref,
         h_mm=h, n_cells=msh.topology.index_map(2).size_local, n_dofs=V.dofmap.index_map.size_local * 2,
@@ -310,8 +313,9 @@ def run_case(R, mu, h=0.5, n_beta=20, verbose=True):
         friction_capacity_Nm=last["M_capacity_Nmm"] / 1000,
         p_peak_fea_kPa=1e3 * pv.max(), p_peak_capstan_kPa=1e3 * T1_cc / (R * W),
         p_peak_capstan_fea_T1_kPa=1e3 * last["T1_N"] / (R * W),
-        eps_strap_peak=eps_strap, eps_strap_capstan=T1_cc / (W * TS) / E_S,
-        eps_liner_peak_homog=eps_liner, eps_liner_hoop_peak=e_tt, gamma_liner_rt_peak=g_rt,
+        eps_strap_peak=eps_strap, eps_strap_p99=eps_strap99, eps_strap_capstan=T1_cc / (W * TS) / E_S,
+        eps_liner_peak_homog=eps_liner, eps_liner_p99_homog=eps_liner99, eps_liner_hoop_peak=e_tt,
+        eps_liner_hoop_p99=e_tt99, gamma_liner_rt_peak=g_rt, gamma_liner_rt_p99=g_rt99,
         eps_strut_est=strut,
         moment_err_pct_max=max(hh["moment_err_pct"] for hh in hist),
         history=hist,
@@ -333,7 +337,7 @@ def fmt_table(rows):
                    f"{r['T1_fea_N']:6.1f} {r['T1_over_T2_fea']:6.2f} {r['exp_mu_phi']:6.2f} "
                    f"{r['tau_slip_fea_Nm']:7.3f} {r['tau_capstan_cc_Nm']:6.3f} {r['tau_capstan_rs_Nm']:6.3f} "
                    f"{r['tau_capstan_thick_Nm']:6.3f} {r['p_peak_fea_kPa']:6.0f} {r['p_peak_capstan_kPa']:6.0f} "
-                   f"{100 * r['eps_strap_peak']:5.1f}% {100 * r['eps_liner_peak_homog']:5.1f}% "
+                   f"{100 * r['eps_strap_peak']:5.1f}% {100 * r['eps_liner_p99_homog']:5.1f}% "
                    f"{100 * r['eps_strut_est']:5.1f}% {'yes' if r['slipped'] else 'NO':>4} "
                    f"{r['moment_err_pct_max']:8.1e}")
     return "\n".join(out)
@@ -356,7 +360,7 @@ def plots(rows):
             T2 = r["T2_N"]
             ax.plot(aa, 1e3 * T2 * np.exp(r["mu"] * np.radians(aa)) / (R * W), "-", color=c, lw=1.2,
                     label=f"capstan T2 e^(mu th)/(R w), mu={r['mu']}")
-            ax.plot(aa, 1e3 * T2 * np.exp(r["mu"] * np.radians(aa) * R / (R + LW)) / (R * W), "--",
+            ax.plot(aa, 1e3 * T2 * np.exp(r["mu"] * np.radians(aa) * R / (R + LW + TS / 2)) / (R * W), "--",
                     color=c, lw=1.0, label=f"thick-liner capstan, mu={r['mu']}")
         ax.set_xlim(-30, 300)
         ax.axvline(0, color="k", lw=0.5); ax.axvline(cc.math.degrees(cc.wrap(2 * R)), color="k", lw=0.5)
@@ -374,12 +378,9 @@ def plots(rows):
         msh, u, ct = r["_plot"]
         V1 = fem.functionspace(msh, ("Lagrange", 1, (2,)))
         u1 = fem.Function(V1); u1.interpolate(u)
-        X = msh.geometry.x[:, :2]
-        cells = msh.geometry.dofmap
-        U = u1.x.array.reshape(-1, 2)
-        # vertex order of V1 dofs equals geometry nodes for P1 meshes built by gmshio
-        Ug = np.zeros_like(X)
-        Ug[:] = U[np.arange(len(X))] if len(U) == len(X) else 0
+        X = V1.tabulate_dof_coordinates()[:, :2]
+        cells = V1.dofmap.list
+        Ug = u1.x.array.reshape(-1, 2)
         Xd = X + Ug
         tri = mtri.Triangulation(Xd[:, 0], Xd[:, 1], cells)
         mag = np.hypot(Ug[:, 0], Ug[:, 1])
@@ -387,8 +388,9 @@ def plots(rows):
         ax.triplot(mtri.Triangulation(X[:, 0], X[:, 1], cells), lw=0.15, color="w", alpha=0.25)
         ax.add_patch(plt.Circle((0, 0), R, fill=False, color="r", lw=1.2, ls="--"))
         ax.set_aspect("equal"); ax.axis("off")
-        ax.set_title(f"{2 * R:.0f} mm cap, mu 0.5, at slip (true scale)\n"
-                     f"cap rotated {r['beta_slip_deg']:.1f} deg CW, tight end clamped (upper right)")
+        ax.set_title(f"{2 * R:.0f} mm cap, mu 0.5, end of run (sliding), true scale\n"
+                     f"cap turned {math.degrees(r['history'][-1]['beta_rad']):.0f} deg CW; tight tail "
+                     f"clamped (lower right), T2 on upper tail", fontsize=9)
         fig.colorbar(tp, ax=ax, shrink=0.7, label="|u| (mm)")
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "clamp_fea_deformed.png"), dpi=160)
@@ -409,15 +411,16 @@ def main():
     rows.append(fine)
     coarse = rows[0]
     conv = {k: 100 * (coarse[k] / fine[k] - 1) for k in
-            ["tau_slip_fea_Nm", "T1_fea_N", "p_peak_fea_kPa", "eps_strap_peak", "eps_liner_peak_homog"]}
+            ["tau_slip_fea_Nm", "T1_fea_N", "p_peak_fea_kPa", "eps_strap_peak", "eps_strap_p99",
+              "eps_liner_peak_homog", "eps_liner_p99_homog"]}
 
     plots(rows)
     print("\n" + fmt_table(rows))
-    print("\ncap mm; T N; tau N*m; p kPa (peak cap pressure at slip); eStrap/eLin = peak max-principal "
-          "strain in strap / homogenized liner; eStrut = local strut estimate via tier-1 factors.\n"
+    print("\ncap mm; T N; tau N*m; p kPa (peak cap pressure at slip); eStrap = peak max-principal strain "
+          "in the strap; eLin = 99th-pct |principal| homogenized liner strain (max in JSON); eStrut = local strut estimate via tier-1 factors.\n"
           "tauCC = capstan (T1-T2)(R+3) at SF 1 (= reference container torque, clamp_calcs lever);"
           " tauRs = same with the strap-centreline lever R+4.25 (the FEA's lever);\n"
-          "tauThk = thick-liner capstan e^(mu phi R/(R+3)), lever R+4.25. bal% = max |M_handle - M_cap| / M_cap.")
+          "tauThk = thick-liner capstan e^(mu phi R/(R+4.25)), lever R+4.25. bal% = max |M_handle - M_cap| / M_cap.")
     print("mesh change h 0.5 vs 0.25 (%): " + ", ".join(f"{k} {v:+.2f}" for k, v in conv.items()))
     out = {"model": __doc__.split("Run:")[0].strip(),
            "params": dict(E_theta=E_TH, E_r=E_R, G_rtheta=G_RT, E_strap=E_S, nu_strap=NU_S, kn=KN,

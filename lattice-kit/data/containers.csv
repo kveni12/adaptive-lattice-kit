@@ -1,13 +1,13 @@
-id,product,type,closure,cap_d_mm,cap_h_mm,surface,torque_open_nm,torque_est_nm,torque_est_basis,pump_force_n,status,notes
-C01,,serum,dropper-thread,15,18,ribbed,,0.30,proposal assumption (0.30 N·m small cap),,planning,smallest cap in sleeve range
-C02,,serum,dropper-thread,18,20,smooth,,0.30,proposal assumption (0.30 N·m small cap),,planning,
-C03,,dropper,dropper-thread,20,22,tapered,,0.30,proposal assumption (0.30 N·m small cap),,planning,tapered: check sleeve seats
-C04,,lotion,pump-lock,22,10,ribbed,,0.30,proposal assumption (0.30 N·m small cap),,planning,twist-lock pump; pump force for topper
-C05,,lotion,pump-lock,24,10,smooth,,0.30,proposal assumption (0.30 N·m small cap),,planning,pump force for topper
-C06,,serum,screw-cap,24,15,smooth,,0.58,"Kim 2022 ref [38], 40 mm cap starting torque (low end)",,planning,
-C07,,lotion,screw-cap,28,15,ribbed,,1.13,"16 CFR 1700.20 test closures resecured at 10 in-lb (28 mm)",,planning,
-C08,,lotion,flip-top-screw,28,18,smooth,,1.13,"16 CFR 1700.20 test closures resecured at 10 in-lb (28 mm)",,planning,
-C09,,serum,screw-cap,30,21,smooth,,1.54,"Kim 2022 ref [38], 30x21 mm cap starting torque",,planning,
-C10,,jar,screw-cap,32,12,smooth,,1.10,"Arthritis Australia limit (10 lb-in)",,planning,
-C11,,jar,screw-cap,35,14,ribbed,,1.10,"Arthritis Australia limit (10 lb-in)",,planning,largest cap in sleeve range
-C12,,compact,friction-lid,35,8,smooth,,,"not a twist closure: sleeve does not apply; test with stabilizer only",,planning,
+id,product,type,closure,cap_d_mm,cap_h_mm,surface,torque_open_nm,torque_est_nm,torque_est_high_nm,torque_est_basis,pump_force_n,status,notes
+C01,,serum,dropper-thread,15,18,ribbed,,0.40,0.61,"closures dataset planning removal torque (mid / high), interpolated by diameter",,planning,smallest cap in sleeve range; no dropper/pump-lock data: screw-cap curve used
+C02,,serum,dropper-thread,18,20,smooth,,0.48,0.68,"closures dataset planning removal torque (mid / high), interpolated by diameter",,planning,no dropper/pump-lock data: screw-cap curve used
+C03,,dropper,dropper-thread,20,22,tapered,,0.57,0.81,"closures dataset planning removal torque (mid / high), interpolated by diameter",,planning,tapered: check sleeve seats; no dropper/pump-lock data: screw-cap curve used
+C04,,lotion,pump-lock,22,10,ribbed,,0.65,0.95,"closures dataset planning removal torque (mid / high), interpolated by diameter",,planning,twist-lock pump; pump force for topper; no dropper/pump-lock data: screw-cap curve used
+C05,,lotion,pump-lock,24,10,smooth,,0.79,1.22,"closures dataset planning removal torque (mid / high), interpolated by diameter",,planning,pump force for topper; no dropper/pump-lock data: screw-cap curve used
+C06,,serum,screw-cap,24,15,smooth,,0.79,1.22,"closures dataset planning removal torque (mid / high), interpolated by diameter",,planning,
+C07,,lotion,screw-cap,28,15,ribbed,,0.93,1.42,"closures dataset planning removal torque (mid / high), interpolated by diameter",,planning,
+C08,,lotion,flip-top-screw,28,18,smooth,,0.93,1.42,"closures dataset planning removal torque (mid / high), interpolated by diameter",,planning,
+C09,,serum,screw-cap,30,21,smooth,,1.01,1.53,"closures dataset planning removal torque (mid / high), interpolated by diameter",,planning,
+C10,,jar,screw-cap,32,12,smooth,,1.09,1.64,"closures dataset planning removal torque (mid / high), interpolated by diameter",,planning,
+C11,,jar,screw-cap,35,14,ribbed,,1.16,1.72,"closures dataset planning removal torque (mid / high), interpolated by diameter",,planning,largest cap in sleeve range
+C12,,compact,friction-lid,35,8,smooth,,,,not a twist closure: sleeve does not apply; test with stabilizer only,,planning,
