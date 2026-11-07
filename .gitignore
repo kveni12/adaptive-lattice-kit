@@ -14,3 +14,6 @@ __pycache__/
 # OS / editor junk
 .DS_Store
 ~$*
+
+# ANM liner arrays (~19 MB, regenerate with sim/anm_liner "How to rerun"); the .json summaries are kept
+lattice-kit/sim/anm_liner/*.npz

@@ -3,6 +3,18 @@
 Status as of 2026-11-07. Results use **sourced planning values and estimates** (no containers measured,
 no TPU tensile test yet). Re-run the scripts once `data/containers.csv` and `data/tensile/` are filled.
 
+## Update 2026-11-07 (later): ANM inverse design of the liner
+
+Method from the class ANM reproduction (Chen et al. 2014, `anm_reproduction/`), applied to the real 3D rhombic liner (`sim/anm_liner/`, `figures/anm_liner_*.png`, `cad/out/liner_anm.stl`):
+- **Setup:** solid TPU, neo-Hookean (E 26 MPa, ν 0.45), 98,298 linear tets. Design case C01: 15 mm cap, 0.40 N·m × SF 1.5, μ 0.5, thick-liner capstan loads (T1 75 N, T2 24 N), V-jaw flank patches, and a least-work rigid-cap reaction. All six load resultants balance to 1e-12.
+- **Result:** one ANM step gives the rest shape. The forward PK1 solve from it lands on the target to **7e-15 mm**. A control started from a wrong rest shape misses by 0.56 mm.
+- **What to print:** an **undersized bore of about 14.2 mm** (best-fit radius 7.11 mm instead of 7.5), with two small lobes at the jaw flanks (wall up to +0.5 mm), a 3–6° pre-twist of the outer surface toward the slack end, and 0.4 mm extra height. Shape change is 1.1 mm max. It agrees within about 3% at a finer mesh.
+- **Naive vs designed:** under the prescribed cap pressure, the plain 15 mm liner opens 0.3–0.73 mm off the cap all round, while the designed one sits on it. With real contact, the strap pushes both liners onto the cap (no lift-off either way). The designed liner reaches the intended pressure (285 N of 286 N, versus 268 N) and needs about 3 N of friction to hold its shape, versus 157 N.
+- **Caveats:**
+  - Some struts thin to 0.69 mm, below the 0.8 mm two-perimeter limit. Thicken them and rerun before printing.
+  - Under prescribed loads alone, the liner buckles at 2–33% of the design load. Friction and the strap stabilize it, so watch printed struts under the jaw flanks for "rolling".
+  - Only one design point (dry, at slip): the working load is 2/3 of it, and lotion roughly doubles it. The 20 mm cap and the TPU values are untested.
+
 ## Update 2026-11-07: datasets, slip FEA, fabrication, test plan
 
 **Datasets** (`data/datasets/`, see its README). All four pass the `validate-table` gate:

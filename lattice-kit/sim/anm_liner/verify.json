@@ -1,0 +1,94 @@
+{
+ "pk1_residual_at_target": 7.225543460023234e-13,
+ "pk1_residual_at_target_naive": 0.9999999999999984,
+ "forward_steps": [
+  {
+   "a": 285.02130948566605,
+   "lam": 1.0,
+   "pred_res": 7.663434918153032e-07,
+   "newton": 1,
+   "res": 1.0091012064041128e-12,
+   "t": 24.20791006088257
+  }
+ ],
+ "forward_time_s": 24.208049058914185,
+ "forward_err_with_springs_max_mm": 5.601892536230164e-12,
+ "forward_spring_force_max_N": 2.1137464580673737e-12,
+ "forward_polish_its": 1,
+ "forward_polish_res": 7.318282348797681e-13,
+ "forward_polish_log": [
+  7.732532128538466e-12,
+  7.318282348797681e-13
+ ],
+ "forward_err_max_mm": 6.993523870246153e-15,
+ "forward_err_mean_mm": 2.942098195734862e-15,
+ "forward_pin_reactions_N": [
+  -1.8661287792820502e-15,
+  1.0217521273503394e-14,
+  -3.382710778154774e-17,
+  8.081209312837956e-15,
+  -1.6840695504782843e-14,
+  1.0835950192689126e-14
+ ],
+ "stick_k_N_per_mm3": 10.0,
+ "designed_bore": {
+  "pinned_frame": {
+   "max_gap_mm": 6.2998575245387656e-09,
+   "rms_gap_mm": 1.4722591647492647e-09,
+   "max_abs_mm": 6.2998575245387656e-09,
+   "liftoff_area_frac": 0.0,
+   "liftoff_arc_frac": 0.0,
+   "max_penetration_mm": 5.744509756766547e-09
+  },
+  "best_fit": {
+   "max_gap_mm": 6.301434929412153e-09,
+   "rms_gap_mm": 1.472258716917614e-09,
+   "max_abs_mm": 6.301434929412153e-09,
+   "liftoff_area_frac": 0.0,
+   "liftoff_arc_frac": 0.0,
+   "max_penetration_mm": 5.7460720626068e-09,
+   "shift_mm": [
+    1.6481393184227044e-12,
+    -8.643614221122916e-15
+   ]
+  }
+ },
+ "control_halfway_miss_max_mm": 0.5575101180964079,
+ "control_halfway_spring_force_max_N": 0.05009808569665569,
+ "naive_steps": [
+  {
+   "a": 89.70121559051485,
+   "lam": 1.0,
+   "pred_res": 7.735412420391523e-08,
+   "newton": 1,
+   "res": 7.813202477205905e-13,
+   "t": 25.187196969985962
+  }
+ ],
+ "naive_time_s": 25.187539100646973,
+ "naive_bore": {
+  "pinned_frame": {
+   "max_gap_mm": 1.1245940668521293,
+   "rms_gap_mm": 0.5656956013484017,
+   "max_abs_mm": 1.1245940668521293,
+   "liftoff_area_frac": 0.9100030253268419,
+   "liftoff_arc_frac": 0.9385474860335196,
+   "max_penetration_mm": 0.02013721559489312
+  },
+  "best_fit": {
+   "max_gap_mm": 0.7334594942396873,
+   "rms_gap_mm": 0.4636734546887089,
+   "max_abs_mm": 0.7334594942396873,
+   "liftoff_area_frac": 0.9999999999999998,
+   "liftoff_arc_frac": 1.0,
+   "max_penetration_mm": 0.0,
+   "shift_mm": [
+    0.25978976684176763,
+    -0.3632952388597874
+   ]
+  }
+ },
+ "naive_spring_force_sum_N": 140.24524289472782,
+ "applied_load_sum_N": 595.9586002906532,
+ "naive_pure_newton_residual": NaN
+}
