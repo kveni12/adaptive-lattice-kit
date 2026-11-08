@@ -26,7 +26,7 @@
 5. **Phase 10, testing:** a test protocol, blank data sheets and `sim/analyze_tests.py` (run on synthetic data so it's ready when you measure). The first test is which jaw the handle pivots on.
 6. **Show it:** one page with the design, renders, datasets, results and open risks, published as a private artifact.
 7. Commit and push.
-8. **ANM inverse liner** (class method, done 2026-11-07): solve for the liner's printed rest shape so that it lands on a 15 mm cap under the strap load (`lattice-kit/sim/anm_liner/`). Result: print a 14.4 mm bore with 0.95 mm target struts (rerun done; thinnest strut 0.83 mm). Still to do: run the 20 mm cap case, and rebuild the shape in CadQuery as a STEP file.
+8. **ANM inverse liner** (class method, done 2026-11-07): solve for the liner's printed rest shape so that it lands on a 15 mm cap under the strap load (`lattice-kit/sim/anm_liner/`). Result: print a 14.4 mm bore with 0.95 mm target struts (rerun done; thinnest strut 0.83 mm). The 20 mm cap check is done (still grips, 1.9× friction margin). Still to do: rebuild the shape in CadQuery as a STEP file.
 
 ## Later (needs you)
 Measure the 12 containers, tensile-test TPU dogbones, print the kit, and run the protocol. The scripts recompute everything when the blank columns are filled in.

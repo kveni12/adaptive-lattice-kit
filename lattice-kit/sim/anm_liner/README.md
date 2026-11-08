@@ -23,6 +23,26 @@ The first run (target struts 0.8 mm, the CAD default) thinned some struts to 0.6
 | Contact: cap normal force, naive / designed (design 286 N) | 268 / 285 N | 266 / 286 N |
 | Contact: stick force needed, naive / designed | 157 / 3 N | 154 / 3 N |
 
+## Off-design check: the same liner on a 20 mm cap (`cap20.py`, `figures/anm_liner_cap20.png`)
+
+The 0.95 mm liner designed for 15 mm, slipped onto a rigid 20 mm cap by contact (cap radius ramped in 30 steps, frictionless at the end), then loaded with C03 at slip (0.57 N·m × 1.5, μ 0.5, wrap 223.4°; strap, jaw and capstan friction built on the fitted shape, cap normal from contact, stick springs anchored at the fitted shape). Supports are 6 single dofs that allow free radial growth; their reactions stay under 0.72 N, against 326 N of contact.
+
+| | Designed (14.4 mm bore) | Plain (15 mm bore) |
+|---|---|---|
+| Fit squeeze, no strap | 93 N | 79 N |
+| Bore hoop stretch | 39 % | 33 % |
+| Height on the cap | 13.4 mm | 13.4 mm |
+| Bore lift-off, loaded | 0.7 % of area | 0.1 % |
+| Contact normal, loaded | 326 N | 319 N |
+| Friction torque available μRΣN / required | **1.90×** | 1.86× |
+| Bore nodes needing more than μN (local slip) | 39 % | 29 % |
+| Strain, 99th pct / max | 0.21 / 0.37 | 0.18 / 0.32 |
+
+- **The liner still grips a 20 mm cap.** It stays on the cap and has about 1.9× the friction torque it needs. Locally, a third of the bore would slip and shed friction to its neighbours. This model holds those nodes with stick springs, so read the margin as global, not as no-slip.
+- **The designed bore costs little off-design.** It squeezes harder (93 vs 79 N) and strains slightly more than a plain liner. Strain above the 0.3 design limit sits in 0.01 % of the volume (single elements at strut joints). TPU 95A breaks well beyond that, but creep at those joints is worth watching.
+- The liner shortens to 13.4 mm on a 20 mm cap: the rhombic lattice trades hoop stretch for height.
+- Rerun: `/usr/bin/python3 cap20.py` (about 45 min with no sleep), then `/usr/bin/python3 cap20_figure.py`.
+
 The tables further down are from v1. The conclusions are unchanged; the thicker struts make the liner stiffer, so the corrections are smaller. `stability.json` (buckling factors) was not rerun and is still from v1. `rest_shape.py` prints RuntimeWarnings from the macOS Accelerate matmul; the arrays are finite and the numbers are unaffected.
 
 ## Results at a glance

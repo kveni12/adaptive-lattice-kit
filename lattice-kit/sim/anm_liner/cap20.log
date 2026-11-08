@@ -1,0 +1,92 @@
+  [designed fit] Rc 6.981: Newton x6, residual 1.5e-13, step stick 3.08 N, t=40s
+  [designed fit] Rc 7.085: Newton x7, residual 1.5e-16, step stick 8.94 N, t=84s
+  [designed fit] Rc 7.189: Newton x7, residual 6.6e-11, step stick 15.59 N, t=128s
+  [designed fit] Rc 7.293: Newton x7, residual 8.9e-12, step stick 20.61 N, t=171s
+  [designed fit] Rc 7.397: Newton x8, residual 4.0e-15, step stick 25.14 N, t=219s
+  [designed fit] Rc 7.502: Newton x7, residual 4.1e-11, step stick 28.63 N, t=262s
+  [designed fit] Rc 7.606: Newton x7, residual 4.6e-15, step stick 31.57 N, t=305s
+  [designed fit] Rc 7.710: Newton x7, residual 1.2e-15, step stick 34.14 N, t=347s
+  [designed fit] Rc 7.814: Newton x7, residual 4.8e-15, step stick 36.49 N, t=390s
+  [designed fit] Rc 7.918: Newton x7, residual 1.2e-11, step stick 38.67 N, t=432s
+  [designed fit] Rc 8.022: Newton x7, residual 2.1e-15, step stick 40.69 N, t=475s
+  [designed fit] Rc 8.126: Newton x6, residual 3.6e-11, step stick 42.58 N, t=512s
+  [designed fit] Rc 8.230: Newton x6, residual 3.8e-11, step stick 44.32 N, t=549s
+  [designed fit] Rc 8.334: Newton x6, residual 2.1e-11, step stick 45.94 N, t=585s
+  [designed fit] Rc 8.438: Newton x6, residual 8.8e-11, step stick 47.47 N, t=621s
+  [designed fit] Rc 8.543: Newton x7, residual 6.3e-13, step stick 48.90 N, t=664s
+  [designed fit] Rc 8.647: Newton x6, residual 5.2e-11, step stick 50.23 N, t=701s
+  [designed fit] Rc 8.751: Newton x7, residual 1.0e-13, step stick 51.45 N, t=743s
+  [designed fit] Rc 8.855: Newton x6, residual 7.1e-11, step stick 52.57 N, t=779s
+  [designed fit] Rc 8.959: Newton x6, residual 6.4e-11, step stick 53.64 N, t=816s
+  [designed fit] Rc 9.063: Newton x7, residual 3.1e-14, step stick 54.66 N, t=858s
+  [designed fit] Rc 9.167: Newton x6, residual 4.3e-11, step stick 55.61 N, t=894s
+  [designed fit] Rc 9.271: Newton x7, residual 1.4e-14, step stick 56.52 N, t=937s
+  [designed fit] Rc 9.375: Newton x7, residual 1.4e-13, step stick 57.35 N, t=979s
+  [designed fit] Rc 9.479: Newton x7, residual 7.1e-16, step stick 58.15 N, t=1021s
+  [designed fit] Rc 9.584: Newton x7, residual 2.6e-16, step stick 58.90 N, t=1064s
+  [designed fit] Rc 9.688: Newton x6, residual 3.3e-11, step stick 59.61 N, t=2197s
+  [designed fit] Rc 9.792: Newton x7, residual 1.3e-13, step stick 60.28 N, t=6877s
+  [designed fit] Rc 9.896: Newton x6, residual 4.3e-11, step stick 60.91 N, t=8560s
+  [designed fit] Rc 10.000: Newton x6, residual 6.7e-11, step stick 61.50 N, t=8598s
+  [designed fit] stick removed: {'its': 10, 'res': 1.6748639033303898e-13}
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:235: RuntimeWarning: divide by zero encountered in matmul
+  df = (B6.T @ lam).reshape(-1, 3)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:235: RuntimeWarning: overflow encountered in matmul
+  df = (B6.T @ lam).reshape(-1, 3)
+/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/lattice-kit/sim/anm_liner/common.py:235: RuntimeWarning: invalid value encountered in matmul
+  df = (B6.T @ lam).reshape(-1, 3)
+  [designed load] lambda 0.1: Newton x6, residual 2.0e-11, t=8700s
+  [designed load] lambda 0.2: Newton x6, residual 1.5e-12, t=8737s
+  [designed load] lambda 0.3: Newton x5, residual 2.4e-12, t=8768s
+  [designed load] lambda 0.4: Newton x5, residual 1.5e-12, t=8799s
+  [designed load] lambda 0.5: Newton x4, residual 4.0e-11, t=8823s
+  [designed load] lambda 0.6: Newton x4, residual 2.4e-11, t=8848s
+  [designed load] lambda 0.7: Newton x4, residual 1.6e-12, t=8873s
+  [designed load] lambda 0.8: Newton x5, residual 1.5e-12, t=8903s
+  [designed load] lambda 0.9: Newton x4, residual 1.5e-12, t=8927s
+  [designed load] lambda 1.0: Newton x4, residual 1.8e-12, t=8952s
+designed: fit  contact 93.4 N, bore r 10.028, wall 3.026, H 13.38, strain max 0.389 p99 0.208, pin reactions max 7.04e-01 N
+designed: load contact 325.7 N, lift-off 0.007, tau avail/req 1627/855 N*mm, nodes over mu 0.392, stick bore/outer 80.4/60.3 N, strain max 0.372, pins max 7.14e-01 N
+  [naive fit] Rc 7.582: Newton x8, residual 5.8e-15, step stick 13.55 N, t=52s
+  [naive fit] Rc 7.666: Newton x10, residual 1.9e-15, step stick 18.41 N, t=114s
+  [naive fit] Rc 7.749: Newton x9, residual 6.2e-13, step stick 21.15 N, t=169s
+  [naive fit] Rc 7.832: Newton x7, residual 2.9e-11, step stick 23.32 N, t=211s
+  [naive fit] Rc 7.916: Newton x7, residual 4.7e-11, step stick 25.32 N, t=253s
+  [naive fit] Rc 7.999: Newton x7, residual 1.2e-11, step stick 27.20 N, t=295s
+  [naive fit] Rc 8.083: Newton x8, residual 4.3e-16, step stick 28.99 N, t=344s
+  [naive fit] Rc 8.166: Newton x7, residual 1.0e-11, step stick 30.67 N, t=388s
+  [naive fit] Rc 8.249: Newton x7, residual 7.6e-12, step stick 32.25 N, t=432s
+  [naive fit] Rc 8.333: Newton x7, residual 7.5e-12, step stick 33.73 N, t=474s
+  [naive fit] Rc 8.416: Newton x7, residual 3.4e-12, step stick 35.11 N, t=517s
+  [naive fit] Rc 8.499: Newton x7, residual 7.7e-13, step stick 36.39 N, t=559s
+  [naive fit] Rc 8.583: Newton x7, residual 6.9e-14, step stick 37.59 N, t=601s
+  [naive fit] Rc 8.666: Newton x7, residual 6.4e-12, step stick 38.70 N, t=643s
+  [naive fit] Rc 8.749: Newton x7, residual 5.4e-13, step stick 39.73 N, t=686s
+  [naive fit] Rc 8.833: Newton x7, residual 1.5e-15, step stick 40.69 N, t=728s
+  [naive fit] Rc 8.916: Newton x7, residual 1.9e-16, step stick 41.58 N, t=770s
+  [naive fit] Rc 9.000: Newton x7, residual 2.3e-13, step stick 42.42 N, t=812s
+  [naive fit] Rc 9.083: Newton x6, residual 3.3e-11, step stick 43.22 N, t=849s
+  [naive fit] Rc 9.166: Newton x6, residual 1.3e-11, step stick 43.96 N, t=885s
+  [naive fit] Rc 9.250: Newton x7, residual 1.6e-16, step stick 44.67 N, t=927s
+  [naive fit] Rc 9.333: Newton x6, residual 8.5e-11, step stick 45.34 N, t=963s
+  [naive fit] Rc 9.416: Newton x7, residual 1.2e-16, step stick 45.97 N, t=1005s
+  [naive fit] Rc 9.500: Newton x6, residual 5.7e-11, step stick 46.57 N, t=1042s
+  [naive fit] Rc 9.583: Newton x7, residual 4.1e-16, step stick 47.14 N, t=1084s
+  [naive fit] Rc 9.667: Newton x7, residual 1.7e-16, step stick 47.69 N, t=1127s
+  [naive fit] Rc 9.750: Newton x6, residual 6.9e-11, step stick 48.20 N, t=1164s
+  [naive fit] Rc 9.833: Newton x6, residual 2.5e-11, step stick 48.69 N, t=1200s
+  [naive fit] Rc 9.917: Newton x7, residual 1.4e-15, step stick 49.15 N, t=1243s
+  [naive fit] Rc 10.000: Newton x7, residual 2.4e-15, step stick 49.60 N, t=1286s
+  [naive fit] stick removed: {'its': 10, 'res': 1.008004360230811e-12}
+  [naive load] lambda 0.1: Newton x5, residual 1.5e-12, t=1381s
+  [naive load] lambda 0.2: Newton x5, residual 1.5e-12, t=1411s
+  [naive load] lambda 0.3: Newton x4, residual 1.5e-12, t=1436s
+  [naive load] lambda 0.4: Newton x5, residual 1.5e-12, t=1466s
+  [naive load] lambda 0.5: Newton x4, residual 1.5e-12, t=1490s
+  [naive load] lambda 0.6: Newton x4, residual 1.5e-12, t=1514s
+  [naive load] lambda 0.7: Newton x4, residual 1.5e-12, t=1539s
+  [naive load] lambda 0.8: Newton x4, residual 1.5e-12, t=1563s
+  [naive load] lambda 0.9: Newton x4, residual 1.5e-12, t=1587s
+  [naive load] lambda 1.0: Newton x4, residual 1.5e-12, t=1611s
+naive: fit  contact 79.3 N, bore r 10.006, wall 2.951, H 13.45, strain max 0.334 p99 0.180, pin reactions max 3.55e-02 N
+naive: load contact 319.2 N, lift-off 0.001, tau avail/req 1595/855 N*mm, nodes over mu 0.291, stick bore/outer 81.0/58.6 N, strain max 0.324, pins max 5.73e-01 N

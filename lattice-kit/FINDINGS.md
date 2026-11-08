@@ -11,9 +11,10 @@ Method from the class ANM reproduction (Chen et al. 2014, `anm_reproduction/`), 
 - **What to print** (rerun with 0.95 mm target struts so every strut stays printable): an **undersized bore of about 14.4 mm** (best-fit radius 7.21 mm instead of 7.5), small lobes at the jaw flanks (wall up to +0.43 mm), an outer-vs-bore pre-twist of up to 4.6°, and a slightly taller part. Shape change is 0.78 mm max. The thinnest strut in the printed shape is **0.83 mm** (median 0.94), above the 0.8 mm limit. File: `cad/out/liner_anm.stl`.
 - **Naive vs designed:** under the prescribed cap pressure, the plain 15 mm liner opens up to 0.57 mm off the cap, while the designed one sits on it. With real contact, the strap pushes both liners onto the cap (no lift-off either way). The designed liner reaches the intended pressure (286 N of 286 N, versus 266 N) and needs about 3 N of friction to hold its shape, versus 154 N.
 - **First run** (0.8 mm target struts, kept in `sim/anm_liner/v1_t0.8/`) gave a 14.2 mm bore but thinned struts to 0.69 mm, too thin to print.
+- **On a 20 mm cap** (`sim/anm_liner/cap20.py`, `figures/anm_liner_cap20.png`; C03, 0.57 N·m × 1.5, dry): the same liner slips on with 93 N of squeeze, stays on the cap (0.7 % lift-off) and has **1.9× the friction torque it needs**. The plain liner gives 1.86×. About a third of the bore slips locally. Peak strain is 0.21 at the 99th percentile; 0.01 % of the volume exceeds the 0.3 design limit. The liner shortens to 13.4 mm.
 - **Caveats:**
   - Under prescribed loads alone, the liner buckles at a fraction of the design load. Friction and the strap stabilize it, so watch printed struts under the jaw flanks for "rolling".
-  - Only one design point (dry, at slip): the working load is 2/3 of it, and lotion roughly doubles it. The 20 mm cap and the TPU values are untested.
+  - Only one design point (dry, at slip): the working load is 2/3 of it, and lotion roughly doubles it. The TPU values are untested, and the 20 mm check is dry only.
   - The thicker struts add about 17% liner volume (929 → 1083 mm³); `data/bom.csv` still uses the 0.8 mm liner.
 
 ## Update 2026-11-07: datasets, slip FEA, fabrication, test plan
