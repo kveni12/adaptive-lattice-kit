@@ -1,0 +1,10 @@
+cap_d_mm,wrap_deg,pivot,plus_y_mm_per_rad,minus_y_mm_per_rad,strap_tightens,minus_y_loosens
+15,204.5,+Y,22.44,3.09,yes,no
+18,216.2,+Y,23.95,0.84,yes,no
+20,223.4,+Y,24.6,-0.79,yes,yes
+22,230.2,+Y,25.01,-2.46,yes,yes
+24,236.6,+Y,25.2,-4.12,yes,yes
+28,247.8,+Y,25.14,-7.28,yes,yes
+30,252.7,+Y,24.96,-8.74,yes,yes
+32,257.2,+Y,24.73,-10.1,yes,yes
+35,263.1,+Y,24.37,-11.95,yes,yes

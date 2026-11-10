@@ -3,6 +3,18 @@
 Status as of 2026-11-07. Results use **sourced planning values and estimates** (no containers measured,
 no TPU tensile test yet). Re-run the scripts once `data/containers.csv` and `data/tensile/` are filled.
 
+## Update 2026-11-10: pivot, liner comparison, exclusion, lotion strap
+
+No kit was printed and no container was measured. These four scripts use the CAD geometry, the unit-cell sweep, and the capability table.
+
+**Pivot** (`sim/pivot_check.py`, `data/pivot_check.csv`). A push of the grip toward +Y can bear only on the **+Y** jaw. That pivot tightens the strap on every cap from 15 to 35 mm (22–25 mm of strap per radian). The −Y jaw is not a possible pivot for this push. If the handle were turned about −Y anyway, the strap loosens from 20 mm upward (−0.8 mm/rad at 20 mm, −12 mm/rad at 35 mm) and still tightens slightly at 15 and 18 mm. Wrap angles match `strap_clamp.plan()` within 0.05°. A filmed print is still the check that the strap was routed on the +Y face.
+
+**Liner vs solid sleeve vs no liner** (`sim/liner_compare.py`, `data/liner_compare.csv`). At the same 188 N strap tension (15 × 2.5 mm at 5 MPa) the lattice and a solid TPU sleeve of the same wall slip at the same torque: 1.50 N·m dry / 0.64 N·m with lotion on a 15 mm cap. The cell shape does not add friction. No liner slips sooner (1.29 / 0.60 N·m) because the strap sits on a smaller radius. Wind-up goes the other way. The design cell's G_tz is 1.70 MPa against 8.97 MPa for solid TPU, so the lattice twists about five times further before the cap moves (3.9° vs 0.7° at the 15 mm dry slip torque). On slip torque and on wind-up, the lattice is not an improvement over a solid sleeve.
+
+**Exclusion** (`sim/exclusion.py`, `data/exclusion.csv`). For the 30 Silva women aged 56+ (mean of five bottles, dominant hand, best of two trials: 0.64–2.05 N·m), bare-hand exclusion at the planning torques runs from 0% at 0.40 N·m to 30% at 1.16 N·m. Nayak & Queiroga's healthy women 55–85 (mean 2.37, SD 0.79 N·m) exclude 0.6–6%. With the 70 mm handle the push is 5.7–16.6 N. Against the female index-pinch distribution (mean 40.4 N, SD 9.6 N, a stand-in because the capability table has no palm-push data) that push excludes under 1%, dry, on every cap. With lotion the 2.5 mm strap passes 5 MPa only through C04 (22 mm). From C05 upward the strap yields and the kit excludes everyone, strength aside.
+
+**Lotion strap** (`sim/lotion_design.py`, `data/lotion_design.csv`). At μ 0.15 the mid band needs a **2.7 mm** TPU strap and the high band a **4.1 mm** strap, against 2.5 mm now. A ribbed bore, taken as +25% friction (the low end of the groove range already cited here, not a test of this liner), clears the mid band and none of the high band. A 15 mm nylon webbing checked at 400 N working tension clears both bands. The push at 70 mm still exceeds 22.2 N on the high estimates for C10 (23.4 N) and C11 (24.6 N). Those two need a longer handle. The strap change does not.
+
 ## Update 2026-11-07 (later): ANM inverse design of the liner
 
 Method from the class ANM reproduction (Chen et al. 2014, `anm_reproduction/`), applied to the real 3D rhombic liner (`sim/anm_liner/`, `figures/anm_liner_*.png`, `cad/out/liner_anm.stl`):
