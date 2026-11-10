@@ -1,0 +1,31 @@
+{
+ "px_per_mm": 13.333333333333334,
+ "azim": -120.0,
+ "elev": 35.0,
+ "tools": {
+  "clamp": {
+   "file": "slide_clamp.png",
+   "elev": 35.0,
+   "w_px": 1187,
+   "h_px": 694,
+   "w_mm": 89.0,
+   "h_mm": 52.0
+  },
+  "pump_topper": {
+   "file": "slide_pump_topper.png",
+   "elev": -30.0,
+   "w_px": 626,
+   "h_px": 357,
+   "w_mm": 46.9,
+   "h_mm": 26.8
+  },
+  "stabilizer": {
+   "file": "slide_stabilizer.png",
+   "elev": 35.0,
+   "w_px": 954,
+   "h_px": 752,
+   "w_mm": 71.5,
+   "h_mm": 56.4
+  }
+ }
+}
