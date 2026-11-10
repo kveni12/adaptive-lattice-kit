@@ -30,8 +30,8 @@ Close each container by hand as it came. Measure the peak opening torque 3 times
 This is a belt-friction test of the liner on the cap. Use the 15 mm and 35 mm caps, coated with lotion. Fit the liner and wrap the strap with the handle removed, at the same wrap angle as in the kit (204° on 15 mm, 263° on 35 mm).
 - Hang a known weight on the slack end (T2 = 2, 5 and 10 N).
 - Turn the container with the torque gauge on its body until the liner slips. Record the slip torque.
-- **Calculation:** T1 = T2 + τ/R, so μ_eff = ln(T1/T2)/φ. `analyze_tests.py` does this using the CAD wrap angle.
-- **Target:** μ_eff of 0.40 or more.
+- **Calculation:** the thick-liner capstan used by the design, τ = (T1 − T2) · r with T1/T2 = exp(μ · φ · R_cap / r). `analyze_tests.py` inverts that. r is the strap midline over the 3 mm liner, not the cap radius.
+- **Target:** μ_eff at least 0.15, the lotion value the strap was sized for. A higher measurement means the sizing was conservative. The old 0.40 line is not the pass criterion.
 - **Sheet:** `tests/t3_slip.csv`
 
 ## T4. Durability

@@ -16,16 +16,14 @@ import math
 import os
 import sys
 
+from clamp_geometry import cap_path
+
 # --high: use the high planning torque (torque_est_high_nm) where nothing was measured
 HIGH = "--high" in sys.argv
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
 
 SF = 1.5
-# strap wrap angle (deg) vs cap diameter (mm), from cad/strap_clamp.py plan()["wrap_table_deg"]
-# at the defaults (fixed end leaves through the jaw apex)
-WRAP = [(15, 204.5), (18, 216.2), (20, 223.4), (22, 230.2), (24, 236.6), (28, 247.8),
-        (30, 252.7), (32, 257.2), (35, 263.1)]
 # liner-on-cap friction, from data/datasets/friction_README.md (proxy data: no TPU-on-PP or lotion
 # measurement exists): dry typical 0.5, lotion typical 0.15, lotion low 0.05 (stress case)
 MU = {"dry": 0.5, "wet": 0.15, "wetlow": 0.05}
@@ -39,33 +37,72 @@ F_PALM, F_PINCH = 22.2, 11.1  # N, Arthritis Foundation palm / multi-finger and 
 L_HANDLE = [30, 50, 70]       # mm, handle grip distance from the cap axis
 
 
-def wrap(d_mm):
-    """Wrap angle in radians, linear between the CAD points (clamped at the ends)."""
-    pts = WRAP
-    if d_mm <= pts[0][0]:
-        return math.radians(pts[0][1])
-    for (d0, a0), (d1, a1) in zip(pts, pts[1:]):
-        if d_mm <= d1:
-            return math.radians(a0 + (a1 - a0) * (d_mm - d0) / (d1 - d0))
-    return math.radians(pts[-1][1])
+class _Jaw:
+    """Defaults from ClampParams, with strap thickness and liner wall overridable."""
+
+    def __init__(self, strap_t=STRAP_T, liner=LINER):
+        self.strap_t = strap_t
+        self.liner_wall = liner
+        self.strap_w = STRAP_W
+
+
+def wrap(d_mm, strap_t=None, liner=None):
+    """Wrap angle in radians, from the same path as cad/strap_clamp.plan()."""
+    _length, wrap_deg, _rates, _c, _plus, _minus = cap_path(
+        d_mm, _Jaw(STRAP_T if strap_t is None else strap_t, LINER if liner is None else liner))
+    return math.radians(wrap_deg)
+
+
+def radii(d_mm, strap_t=None, liner=None):
+    """Cap radius and the radius at which strap tension acts, in metres."""
+    st = STRAP_T if strap_t is None else strap_t
+    ln = LINER if liner is None else liner
+    r_cap = d_mm / 2000.0
+    r = r_cap + (ln + st / 2) / 1000.0
+    return r_cap, r
+
+
+def t1_for(tau, d_mm, mu, strap_t=None, liner=None, sf=SF):
+    """Tight-side tension (N) for SF * tau, thick-liner capstan."""
+    phi = wrap(d_mm, strap_t, liner)
+    r_cap, r = radii(d_mm, strap_t, liner)
+    k = math.exp(mu * phi * r_cap / r)
+    return sf * tau / r * k / (k - 1)
+
+
+def mu_from_slip(d_mm, slack_n, torque_nm, strap_t=None, liner=None):
+    """Friction implied by a belt test. tau = (T1 - T2) * r and T1/T2 = exp(mu * phi * R_cap / r)."""
+    phi = wrap(d_mm, strap_t, liner)
+    r_cap, r = radii(d_mm, strap_t, liner)
+    t1 = slack_n + torque_nm / r
+    if slack_n <= 0 or t1 <= slack_n:
+        raise ValueError("slack tension and slip torque must be positive")
+    return math.log(t1 / slack_n) * r / (phi * r_cap)
+
+
+def slip_torque(slack_n, d_mm, mu, strap_t=None, liner=None):
+    """Torque (N·m) at slip for a known slack tension. Inverse of mu_from_slip."""
+    phi = wrap(d_mm, strap_t, liner)
+    r_cap, r = radii(d_mm, strap_t, liner)
+    k = math.exp(mu * phi * r_cap / r)
+    return slack_n * (k - 1) * r
 
 
 def calc(tau, d_mm):
     phi = wrap(d_mm)
-    r_cap = d_mm / 2000
-    r = r_cap + (LINER + STRAP_T / 2) / 1000   # strap tension acts at mid-strap, over the liner
+    r_cap, _r = radii(d_mm)
     out = {"wrap_deg": math.degrees(phi)}
     for tag, mu in MU.items():
         # thick-liner capstan: friction acts at the cap radius, tension at r, so
         # dT/dtheta = mu T r_cap / r. Matches sim/clamp_fea.py slip torque within 1-9 %;
         # the plain exp(mu phi) overpredicted it by 1.3-2.3x.
-        k = math.exp(mu * phi * r_cap / r)
-        t1 = SF * tau / r * k / (k - 1)
+        t1 = t1_for(tau, d_mm, mu)
         out[f"T1_{tag}_N"] = t1
         # pressure on the cap: the liner passes the strap's line load to a smaller radius
         out[f"p_cap_{tag}_kPa"] = t1 / (r_cap * STRAP_W / 1000) / 1e3
     sigma = out["T1_wet_N"] / (STRAP_W * STRAP_T)
     out["strap_stress_mpa"] = sigma
+    out["strap_stress_dry_mpa"] = out["T1_dry_N"] / (STRAP_W * STRAP_T)
     out["strap_strain"] = sigma / E_TPU
     out["strap_stress_wetlow_mpa"] = out["T1_wetlow_N"] / (STRAP_W * STRAP_T)
     for L in L_HANDLE:

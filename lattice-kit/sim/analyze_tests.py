@@ -7,7 +7,6 @@ See ../data/TEST_PROTOCOL.md. Missing sheets are reported as "not tested", never
 Plain Python 3. Run: python3 sim/analyze_tests.py [--init | --synthetic]
 """
 import csv
-import math
 import os
 import random
 import statistics
@@ -16,7 +15,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
 sys.path.insert(0, HERE)
-from clamp_calcs import wrap  # noqa: E402  wrap angle (rad) vs cap diameter, from the CAD
+from clamp_calcs import MU, mu_from_slip, slip_torque  # noqa: E402
 
 L_HANDLE = 0.070      # m, push point from the cap axis
 F_PALM, F_PINCH = 22.2, 11.1
@@ -48,9 +47,53 @@ def write_sheets(folder, rows_by_sheet=None):
             w.writerows((rows_by_sheet or {}).get(name, []))
 
 
+def planning_caps():
+    """Current planning torques for the four containers the sample sheet covers."""
+    path = os.path.join(DATA, "containers.csv")
+    by = {}
+    with open(path, newline="") as f:
+        for r in csv.DictReader(f):
+            if r["torque_est_nm"]:
+                by[r["id"]] = (float(r["cap_d_mm"]), float(r["torque_est_nm"]))
+    want = ["C01", "C05", "C09", "C11"]
+    missing = [i for i in want if i not in by]
+    if missing:
+        raise SystemExit(f"containers.csv is missing planning torque for {', '.join(missing)}")
+    return {i: by[i] for i in want}
+
+
+def write_measured_torques(t1_rows):
+    """Put the mean of each container's T1 reps into containers.csv torque_open_nm."""
+    groups = {}
+    for r in t1_rows:
+        groups.setdefault(r["container_id"].strip(), []).append(float(r["torque_nm"]))
+    if not groups:
+        return []
+    path = os.path.join(DATA, "containers.csv")
+    with open(path, newline="") as f:
+        rows = list(csv.DictReader(f))
+        fields = list(rows[0].keys()) if rows else []
+    known = {r["id"] for r in rows}
+    written = []
+    for cid, vals in groups.items():
+        if cid not in known:
+            print(f"T1 container {cid} is not in containers.csv; left unchanged")
+            continue
+        mean = statistics.mean(vals)
+        for r in rows:
+            if r["id"] == cid:
+                r["torque_open_nm"] = f"{mean:.3f}"
+        written.append((cid, mean, len(vals)))
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        w.writerows(rows)
+    return written
+
+
 def synthetic():
     rng = random.Random(1)
-    caps = {"C01": (15, 0.30), "C05": (24, 0.30), "C09": (30, 1.54), "C11": (35, 1.10)}
+    caps = planning_caps()
     t2 = []
     for cid, (d, tau) in caps.items():
         for rep in range(1, 4):
@@ -63,10 +106,9 @@ def synthetic():
         "t0_pivot": [{"container_id": "C03", "cap_d_mm": 20, "contact_face": "+Y", "strap_tightens": "yes", "notes": ""},
                      {"container_id": "C11", "cap_d_mm": 35, "contact_face": "+Y", "strap_tightens": "yes", "notes": ""}],
         "t2_force": t2,
-        "t3_slip": [{"container_id": c, "cap_d_mm": d, "rep": k, "slack_tension_n": t2,
-                     "slip_torque_nm": round(t2 * (math.exp(0.45 * wrap(d)) - 1) * (d / 2000 + 0.003)
-                                             * rng.uniform(0.9, 1.1), 3)}
-                    for c, d in [("C01", 15), ("C11", 35)] for k, t2 in enumerate([2, 5, 10], 1)],
+        "t3_slip": [{"container_id": c, "cap_d_mm": d, "rep": k, "slack_tension_n": slack,
+                     "slip_torque_nm": round(slip_torque(slack, d, 0.45) * rng.uniform(0.98, 1.02), 3)}
+                    for c, d in [("C01", 15), ("C11", 35)] for k, slack in enumerate([2, 5, 10], 1)],
         "t4_cycles": [{"cap_d_mm": 15, "cycle": n, "force_n": round(4.5 * (1 + 0.0003 * n), 2), "damage": "none"}
                       for n in range(0, 201, 25)],
     }
@@ -106,15 +148,13 @@ def analyze(folder):
     t3 = read(folder, "t3_slip")
     mus = []
     for r in t3:
-        # belt-friction test: T1 = T2 + tau / R (R = strap radius on the liner), mu = ln(T1/T2) / phi
-        d = float(r["cap_d_mm"])
-        R = d / 2000 + 0.003
-        t2 = float(r["slack_tension_n"])
-        t1 = t2 + float(r["slip_torque_nm"]) / R
-        mus.append(math.log(t1 / t2) / wrap(d))
-    add("T3 mu_eff, liner on cap with lotion (min)", ">= 0.40",
+        # Thick-liner capstan, the same inversion as clamp_calcs.mu_from_slip:
+        # tau = (T1 - T2) * r, T1/T2 = exp(mu * phi * R_cap / r).
+        mus.append(mu_from_slip(float(r["cap_d_mm"]), float(r["slack_tension_n"]),
+                                float(r["slip_torque_nm"])))
+    add("T3 mu_eff, thick-liner capstan, lotion (min)", f">= {MU['wet']} (design lotion value)",
         None if not mus else f"{min(mus):.2f} (mean {statistics.mean(mus):.2f})",
-        None if not mus else min(mus) >= 0.40, len(t3))
+        None if not mus else min(mus) >= MU["wet"], len(t3))
 
     t4 = read(folder, "t4_cycles")
     if t4:
@@ -154,6 +194,9 @@ def main():
     else:
         folder = os.path.join(DATA, "tests")
         out = os.path.join(DATA, "test_results.csv")
+        written = write_measured_torques(read(folder, "t1_torque"))
+        for cid, mean, n in written:
+            print(f"wrote containers.csv {cid} torque_open_nm = {mean:.3f} N·m from {n} reps")
     res = analyze(folder)
     with open(out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(res[0]))

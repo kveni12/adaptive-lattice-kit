@@ -35,7 +35,9 @@ NU = 0.45                                  # brief: 0.45 (near-incompressible lo
 SF, MU = 1.5, 0.5
 TAU_C01 = 0.40e3                           # N*mm, containers.csv C01 planning torque
 STRAP_W, STRAP_T, LINER = 15.0, 2.5, 3.0
-WRAP_DEG = {15: 204.5, 18: 216.2, 20: 223.4}   # sim/clamp_calcs.py WRAP table
+sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..")))
+from clamp_geometry import cap_path  # noqa: E402  same path as cad/strap_clamp.plan
+WRAP_DEG = {d: round(cap_path(d)[1], 1) for d in (15, 18, 20)}
 JAW_CONTACT_DEG = 35.0                     # V-jaw (cad/strap_clamp.py beta = 55 deg) touches a round liner at
                                            # +-(90 - beta) = +-35 deg from the jaw axis (+X)
 JAW_HALF_DEG = 12.0                        # half-width of each flank contact patch (assumption, ~4.4 mm of arc)

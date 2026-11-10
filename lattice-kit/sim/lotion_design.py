@@ -1,6 +1,7 @@
 """Resize the strap for the lotion case (mu 0.15), which the 2.5 mm TPU strap fails.
 
-Three changes, each recomputed with the same thick-liner capstan as clamp_calcs.py:
+Tension comes from clamp_calcs.t1_for, including the wrap angle at that strap
+thickness. Three changes:
 
   current     15 x 2.5 mm printed TPU, mu 0.15
   thicker     15 mm TPU, thickness raised until every planning cap is at or under 5 MPa
@@ -14,76 +15,66 @@ Writes ../data/lotion_design.csv. Plain Python 3.
 Run: python3 sim/lotion_design.py
 """
 import csv
-import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from clamp_calcs import F_PALM, SIGMA_ALLOW, STRAP_W, wrap  # noqa: E402
+from clamp_calcs import F_PALM, LINER, MU, SIGMA_ALLOW, STRAP_T, STRAP_W, t1_for  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
 OUT = os.path.join(DATA, "lotion_design.csv")
 
-MU_LOTION = 0.15
+MU_LOTION = MU["wet"]
 MU_RIB = MU_LOTION * 1.25          # +25% from a ribbed bore
 WEBBING_N = 400.0                  # working tension, N
-LINER = 3.0
-SF = 1.5
-
-
-def t1(tau, d_mm, mu, strap_t):
-    phi = wrap(d_mm)
-    r_cap = d_mm / 2000.0
-    r = r_cap + (LINER + strap_t / 2) / 1000.0
-    k = math.exp(mu * phi * r_cap / r)
-    return SF * tau / r * k / (k - 1)
+HANDLE_M = 0.070
 
 
 def load_containers():
     rows = []
     with open(os.path.join(DATA, "containers.csv"), newline="") as f:
         for c in csv.DictReader(f):
-            if c["torque_est_nm"]:
-                rows.append((c["id"], float(c["cap_d_mm"]), float(c["torque_est_nm"]),
+            tau = c["torque_open_nm"] or c["torque_est_nm"]
+            if tau and c["torque_est_high_nm"]:
+                rows.append((c["id"], float(c["cap_d_mm"]), float(tau),
                              float(c["torque_est_high_nm"])))
     return rows
 
 
-def min_thickness(containers, mu):
-    """Smallest 0.1 mm step that keeps mid-torque lotion stress <= 5 MPa on every cap."""
-    for tenths in range(25, 81):
+def min_thickness(containers, mu, which):
+    """Smallest 0.1 mm step that keeps lotion stress <= 5 MPa. which is 'mid' or 'high'."""
+    idx = 2 if which == "mid" else 3
+    for tenths in range(25, 121):
         strap_t = tenths / 10.0
-        if all(t1(tau, d, mu, strap_t) / (STRAP_W * strap_t) <= SIGMA_ALLOW + 1e-9
-               for _i, d, tau, _hi in containers):
+        if all(t1_for(row[idx], row[1], mu, strap_t) / (STRAP_W * strap_t) <= SIGMA_ALLOW + 1e-9
+               for row in containers):
             return strap_t
     return None
 
 
 def main():
     containers = load_containers()
-    thick = min_thickness(containers, MU_LOTION)
-    if thick is None:
-        raise SystemExit("no TPU thickness up to 8 mm passes the lotion case")
+    thick = min_thickness(containers, MU_LOTION, "mid")
+    thick_high = min_thickness(containers, MU_LOTION, "high")
+    if thick is None or thick_high is None:
+        raise SystemExit("no TPU thickness up to 12 mm passes the lotion case")
 
     designs = [
-        ("current_tpu", 2.5, MU_LOTION, SIGMA_ALLOW * STRAP_W * 2.5),
+        ("current_tpu", STRAP_T, MU_LOTION, SIGMA_ALLOW * STRAP_W * STRAP_T),
         ("thicker_tpu", thick, MU_LOTION, SIGMA_ALLOW * STRAP_W * thick),
-        ("ribbed_bore", 2.5, MU_RIB, SIGMA_ALLOW * STRAP_W * 2.5),
+        ("ribbed_bore", STRAP_T, MU_RIB, SIGMA_ALLOW * STRAP_W * STRAP_T),
         ("nylon_webbing", 1.2, MU_LOTION, WEBBING_N),
     ]
-    # webbing thickness is nominal; the check is tension, not TPU stress
     rows = []
     for name, strap_t, mu, limit_n in designs:
         for cid, d, tau, tau_hi in containers:
             for band, torque in (("mid", tau), ("high", tau_hi)):
-                force_t = t1(torque, d, mu, strap_t if name != "nylon_webbing" else 1.2)
-                stress = force_t / (STRAP_W * strap_t) if name != "nylon_webbing" else ""
-                push = torque / 0.070
-                if name == "nylon_webbing":
-                    holds = force_t <= limit_n
-                else:
-                    holds = stress <= SIGMA_ALLOW
+                used_t = 1.2 if name == "nylon_webbing" else strap_t
+                force_t = t1_for(torque, d, mu, used_t, LINER)
+                stress = "" if name == "nylon_webbing" else force_t / (STRAP_W * used_t)
+                push = torque / HANDLE_M
+                holds = force_t <= limit_n if name == "nylon_webbing" else stress <= SIGMA_ALLOW
                 rows.append({
                     "design": name,
                     "band": band,
@@ -91,7 +82,7 @@ def main():
                     "cap_d_mm": d,
                     "tau_nm": torque,
                     "mu": mu,
-                    "strap_t_mm": strap_t,
+                    "strap_t_mm": used_t,
                     "T1_N": round(force_t, 1),
                     "stress_mpa": "" if stress == "" else round(stress, 2),
                     "limit": round(limit_n, 1) if name == "nylon_webbing" else SIGMA_ALLOW,
@@ -105,19 +96,12 @@ def main():
         w.writeheader()
         w.writerows(rows)
 
-    thick_high = None
-    for tenths in range(25, 121):
-        strap_t = tenths / 10.0
-        if all(t1(hi, d, MU_LOTION, strap_t) / (STRAP_W * strap_t) <= SIGMA_ALLOW + 1e-9
-               for _i, d, _tau, hi in containers):
-            thick_high = strap_t
-            break
     print(f"TPU thickness that just passes every mid-torque cap at mu {MU_LOTION}: {thick:.1f} mm "
-          f"(was 2.5 mm). The high band needs {thick_high:.1f} mm.")
+          f"(was {STRAP_T:g} mm). The high band needs {thick_high:.1f} mm.")
     print(f"Ribbed bore uses mu {MU_RIB:.3f} (+25%, low end of the groove range in FINDINGS).")
-    print(f"Nylon webbing is checked at {WEBBING_N:.0f} N working tension, not at 5 MPa.\n")
+    print(f"Nylon webbing is checked at {WEBBING_N:.0f} N working tension, not at {SIGMA_ALLOW:g} MPa.\n")
     print(f"{'design':<16} {'band':<5} {'pass strap':>10} {'pass push':>10} {'worst T1':>8} {'worst cap'}")
-    for name, strap_t, mu, limit_n in designs:
+    for name, _strap_t, _mu, _limit in designs:
         for band in ("mid", "high"):
             subset = [r for r in rows if r["design"] == name and r["band"] == band]
             n_hold = sum(r["holds"] == "yes" for r in subset)

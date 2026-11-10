@@ -1,8 +1,8 @@
 test,target,value,result,n
 "T0 pivot on +Y jaw, strap tightens",all caps,2/2 caps,PASS,2
-T2 push with kit (worst container mean),< 22.2 N,24.5 N,FAIL,4
-T2 push with kit (worst container mean),< 11.1 N (proposal),24.5 N,FAIL,4
+T2 push with kit (worst container mean),< 22.2 N,17.6 N,PASS,4
+T2 push with kit (worst container mean),< 11.1 N (proposal),17.6 N,FAIL,4
 T2 force reduction (worst container),>= 60 %,74 %,PASS,4
-"T3 mu_eff, liner on cap with lotion (min)",>= 0.40,0.43 (mean 0.44),PASS,6
+"T3 mu_eff, thick-liner capstan, lotion (min)",>= 0.15 (design lotion value),0.44 (mean 0.45),PASS,6
 T4 durability,"> 200 cycles, < 10 % drift, no cracks","200 cycles, 6.0 % drift",PASS,9
 T6 total print time,< 3.5 h,,not tested,0

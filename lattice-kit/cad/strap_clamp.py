@@ -39,9 +39,16 @@ and its holes are vertical.
 """
 
 import math
+import os
+import sys
 from dataclasses import dataclass, asdict
 
 import cadquery as cq
+
+_SIM = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sim"))
+if _SIM not in sys.path:
+    sys.path.insert(0, _SIM)
+from clamp_geometry import cap_path, jaw_frame, tangent_angle  # noqa: E402
 
 
 @dataclass
@@ -89,17 +96,6 @@ def _p(params, kw):
 # plan: layout + strap path lengths (pure arithmetic)
 # ----------------------------------------------------------------------
 
-def _tangent_angle(P, c, rho, which):
-    """Angle (about c) of the tangent point from external point P; which=+1 CCW side, -1 CW."""
-    dx, dy = P[0] - c[0], P[1] - c[1]
-    d = math.hypot(dx, dy)
-    if d <= rho:
-        # large cap: the jaw tip sits inside the strap's wrap radius, so the strap leaves the
-        # liner right at the tip (no free span)
-        return math.atan2(dy, dx), 0.0
-    return math.atan2(dy, dx) + which * math.acos(rho / d), math.sqrt(d * d - rho * rho)
-
-
 def plan(params: ClampParams = None, **kw):
     p = _p(params, kw)
     if not 30.0 <= p.L_handle <= 70.0:
@@ -111,54 +107,24 @@ def plan(params: ClampParams = None, **kw):
     b = math.radians(p.beta_deg)
     st = p.strap_t
     # the +Y flank bears on the strap, the -Y flank on the liner: seat on the mean radius
-    R_eff = lambda d: d / 2 + p.liner_wall + st / 2
     if p.flank_len < (p.cap_max / 2 + p.liner_wall + st) / math.tan(b) + 1.0:
         raise ValueError("jaw flanks too short for cap_max")
 
-    x_apex = R_eff(p.ref_cap_d) / math.sin(b)        # V apex; ref cap axis at the origin
-    x_tip = x_apex - p.flank_len * math.cos(b)
-    y_tip = p.flank_len * math.sin(b)
-    zs0 = (p.handle_t - p.strap_w) / 2               # strap bottom in handle Z
-    # anchor: the fixed end leaves through a slot AT THE V APEX and runs out along the +Y
-    # flank (the flank presses it on the liner); its T-bar sits in a pocket behind the apex
-    y_slot = -st / 2                                 # strap centred on the axis in the slot
-    x_bar = x_apex + 4.0
-    y_top = y_tip + p.head_back
-    x_head_end = x_bar + p.bar + 3.0
-    x_beam = x_head_end + 5.0
-    # free end: from the bottom of the cap, over the -Y jaw tip, along the head's lower face
-    # (two blade pegs), then the tail tucks through a tunnel in the beam
-    J0 = (x_tip, -y_tip)
-    F1 = (x_beam, -p.beam_w / 2)
-    face_len = math.dist(J0, F1)
-    face_dir = ((F1[0] - J0[0]) / face_len, (F1[1] - J0[1]) / face_len)
-    pegs_s = [p.peg_s, p.peg_s + 2 * p.hole_pitch]
+    # Frame and strap path live in sim/clamp_geometry.py. The sim scripts call the same functions.
+    geo = jaw_frame(p)
+    x_apex, x_tip, y_tip = geo["x_apex"], geo["x_tip"], geo["y_tip"]
+    zs0, y_slot, x_bar = geo["zs0"], geo["y_slot"], geo["x_bar"]
+    y_top, x_head_end, x_beam = geo["y_top"], geo["x_head_end"], geo["x_beam"]
+    J0, face_dir, face_len = geo["face_J"], geo["face_dir"], geo["face_len"]
+    pegs_s, tunnel_x = geo["pegs_s"], geo["tunnel_x"]
+    R_eff = geo["r_eff"]
     if pegs_s[1] + p.peg_w / 2 + 1.0 > face_len:
         raise ValueError("head lower face too short for two pegs: reduce hole_pitch or peg_s")
-    tunnel_x = x_beam + 3.0
 
     def path(cap_d):
         """Strap centreline length (T-bar face -> peg 1), wrap angle, take-up per radian."""
-        R = cap_d / 2 + p.liner_wall
-        c = (x_apex - R_eff(cap_d) / math.sin(b), 0.0)
-        rho = R + st / 2
-        A = (x_apex, 0.0)                            # strap leaves the apex slot
-        J = (x_tip, -y_tip - st / 2)                 # -Y jaw tip, strap rides over it
-        phA, lA = _tangent_angle(A, c, rho, +1)      # along the +Y flank onto the liner
-        phB, lB = _tangent_angle(J, c, rho, -1)
-        wrap = (phB - phA) % (2 * math.pi)           # CCW: +Y flank, top, far side, bottom
-        seg = [x_bar - x_apex, lA, rho * wrap, lB, pegs_s[0]]
-        # self-tightening: handle turns CCW (grip pushed +Y) about a jaw contact P;
-        # dL/dtheta > 0 means the attachments pull the loop open (strap tightens)
-        uA = (math.sin(phA), -math.cos(phA))         # leg direction from the cap toward A
-        uJ = (-math.sin(phB), math.cos(phB))         # leg direction from the cap toward J
-        rates = []
-        for sgn in (+1, -1):                         # pivot on the +Y or the -Y contact
-            dc = R_eff(cap_d) / math.tan(b)
-            P = (x_apex - dc * math.cos(b), sgn * dc * math.sin(b))
-            vel = lambda Q: (-(Q[1] - P[1]), Q[0] - P[0])
-            rates.append(sum(u[0] * v[0] + u[1] * v[1] for u, v in ((uA, vel(A)), (uJ, vel(J)))))
-        return sum(seg), math.degrees(wrap), rates
+        length, wrap_deg, rates, _c, _plus, _minus = cap_path(cap_d, p, geo)
+        return length, wrap_deg, rates
 
     caps = [p.cap_min, 18, p.ref_cap_d, 22, 24, 28, 30, 32, p.cap_max]
     table = {d: path(d) for d in caps}
@@ -326,8 +292,8 @@ def assembly(params: ClampParams = None, cap_d=20.0, liner=None, **kw):
     A = (pl["x_apex"] - cx, 0.0)
     J = (pl["x_tip"] - cx, -pl["y_tip"] - st / 2)
     E = (pl["tunnel_x"] - cx, -p.beam_w / 2 - st / 2)
-    phA, _ = _tangent_angle(A, (0, 0), rho, +1)
-    phB, _ = _tangent_angle(J, (0, 0), rho, -1)
+    phA, _ = tangent_angle(A, (0, 0), rho, +1)
+    phB, _ = tangent_angle(J, (0, 0), rho, -1)
     wrap = math.degrees((phB - phA) % (2 * math.pi))
     arc = cq.Workplane().add(cq.Solid.makeCylinder(R + st, W, cq.Vector(0, 0, 0),
                                                    cq.Vector(0, 0, 1), wrap))

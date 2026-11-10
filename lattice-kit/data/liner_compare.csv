@@ -1,25 +1,25 @@
-build,cap_d_mm,mu_case,mu,liner_mm,G_mpa,T1_at_5MPa_N,slip_torque_nm,liner_windup_deg
-lattice,15,dry,0.5,3.0,1.697,187.5,1.498,3.89
-lattice,15,wet,0.15,3.0,1.697,187.5,0.638,1.65
-lattice,20,dry,0.5,3.0,1.697,187.5,1.992,2.27
-lattice,20,wet,0.15,3.0,1.697,187.5,0.899,1.02
-lattice,24,dry,0.5,3.0,1.697,187.5,2.384,1.58
-lattice,24,wet,0.15,3.0,1.697,187.5,1.118,0.74
-lattice,35,dry,0.5,3.0,1.697,187.5,3.435,0.74
-lattice,35,wet,0.15,3.0,1.697,187.5,1.735,0.37
-solid_tpu,15,dry,0.5,3.0,8.966,187.5,1.498,0.74
-solid_tpu,15,wet,0.15,3.0,8.966,187.5,0.638,0.31
-solid_tpu,20,dry,0.5,3.0,8.966,187.5,1.992,0.43
-solid_tpu,20,wet,0.15,3.0,8.966,187.5,0.899,0.19
-solid_tpu,24,dry,0.5,3.0,8.966,187.5,2.384,0.3
-solid_tpu,24,wet,0.15,3.0,8.966,187.5,1.118,0.14
-solid_tpu,35,dry,0.5,3.0,8.966,187.5,3.435,0.14
-solid_tpu,35,wet,0.15,3.0,8.966,187.5,1.735,0.07
-no_liner,15,dry,0.5,0.0,,187.5,1.285,0.0
-no_liner,15,wet,0.15,0.0,,187.5,0.604,0.0
-no_liner,20,dry,0.5,0.0,,187.5,1.737,0.0
-no_liner,20,wet,0.15,0.0,,187.5,0.855,0.0
-no_liner,24,dry,0.5,0.0,,187.5,2.101,0.0
-no_liner,24,wet,0.15,0.0,,187.5,1.067,0.0
-no_liner,35,dry,0.5,0.0,,187.5,3.103,0.0
-no_liner,35,wet,0.15,0.0,,187.5,1.667,0.0
+build,cap_d_mm,mu_case,mu,liner_mm,T1_at_5MPa_N,slip_torque_nm,windup
+lattice,15,dry,0.5,3.0,187.5,1.498,not computed; G_tz is the wrong modulus
+lattice,15,wet,0.15,3.0,187.5,0.638,not computed; G_tz is the wrong modulus
+lattice,20,dry,0.5,3.0,187.5,1.992,not computed; G_tz is the wrong modulus
+lattice,20,wet,0.15,3.0,187.5,0.9,not computed; G_tz is the wrong modulus
+lattice,24,dry,0.5,3.0,187.5,2.384,not computed; G_tz is the wrong modulus
+lattice,24,wet,0.15,3.0,187.5,1.118,not computed; G_tz is the wrong modulus
+lattice,35,dry,0.5,3.0,187.5,3.435,not computed; G_tz is the wrong modulus
+lattice,35,wet,0.15,3.0,187.5,1.735,not computed; G_tz is the wrong modulus
+solid_tpu,15,dry,0.5,3.0,187.5,1.498,not computed; G_tz is the wrong modulus
+solid_tpu,15,wet,0.15,3.0,187.5,0.638,not computed; G_tz is the wrong modulus
+solid_tpu,20,dry,0.5,3.0,187.5,1.992,not computed; G_tz is the wrong modulus
+solid_tpu,20,wet,0.15,3.0,187.5,0.9,not computed; G_tz is the wrong modulus
+solid_tpu,24,dry,0.5,3.0,187.5,2.384,not computed; G_tz is the wrong modulus
+solid_tpu,24,wet,0.15,3.0,187.5,1.118,not computed; G_tz is the wrong modulus
+solid_tpu,35,dry,0.5,3.0,187.5,3.435,not computed; G_tz is the wrong modulus
+solid_tpu,35,wet,0.15,3.0,187.5,1.735,not computed; G_tz is the wrong modulus
+no_liner,15,dry,0.5,0.0,187.5,1.212,not computed; G_tz is the wrong modulus
+no_liner,15,wet,0.15,0.0,187.5,0.544,not computed; G_tz is the wrong modulus
+no_liner,20,dry,0.5,0.0,187.5,1.664,not computed; G_tz is the wrong modulus
+no_liner,20,wet,0.15,0.0,187.5,0.786,not computed; G_tz is the wrong modulus
+no_liner,24,dry,0.5,0.0,187.5,2.034,not computed; G_tz is the wrong modulus
+no_liner,24,wet,0.15,0.0,187.5,0.996,not computed; G_tz is the wrong modulus
+no_liner,35,dry,0.5,0.0,187.5,3.058,not computed; G_tz is the wrong modulus
+no_liner,35,wet,0.15,0.0,187.5,1.609,not computed; G_tz is the wrong modulus
