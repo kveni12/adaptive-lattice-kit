@@ -107,3 +107,27 @@ PROVISIONAL: datasheet E ≈ 26 MPa, Mooney-Rivlin C10 = 3.47 and C01 = 0.87 MPa
 - **Phase 7, tier-2 model, now for the clamp:** the strap on the liner on a rigid cap, with Coulomb friction (μ 0.5 / 0.2) and the handle rotated until slip. Report slip torque, handle rotation (including strap stretch) and peak liner and strap strain at 15 and 35 mm. Then check it against one printed kit.
 - **First bench test:** confirm which jaw contact the handle pivots on (§5).
 - **Phases 8–12:** optimize, slice and cost, physical tests, figures, write-up.
+
+## Update 2026-11-10: twist-to-grip camming ring (`sim/twist_grip/`, `cad/cam_ring.py`)
+
+**Analytic screen**
+- **Straight spoke rings:** each ring self-locks over only about 2 mm of cap diameter (0.2 mm with lotion). Ruled out.
+- **Log-spiral cam lobes:** these hold the camming angle constant across sizes. At α = 13.75° one ring covers caps from 15 to 35 mm, and it locks for μ ≥ 0.245.
+
+**FEA** (2D plane stress, PLA lobes, rigid cap, regularized Coulomb friction; 10 runs)
+
+| Case | 15 mm cap | 25 mm cap | 35 mm cap |
+|---|---|---|---|
+| Dry, α 13.75° | locks | locks | locks |
+| Lotion, μ 0.15 | slips | slips | slips |
+| α 30° control | slips | slips | slips |
+| Steeper α 8° lobe, lotion | not run | locks (1 lobe covers 20–30 mm caps) | not run |
+
+- **Force check:** T/N at the contact = 0.243–0.245, against tan α = 0.245.
+- **First yield:** it occurs at the contact at 0.76, 1.56 and 2.35 N·m on the 15, 25 and 35 mm caps. That is about 1.3× the design torque (1.5 × the planning torque). The lobe bodies yield only at 7–18 N·m.
+
+**CAD (`cad/cam_ring.py`)**
+- **Parts:** 3 lobes on M3 pins between two 82 mm annular plates; 64 g solid PLA.
+- **Clearances:** checked for every pose from 15 to 35 mm (posts ≥ 7 mm clear, lobes ≥ 9 mm apart).
+
+**Open issues:** lobe tails overhang the plate on large caps; hand force at the rim needs a lever or palm pad; lotion needs a second lobe set or grippy pads. Nothing is printed yet.

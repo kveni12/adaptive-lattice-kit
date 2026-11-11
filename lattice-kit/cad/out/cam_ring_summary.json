@@ -1,0 +1,114 @@
+{
+ "params": {
+  "alpha_deg": 13.75,
+  "cap_min": 15.0,
+  "cap_max": 35.0,
+  "n_lobes": 3,
+  "lobe_h": 15.0,
+  "lead_in": 2.0,
+  "clr": 0.3,
+  "plate_t": 4.0,
+  "plate_r": 41.0,
+  "bore_d": 38.0,
+  "pin_d": 3.2,
+  "nut_af": 5.6,
+  "nut_h": 2.6,
+  "post_r_pos": 34.0,
+  "post_ang": 37.0,
+  "post_d": 8.0,
+  "spring_cb_d": 6.0,
+  "spring_cb_h": 3.0,
+  "spring_leg_d": 1.2,
+  "n_scallop": 12,
+  "scallop_r": 5.0
+ },
+ "plan": {
+  "tan_alpha": 0.24469844322903436,
+  "lobe_rotation_deg": 120.70520818128487,
+  "D_contact_mm": [
+   24.665242451178145,
+   14.730026725306825
+  ],
+  "lobe_envelope_r_mm": 53.449908194320415,
+  "plate_od_mm": 82.0,
+  "lobe_beyond_plate_mm": 12.449908194320415,
+  "post_clearance_mm": 7.022526445615167,
+  "min_lobe_lobe_gap_mm": 9.10654147979194,
+  "ring_height_mm": 23.6
+ },
+ "parts": {
+  "cam_lobe": {
+   "count": 3,
+   "volume_mm3": 6947.0,
+   "mass_g_solid_each": 8.6,
+   "bbox_mm": [
+    34.1,
+    22.3,
+    15.1
+   ]
+  },
+  "cam_top": {
+   "count": 1,
+   "volume_mm3": 16705.2,
+   "mass_g_solid_each": 20.7,
+   "bbox_mm": [
+    82.0,
+    82.0,
+    19.6
+   ]
+  },
+  "cam_bottom": {
+   "count": 1,
+   "volume_mm3": 14409.3,
+   "mass_g_solid_each": 17.9,
+   "bbox_mm": [
+    82.0,
+    82.0,
+    4.0
+   ]
+  }
+ },
+ "mass_g_solid_total": 64.4,
+ "renders": {
+  "cap15": {
+   "file": "slide_camring_cap15.png",
+   "elev": 35.0,
+   "w_px": 1084,
+   "h_px": 882,
+   "w_mm": 84.0,
+   "h_mm": 68.4
+  },
+  "cap25": {
+   "file": "slide_camring_cap25.png",
+   "elev": 35.0,
+   "w_px": 1084,
+   "h_px": 882,
+   "w_mm": 84.0,
+   "h_mm": 68.4
+  },
+  "cap35": {
+   "file": "slide_camring_cap35.png",
+   "elev": 35.0,
+   "w_px": 1209,
+   "h_px": 904,
+   "w_mm": 93.7,
+   "h_mm": 70.1
+  },
+  "top15": {
+   "file": "slide_camring_top15.png",
+   "elev": 89.9,
+   "w_px": 1084,
+   "h_px": 1084,
+   "w_mm": 84.0,
+   "h_mm": 84.0
+  },
+  "top35": {
+   "file": "slide_camring_top35.png",
+   "elev": 89.9,
+   "w_px": 1209,
+   "h_px": 1231,
+   "w_mm": 93.7,
+   "h_mm": 95.4
+  }
+ }
+}

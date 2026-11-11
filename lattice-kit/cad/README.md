@@ -132,3 +132,33 @@ The topper is modelled in print orientation: the palm face is flat on the bed, a
 - **Rendering:** the reference `breprender.py` needs numba, which the fenicsx env does not have. `build_all.render()` reproduces the same look in pyvista offscreen and also accepts `[(shape, colour), ...]` for the assembly.
 - **Assembly render:** the liner is drawn at its fitted size (bore = 20 mm) on the dummy cap. The strap is drawn as a schematic wrapped band.
 - **Masses:** TPU parts are reported as solid. PLA parts are reported both solid and as a rough 20% infill estimate: 1.2 mm of skin under all surface area plus 20% of the core. Use the slicer for real numbers.
+
+## Camming ring (`cam_ring.py`, `cam_ring_build.py`)
+
+This is the twist-to-grip alternative to the strap clamp. The lobe shape is exactly the one the FEA checked: `../sim/twist_grip/cam_geom.Lobe`, a log spiral with α = 13.75° on pivots at ro = 32 mm. The FEA results are in `../sim/twist_grip/README.md`.
+
+| Part | Count | Print | Solid PLA |
+|---|---|---|---|
+| `cam_lobe` (34 × 22 × 15 mm) | 3 | flat, with the 2 mm lead-in chamfer down | 8.6 g each |
+| `cam_top`, OD 82 mm plate with 3 posts | 1 | plate on the bed, posts up | 20.7 g |
+| `cam_bottom`, OD 82 mm plate with M3 nut pockets | 1 | flat | 17.9 g |
+
+The solid total is 64 g. Hardware is 3 × M3 × 30 pins (screw plus nut), 3 × M3 screws into the posts, and 3 small torsion springs or elastic bands.
+
+**Use:** push the ring down over the cap. The chamfer lets the cap push the lobes open. Then twist counter-clockwise; the grip rises with the twist. Twist back and lift to remove it.
+
+`plan()` checks, with every lobe posed on caps from 15 to 35 mm:
+
+- **Lobe swing:** the lobes rotate 121° across the range.
+- **Posts:** they clear every lobe pose by at least 7.0 mm. They sit at r = 34 mm, 37° past each pivot; this spot was found by scanning the swept area.
+- **Lobe to lobe:** the closest gap between lobes is 9.1 mm.
+- **Bores:** both plates have a 38 mm bore, so dropper bulbs and pump heads fit through.
+- **Height:** the ring is 23.6 mm tall.
+
+Open issues:
+- **Lobe overhang:** on caps above about 28 mm the lobe tails swing out to r = 53 mm, which is 12 mm past the plate edge. Either grow the plates to about OD 112, or shorten the spiral's 10° end margins.
+- **Hand force:** turning 1.74 N·m at the 41 mm rim takes about 42 N of tangential hand force. That is above the 22.2 N palm guide, so a lever lug or a palm pad on the top is needed before this is easier than the strap clamp.
+- **Springs:** the torsion spring size is a placeholder (about 0.4–0.5 mm wire, 5.5 mm OD, roughly 5–50 N·mm preload). Pick a stock spring and resize the counterbore.
+- **Cap height:** the FEA assumed the full 15 mm of lobe touches the cap. On a shorter cap the contact stress rises in proportion.
+
+Renders: `../figures/slide_camring_cap15|25|35.png` (same camera and scale) and `slide_camring_top15|35.png` (top plate hidden).
