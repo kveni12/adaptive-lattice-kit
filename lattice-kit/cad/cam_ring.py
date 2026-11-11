@@ -49,7 +49,8 @@ class CamRingParams:
     cap_min: float = 15.0
     cap_max: float = 35.0
     n_lobes: int = 3
-    lobe_h: float = 15.0        # lobe thickness = FEA width W
+    lobe_h: float = 15.0        # lobe thickness = FEA width W (sets the plate gap)
+    body_h: float = 0.0         # working body height if thinner than lobe_h (0: same); the hub stays lobe_h
     lead_in: float = 2.0        # 45 deg chamfer on the lower edge of the lobe
     clr: float = 0.3            # axial clearance each side of a lobe
     plate_t: float = 4.0
@@ -164,11 +165,14 @@ def build_lobe(params: CamRingParams = None, **kw):
     p = _p(params, kw)
     L = lobe_geom(p)
     outline = _poly(cg.loop_points(L.outline))
-    body = cq.Workplane("XY").polyline(outline).close().extrude(p.lobe_h)
+    bh = p.body_h or p.lobe_h
+    body = cq.Workplane("XY").polyline(outline).close().extrude(bh)
     body = body.cut(_lead_in_ring(outline, p))
     for w in L.windows:
-        win = cq.Workplane("XY").polyline(_poly(cg.loop_points(w))).close().extrude(p.lobe_h)
+        win = cq.Workplane("XY").polyline(_poly(cg.loop_points(w))).close().extrude(bh)
         body = body.cut(win)
+    if bh < p.lobe_h:               # hub boss fills the plate gap so a thinner lobe cannot tilt on its pin
+        body = body.union(cq.Workplane("XY").circle(cg.R_HUB).extrude(p.lobe_h))
     pin = cq.Workplane("XY").circle(cg.R_PIN).extrude(p.lobe_h)
     cb = cq.Workplane("XY").workplane(offset=p.lobe_h - p.spring_cb_h).circle(p.spring_cb_d / 2).extrude(p.spring_cb_h)
     # spring leg slot from the counterbore toward the spiral-end flank

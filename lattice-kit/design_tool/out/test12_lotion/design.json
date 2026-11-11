@@ -1,0 +1,150 @@
+{
+ "profile": "test12_lotion",
+ "condition": "lotion",
+ "mu": 0.15,
+ "mu_source": "assumed",
+ "tan_alpha": 0.125,
+ "n_lobes": 5,
+ "plate_gap_lobe_h": 13.0,
+ "lobe_sets": [
+  {
+   "set": "A",
+   "band_mm": [
+    14.5,
+    24.5
+   ],
+   "alpha_deg": 7.13,
+   "lobe_swing_deg": 102.9,
+   "members": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06"
+   ],
+   "n_lobes": 5,
+   "lobe_h": 13.0,
+   "served": [],
+   "not_served": {
+    "C01": "needs 20.6 mm of lobe on a 18 mm tall cap",
+    "C02": "needs 19.2 mm of lobe on a 20 mm tall cap",
+    "C03": "needs 19.7 mm of lobe on a 22 mm tall cap",
+    "C04": "needs 19.6 mm of lobe on a 10 mm tall cap",
+    "C05": "needs 20.9 mm of lobe on a 10 mm tall cap",
+    "C06": "needs 20.9 mm of lobe on a 15 mm tall cap"
+   },
+   "per_cap": {
+    "C01": {
+     "N_per_lobe": 128.0,
+     "h_needed": 12.34,
+     "cap_h": 18.0
+    },
+    "C02": {
+     "N_per_lobe": 128.0,
+     "h_needed": 11.53,
+     "cap_h": 20.0
+    },
+    "C03": {
+     "N_per_lobe": 136.8,
+     "h_needed": 11.8,
+     "cap_h": 22.0
+    },
+    "C04": {
+     "N_per_lobe": 141.8,
+     "h_needed": 11.74,
+     "cap_h": 10.0
+    },
+    "C05": {
+     "N_per_lobe": 158.0,
+     "h_needed": 12.57,
+     "cap_h": 10.0
+    },
+    "C06": {
+     "N_per_lobe": 158.0,
+     "h_needed": 12.57,
+     "cap_h": 15.0
+    }
+   }
+  },
+  {
+   "set": "B",
+   "band_mm": [
+    27.5,
+    35.5
+   ],
+   "alpha_deg": 7.13,
+   "lobe_swing_deg": 113.0,
+   "members": [
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11"
+   ],
+   "n_lobes": 5,
+   "lobe_h": 12.5,
+   "served": [
+    "C07",
+    "C08",
+    "C09",
+    "C11"
+   ],
+   "not_served": {
+    "C10": "needs 12.2 mm of lobe on a 12 mm tall cap"
+   },
+   "per_cap": {
+    "C07": {
+     "N_per_lobe": 159.4,
+     "h_needed": 12.18,
+     "cap_h": 15.0
+    },
+    "C08": {
+     "N_per_lobe": 159.4,
+     "h_needed": 12.18,
+     "cap_h": 18.0
+    },
+    "C09": {
+     "N_per_lobe": 161.6,
+     "h_needed": 12.17,
+     "cap_h": 21.0
+    },
+    "C10": {
+     "N_per_lobe": 163.5,
+     "h_needed": 12.15,
+     "cap_h": 12.0
+    },
+    "C11": {
+     "N_per_lobe": 159.1,
+     "h_needed": 11.58,
+     "cap_h": 14.0
+    }
+   }
+  }
+ ],
+ "posts": null,
+ "lever_L_mm": 80,
+ "push_N": {
+  "C07": 17.4,
+  "C08": 17.4,
+  "C09": 18.9,
+  "C11": 21.7
+ },
+ "push_limit_N": 22.2,
+ "served": [
+  "C07",
+  "C08",
+  "C09",
+  "C11"
+ ],
+ "not_served": {
+  "C01": "needs 20.6 mm of lobe on a 18 mm tall cap",
+  "C02": "needs 19.2 mm of lobe on a 20 mm tall cap",
+  "C03": "needs 19.7 mm of lobe on a 22 mm tall cap",
+  "C04": "needs 19.6 mm of lobe on a 10 mm tall cap",
+  "C05": "needs 20.9 mm of lobe on a 10 mm tall cap",
+  "C06": "needs 20.9 mm of lobe on a 15 mm tall cap",
+  "C10": "needs 12.2 mm of lobe on a 12 mm tall cap"
+ },
+ "cad_files": "skipped: no spacer-post position clears every lobe set"
+}

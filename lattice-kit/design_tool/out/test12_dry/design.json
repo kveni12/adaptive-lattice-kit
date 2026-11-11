@@ -1,0 +1,155 @@
+{
+ "profile": "test12_dry",
+ "condition": "dry",
+ "mu": 0.5,
+ "mu_source": "assumed",
+ "tan_alpha": 0.4167,
+ "n_lobes": 4,
+ "plate_gap_lobe_h": 8.0,
+ "lobe_sets": [
+  {
+   "set": "A",
+   "band_mm": [
+    14.5,
+    35.5
+   ],
+   "alpha_deg": 22.62,
+   "lobe_swing_deg": 72.4,
+   "members": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11"
+   ],
+   "n_lobes": 4,
+   "lobe_h": 8.0,
+   "served": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11"
+   ],
+   "not_served": {},
+   "per_cap": {
+    "C01": {
+     "N_per_lobe": 48.0,
+     "h_needed": 7.53,
+     "cap_h": 18.0
+    },
+    "C02": {
+     "N_per_lobe": 48.0,
+     "h_needed": 6.93,
+     "cap_h": 20.0
+    },
+    "C03": {
+     "N_per_lobe": 51.3,
+     "h_needed": 7.03,
+     "cap_h": 22.0
+    },
+    "C04": {
+     "N_per_lobe": 53.2,
+     "h_needed": 6.94,
+     "cap_h": 10.0
+    },
+    "C05": {
+     "N_per_lobe": 59.2,
+     "h_needed": 7.38,
+     "cap_h": 10.0
+    },
+    "C06": {
+     "N_per_lobe": 59.2,
+     "h_needed": 7.38,
+     "cap_h": 15.0
+    },
+    "C07": {
+     "N_per_lobe": 59.8,
+     "h_needed": 7.1,
+     "cap_h": 15.0
+    },
+    "C08": {
+     "N_per_lobe": 59.8,
+     "h_needed": 7.1,
+     "cap_h": 18.0
+    },
+    "C09": {
+     "N_per_lobe": 60.6,
+     "h_needed": 7.08,
+     "cap_h": 21.0
+    },
+    "C10": {
+     "N_per_lobe": 61.3,
+     "h_needed": 7.05,
+     "cap_h": 12.0
+    },
+    "C11": {
+     "N_per_lobe": 59.7,
+     "h_needed": 6.7,
+     "cap_h": 14.0
+    }
+   }
+  }
+ ],
+ "posts": {
+  "post_r": 37.0,
+  "post_ang": 58.0,
+  "clearance_mm": 2.84,
+  "lobe_envelope_r": 43.1
+ },
+ "lever_L_mm": 80,
+ "push_N": {
+  "C01": 7.5,
+  "C02": 9.0,
+  "C03": 10.7,
+  "C04": 12.2,
+  "C05": 14.8,
+  "C06": 14.8,
+  "C07": 17.4,
+  "C08": 17.4,
+  "C09": 18.9,
+  "C10": 20.4,
+  "C11": 21.7
+ },
+ "push_limit_N": 22.2,
+ "served": [
+  "C01",
+  "C02",
+  "C03",
+  "C04",
+  "C05",
+  "C06",
+  "C07",
+  "C08",
+  "C09",
+  "C10",
+  "C11"
+ ],
+ "not_served": {},
+ "cad_files": {
+  "top": [
+   "top.step",
+   "top.stl"
+  ],
+  "bottom": [
+   "bottom.step",
+   "bottom.stl"
+  ],
+  "lobe_A": [
+   "lobe_A.step",
+   "lobe_A.stl"
+  ]
+ }
+}
