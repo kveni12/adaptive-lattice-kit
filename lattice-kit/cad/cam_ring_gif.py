@@ -3,7 +3,8 @@ Run with the fenicsx-sim env:
 
     ../../../fenicsx-sim/env/bin/python cam_ring_gif.py
 
-Writes ../figures/camring_how_it_works.gif. Left: 3/4 view. Right: top view with the top plate hidden, so the
+Writes ../figures/camring_how_it_works.gif, or, given a designer output
+(python cam_ring_gif.py ../design_tool/out/test12_dry/design.json), ../figures/camring_designed_<profile>.gif. Left: 3/4 view. Right: top view with the top plate hidden, so the
 lobes show. Every part is tessellated once and then moved by a 4x4 matrix per frame.
 
 Story (the motion is kinematic, chosen to read well, not simulated):
@@ -73,8 +74,23 @@ def timeline():
     return fr
 
 
+def params_from_design(path):
+    """CamRingParams for the first lobe set of an opener_designer design.json."""
+    import json
+    d = json.load(open(path))
+    s = d["lobe_sets"][0]
+    p = cr.CamRingParams(n_lobes=d["n_lobes"], lobe_h=d["plate_gap_lobe_h"], body_h=s["lobe_h"],
+                         alpha_deg=s["alpha_deg"], cap_min=s["band_mm"][0], cap_max=s["band_mm"][1],
+                         lever_L=d["lever_L_mm"], post_r_pos=d["posts"]["post_r"], post_ang=d["posts"]["post_ang"])
+    return p, f"camring_designed_{d['profile']}.gif"
+
+
 def main():
-    p = cr.CamRingParams()
+    import sys
+    if len(sys.argv) > 1:                      # a design from design_tool/opener_designer.py
+        p, gif_name = params_from_design(sys.argv[1])
+    else:
+        p, gif_name = cr.CamRingParams(), "camring_how_it_works.gif"
     L = cr.lobe_geom(p)
     cap, glass = bottle()
     stab = stab_mod.build().translate((0, 0, -85 - 3))
@@ -156,7 +172,7 @@ def main():
         frames.append(Image.fromarray(pl.screenshot(return_img=True)).convert("RGB"))
     pl.close()
 
-    out = os.path.join(FIG, "camring_how_it_works.gif")
+    out = os.path.join(FIG, gif_name)
     pal = frames[len(frames) // 2].quantize(colors=128, method=Image.Quantize.MEDIANCUT)
     q = [f.quantize(palette=pal, dither=Image.Dither.NONE) for f in frames]
     q[0].save(out, save_all=True, append_images=q[1:], duration=int(1000 / FPS), loop=0, optimize=True)
