@@ -20,7 +20,16 @@
   "spring_cb_h": 3.0,
   "spring_leg_d": 1.2,
   "n_scallop": 12,
-  "scallop_r": 5.0
+  "scallop_r": 5.0,
+  "lever_L": 80.0,
+  "lever_ang": 120.0,
+  "lever_w": 30.0,
+  "rib_w": 16.0,
+  "rib_h": 12.0,
+  "rib_r0": 57.0,
+  "grip_d": 24.0,
+  "grip_h": 28.0,
+  "F_palm": 22.2
  },
  "plan": {
   "tan_alpha": 0.24469844322903436,
@@ -34,13 +43,24 @@
   "lobe_beyond_plate_mm": 12.449908194320415,
   "post_clearance_mm": 7.022526445615167,
   "min_lobe_lobe_gap_mm": 9.10654147979194,
-  "ring_height_mm": 23.6
+  "ring_height_mm": 23.6,
+  "rib_clearance_to_lobes_mm": 3.5500918056795854,
+  "lever": {
+   "push_N_at_design_torque": {
+    "15 mm": 7.5,
+    "25 mm": 15.5,
+    "35 mm": 21.8
+   },
+   "under_palm_guide": true,
+   "root_stress_MPa_at_palm_guide": 10.8
+  }
  },
  "parts": {
   "cam_lobe": {
    "count": 3,
-   "volume_mm3": 6947.0,
-   "mass_g_solid_each": 8.6,
+   "infill": 1.0,
+   "mass_g_each": 8.61,
+   "print_h_each_est": 0.32,
    "bbox_mm": [
     34.1,
     22.3,
@@ -49,18 +69,20 @@
   },
   "cam_top": {
    "count": 1,
-   "volume_mm3": 16705.2,
-   "mass_g_solid_each": 20.7,
+   "infill": 0.3,
+   "mass_g_each": 30.17,
+   "print_h_each_est": 1.13,
    "bbox_mm": [
-    82.0,
-    82.0,
-    19.6
+    93.0,
+    122.3,
+    28.0
    ]
   },
   "cam_bottom": {
    "count": 1,
-   "volume_mm3": 14409.3,
-   "mass_g_solid_each": 17.9,
+   "infill": 0.3,
+   "mass_g_each": 15.09,
+   "print_h_each_est": 0.56,
    "bbox_mm": [
     82.0,
     82.0,
@@ -68,31 +90,36 @@
    ]
   }
  },
- "mass_g_solid_total": 64.4,
+ "print_estimate": {
+  "mass_g": 71.1,
+  "print_h": 2.8,
+  "filament_usd": 2.18,
+  "note": "estimate from volume (no slicer installed); one plate, 0.2 mm layers"
+ },
  "renders": {
   "cap15": {
    "file": "slide_camring_cap15.png",
    "elev": 35.0,
-   "w_px": 1084,
-   "h_px": 882,
-   "w_mm": 84.0,
-   "h_mm": 68.4
+   "w_px": 1533,
+   "h_px": 963,
+   "w_mm": 118.8,
+   "h_mm": 74.6
   },
   "cap25": {
    "file": "slide_camring_cap25.png",
    "elev": 35.0,
-   "w_px": 1084,
-   "h_px": 882,
-   "w_mm": 84.0,
-   "h_mm": 68.4
+   "w_px": 1533,
+   "h_px": 963,
+   "w_mm": 118.8,
+   "h_mm": 74.6
   },
   "cap35": {
    "file": "slide_camring_cap35.png",
    "elev": 35.0,
-   "w_px": 1209,
-   "h_px": 904,
-   "w_mm": 93.7,
-   "h_mm": 70.1
+   "w_px": 1594,
+   "h_px": 985,
+   "w_mm": 123.5,
+   "h_mm": 76.3
   },
   "top15": {
    "file": "slide_camring_top15.png",

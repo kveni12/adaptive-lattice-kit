@@ -17,7 +17,12 @@ import cadquery as cq
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import cam_ring as cr                                  # noqa: E402
-from build_all import check, export, RHO               # noqa: E402
+from build_all import check, export, mass_report      # noqa: E402
+
+sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", "sim")))
+import fabrication as fab                              # noqa: E402
+
+INFILL = {"cam_lobe": 1.0, "cam_top": 0.3, "cam_bottom": 0.3}   # lobes carry the contact load: print solid
 from slide_renders import render                       # noqa: E402
 
 COLS = {"top": "#C9CED6", "bottom": "#AEB4BE", "lobe": "#E9A23B", "cap": "#2B2F36", "bottle": "#DCE4EC"}
@@ -49,11 +54,17 @@ def main():
         s = check(name, wp)
         export(name, wp)
         bb = s.BoundingBox()
-        summary["parts"][name] = dict(count=n, volume_mm3=round(s.Volume(), 1),
-                                      mass_g_solid_each=round(s.Volume() / 1000 * RHO["PLA"], 1),
+        row = mass_report(name, s, "PLA", infill=INFILL[name])
+        m = row[f"mass_g_{int(INFILL[name] * 100)}pct_infill_est"]
+        summary["parts"][name] = dict(count=n, infill=INFILL[name], mass_g_each=m,
+                                      print_h_each_est=round(m / fab.DENSITY["PLA"] * 1000 / fab.RATE["PLA"] / 3600, 2),
                                       bbox_mm=[round(bb.xlen, 1), round(bb.ylen, 1), round(bb.zlen, 1)])
-    summary["mass_g_solid_total"] = round(sum(v["mass_g_solid_each"] * v["count"]
-                                              for v in summary["parts"].values()), 1)
+    price, _ = fab.prices()
+    g = sum(v["mass_g_each"] * v["count"] for v in summary["parts"].values())
+    h = sum(v["print_h_each_est"] * v["count"] for v in summary["parts"].values()) + fab.OVERHEAD_H
+    summary["print_estimate"] = dict(mass_g=round(g, 1), print_h=round(h, 2),
+                                     filament_usd=round(g * fab.WASTE / 1000 * price["PLA"], 2),
+                                     note="estimate from volume (no slicer installed); one plate, 0.2 mm layers")
     renders = {}
     for d in (15.0, 25.0, 35.0):
         renders[f"cap{d:.0f}"] = render(items(p, d), f"camring_cap{d:.0f}", half_mm=HALF_MM)

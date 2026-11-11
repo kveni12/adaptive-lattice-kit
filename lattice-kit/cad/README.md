@@ -140,10 +140,10 @@ This is the twist-to-grip alternative to the strap clamp. The lobe shape is exac
 | Part | Count | Print | Solid PLA |
 |---|---|---|---|
 | `cam_lobe` (34 × 22 × 15 mm) | 3 | flat, with the 2 mm lead-in chamfer down | 8.6 g each |
-| `cam_top`, OD 82 mm plate with 3 posts | 1 | plate on the bed, posts up | 20.7 g |
+| `cam_top`, OD 82 mm plate with 3 posts and the palm lever (93 × 122 × 28 mm) | 1 | plate on the bed, posts and palm post up | 30.2 g at 30 % infill |
 | `cam_bottom`, OD 82 mm plate with M3 nut pockets | 1 | flat | 17.9 g |
 
-The solid total is 64 g. Hardware is 3 × M3 × 30 pins (screw plus nut), 3 × M3 screws into the posts, and 3 small torsion springs or elastic bands.
+Estimated total (lobes solid, plates at 30 %): 71 g, about 2.8 h and $2.18 of PLA, from part volume (no slicer). For the first print-and-test plan, see `../data/CAMRING_TEST.md`. Hardware is 3 × M3 × 30 pins (screw plus nut), 3 × M3 screws into the posts, and 3 small torsion springs or elastic bands.
 
 **Use:** push the ring down over the cap. The chamfer lets the cap push the lobes open. Then twist counter-clockwise; the grip rises with the twist. Twist back and lift to remove it.
 
@@ -157,7 +157,7 @@ The solid total is 64 g. Hardware is 3 × M3 × 30 pins (screw plus nut), 3 × M
 
 Open issues:
 - **Lobe overhang:** on caps above about 28 mm the lobe tails swing out to r = 53 mm, which is 12 mm past the plate edge. Either grow the plates to about OD 112, or shorten the spiral's 10° end margins.
-- **Hand force:** turning 1.74 N·m at the 41 mm rim takes about 42 N of tangential hand force. That is above the 22.2 N palm guide, so a lever lug or a palm pad on the top is needed before this is easier than the strap clamp.
+- **Hand force:** fixed with a palm lever. The top plate carries an arm to a 24 mm palm post 80 mm from the cap axis. At the design torques the user pushes the post sideways with 7.5, 15.5 and 21.8 N on 15, 25 and 35 mm caps, all under the 22.2 N palm guide. Arm root stress at 22.2 N is 10.8 MPa. The rib under the arm starts at r = 57 mm, 3.5 mm outside the lobe sweep.
 - **Springs:** the torsion spring size is a placeholder (about 0.4–0.5 mm wire, 5.5 mm OD, roughly 5–50 N·mm preload). Pick a stock spring and resize the counterbore.
 - **Cap height:** the FEA assumed the full 15 mm of lobe touches the cap. On a shorter cap the contact stress rises in proportion.
 

@@ -21,7 +21,12 @@ Springs: each lobe needs a light seating moment (FEA used 5 N mm; up to ~50 N mm
 The hub has a counterbore and a leg slot for a small torsion spring round the pin (~0.4-0.5 mm
 wire, 5.5 mm OD); the other leg goes in a hole in the top plate. An elastic band works as a stand-in.
 
-Both plates are annular (bore 38 mm), so dropper bulbs and pump heads pass through.
+Both plates are annular (bore 38 mm), so dropper bulbs pass through.
+
+Lever: the top plate carries an arm to a 24 mm palm post 80 mm from the cap axis, so the user pushes
+the post sideways with the palm (as with the strap clamp's handle) instead of gripping the rim. At the
+design torques that push is 7.5 / 15.5 / 21.8 N on 15 / 25 / 35 mm caps, under the 22.2 N palm guide.
+The arm, rib and post all hang below the plate's top face, clear of the lobe sweep.
 """
 
 import math
@@ -61,6 +66,16 @@ class CamRingParams:
     spring_leg_d: float = 1.2   # spring leg hole in the top plate
     n_scallop: int = 12         # finger scallops on the plate rim
     scallop_r: float = 5.0
+    # palm lever: push the grip post sideways (counter-clockwise) instead of gripping the rim
+    lever_L: float = 80.0       # grip post centre to cap axis
+    lever_ang: float = 120.0    # deg; between two scallops
+    lever_w: float = 30.0       # arm width in the plate plane (plate thickness there)
+    rib_w: float = 16.0         # downward rib, only outside the lobe sweep
+    rib_h: float = 12.0
+    rib_r0: float = 57.0        # rib starts here (lobe tails reach r = 53.4)
+    grip_d: float = 24.0        # palm post, as the strap clamp's >= 15 mm paddle
+    grip_h: float = 28.0        # post length below the plate's top face
+    F_palm: float = 22.2        # Arthritis Foundation palm-press guide, N
 
     def to_dict(self):
         return asdict(self)
@@ -115,7 +130,20 @@ def plan(params: CamRingParams = None, **kw):
         lobe_beyond_plate_mm=max(0.0, env - p.plate_r),
         post_clearance_mm=post_clear, min_lobe_lobe_gap_mm=lobe_gap,
         ring_height_mm=gap(p) + 2 * p.plate_t,
+        rib_clearance_to_lobes_mm=p.rib_r0 - env,
+        lever=lever_check(p),
     )
+
+
+def lever_check(p):
+    """Palm push at the grip for each design torque (1.5 x planning torque, as in the FEA), and the arm
+    root bending stress at the plate edge (plate-thick section, lever_w wide) at the palm guide force."""
+    T = {"15 mm": 0.60, "25 mm": 1.2375, "35 mm": 1.74}
+    push = {k: round(v / (p.lever_L / 1000), 1) for k, v in T.items()}
+    M = p.F_palm * (p.lever_L - p.plate_r)
+    sig = M / (p.lever_w * p.plate_t ** 2 / 6)
+    return dict(push_N_at_design_torque=push, under_palm_guide=all(v <= p.F_palm for v in push.values()),
+                root_stress_MPa_at_palm_guide=round(sig, 1))
 
 
 # ----------------------------------------------------------------------
@@ -196,7 +224,21 @@ def build_top(params: CamRingParams = None, **kw):
     top = top.cut(_holes(p, 0, p.plate_t, p.pin_d, _pivot_pts(p)))
     leg = [(cg.RO * math.cos(a) + 4.2 * math.cos(a + 1.2), cg.RO * math.sin(a) + 4.2 * math.sin(a + 1.2))
            for a in pivots(p)]
-    return top.cut(_holes(p, 0, p.plate_t, p.spring_leg_d, leg))
+    top = top.cut(_holes(p, 0, p.plate_t, p.spring_leg_d, leg))
+    return top.union(_lever(p))
+
+
+def _lever(p):
+    """Arm along +x (plate plane), rib and palm post below it, then turned to lever_ang. Everything grows
+    downward from the plate's top face, so it prints with the plate on the bed."""
+    x0 = p.bore_d / 2 + 2.0
+    arm = cq.Workplane("XY").box(p.lever_L - x0, p.lever_w, p.plate_t, centered=(False, True, False)).translate((x0, 0, 0))
+    arm = arm.edges("|Z").fillet(3.0)
+    rib = (cq.Workplane("XY").box(p.lever_L - p.rib_r0, p.rib_w, p.rib_h, centered=(False, True, False))
+           .translate((p.rib_r0, 0, -p.rib_h)))
+    post = (cq.Workplane("XY").workplane(offset=p.plate_t - p.grip_h).center(p.lever_L, 0)
+            .circle(p.grip_d / 2).extrude(p.grip_h).faces("<Z").edges().fillet(3.0))
+    return arm.union(rib).union(post).rotate((0, 0, 0), (0, 0, 1), p.lever_ang)
 
 
 def build_bottom(params: CamRingParams = None, **kw):
