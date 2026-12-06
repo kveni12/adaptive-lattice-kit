@@ -1,0 +1,26 @@
+round 0: 1 designs, 4 FEA cases, 2518 s
+round 0: 8 designs, 46 FEA cases, 4930 s
+  488 feasible candidates; best optimistic score 6.89
+  GP LOO rmse on log f: 0.012; length scales {'alpha': 1.62, 'mu': 2383072.16, 'ro': 1.02, 't_band': 3.47, 'w_web': 3.51, 'R': 0.87, 'R_lo': 2.44, 'R_hi': 1.08}
+round 1: 3 designs, 15 FEA cases, 1837 s
+  best so far: design 11 serves 6 (C02 C03 C07 C08 C09 C11), alpha 6.98, ro 33.45, t_band 6.62, w_web 5.67, d1 17.95, d2 24.14, sets [{'band': (7.25, 7.75), 'n': 4, 'h': 16.45, 'served': []}, {'band': (8.75, 12.25), 'n': 4, 'h': 14.85, 'served': ['C02', 'C03']}, {'band': (13.75, 17.75), 'n': 5, 'h': 12.08, 'served': ['C07', 'C08', 'C09', 'C11']}]
+  497 feasible candidates; best optimistic score 7.90
+  GP LOO rmse on log f: 0.012; length scales {'alpha': 1.15, 'mu': 708656.9, 'ro': 1.06, 't_band': 2.15, 'w_web': 3.21, 'R': 0.65, 'R_lo': 1.58, 'R_hi': 23.84}
+round 2: 3 designs, 15 FEA cases, 3291 s
+  best so far: design 11 serves 6 (C02 C03 C07 C08 C09 C11), alpha 6.98, ro 33.45, t_band 6.62, w_web 5.67, d1 17.95, d2 24.14, sets [{'band': (7.25, 7.75), 'n': 4, 'h': 16.45, 'served': []}, {'band': (8.75, 12.25), 'n': 4, 'h': 14.85, 'served': ['C02', 'C03']}, {'band': (13.75, 17.75), 'n': 5, 'h': 12.08, 'served': ['C07', 'C08', 'C09', 'C11']}]
+  500 feasible candidates; best optimistic score 6.90
+  GP LOO rmse on log f: 0.011; length scales {'alpha': 1.82, 'mu': 2626749.47, 'ro': 1.11, 't_band': 2.21, 'w_web': 4.74, 'R': 0.74, 'R_lo': 2.53, 'R_hi': 1.32}
+round 3: 3 designs, 15 FEA cases, 2937 s
+  best so far: design 17 serves 6 (C02 C03 C07 C08 C09 C11), alpha 7.05, ro 32.66, t_band 5.58, w_web 6.00, d1 17.63, d2 24.38, sets [{'band': (7.25, 7.75), 'n': 4, 'h': 16.38, 'served': []}, {'band': (8.75, 12.25), 'n': 4, 'h': 14.88, 'served': ['C02', 'C03']}, {'band': (13.75, 17.75), 'n': 5, 'h': 12.17, 'served': ['C07', 'C08', 'C09', 'C11']}]
+  500 feasible candidates; best optimistic score 6.90
+  GP LOO rmse on log f: 0.011; length scales {'alpha': 1.97, 'mu': 1873657.43, 'ro': 1.17, 't_band': 2.08, 'w_web': 5.07, 'R': 0.75, 'R_lo': 2.49, 'R_hi': 1.48}
+round 4: 3 designs, 15 FEA cases, 2783 s
+  best so far: design 19 serves 6 (C01 C07 C08 C09 C10 C11), alpha 7.12, ro 30.29, t_band 7.96, w_web 3.91, d1 17.75, d2 25.45, sets [{'band': (7.25, 7.75), 'n': 5, 'h': 13.36, 'served': ['C01']}, {'band': (8.75, 12.25), 'n': 4, 'h': 15.01, 'served': []}, {'band': (13.75, 17.75), 'n': 6, 'h': 10.95, 'served': ['C07', 'C08', 'C09', 'C10', 'C11']}]
+  498 feasible candidates; best optimistic score 6.83
+  GP LOO rmse on log f: 0.011; length scales {'alpha': 1.51, 'mu': 1701964.75, 'ro': 1.12, 't_band': 2.09, 'w_web': 5.07, 'R': 0.66, 'R_lo': 1.89, 'R_hi': 13.92}
+round 5: 3 designs, 16 FEA cases, 3127 s
+  best so far: design 19 serves 6 (C01 C07 C08 C09 C10 C11), alpha 7.12, ro 30.29, t_band 7.96, w_web 3.91, d1 17.75, d2 25.45, sets [{'band': (7.25, 7.75), 'n': 5, 'h': 13.36, 'served': ['C01']}, {'band': (8.75, 12.25), 'n': 4, 'h': 15.01, 'served': []}, {'band': (13.75, 17.75), 'n': 6, 'h': 10.95, 'served': ['C07', 'C08', 'C09', 'C10', 'C11']}]
+  469 feasible candidates; best optimistic score 6.90
+  GP LOO rmse on log f: 0.010; length scales {'alpha': 2.0, 'mu': 1142071.52, 'ro': 1.09, 't_band': 2.12, 'w_web': 5.62, 'R': 0.73, 'R_lo': 2.48, 'R_hi': 1.61}
+round 6: 3 designs, 15 FEA cases, 3894 s
+  best so far: design 19 serves 6 (C01 C07 C08 C09 C10 C11), alpha 7.12, ro 30.29, t_band 7.96, w_web 3.91, d1 17.75, d2 25.45, sets [{'band': (7.25, 7.75), 'n': 5, 'h': 13.36, 'served': ['C01']}, {'band': (8.75, 12.25), 'n': 4, 'h': 15.01, 'served': []}, {'band': (13.75, 17.75), 'n': 6, 'h': 10.95, 'served': ['C07', 'C08', 'C09', 'C10', 'C11']}]

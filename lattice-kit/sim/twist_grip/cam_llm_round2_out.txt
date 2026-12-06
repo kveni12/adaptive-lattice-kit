@@ -1,0 +1,49 @@
+round 2: 3 designs, 17 FEA runs, 2827 s
+design 1 (round 0, baseline (sizing rules)): alpha 7.12, ro 32.00, t_band 6.00, w_web 4.00, d1 26.00, d2 36.00
+  why: sizing-rule design (opener_designer.py, lotion)
+  FEA f (N/mm at first yield): R 17.50 in set 13.75-17.75: 14.56, R 7.50 in set 7.25-12.25: 10.53, R 14.00 in set 13.75-17.75: 14.43, R 12.00 in set 7.25-12.25: 13.13
+  SERVES 4 of 11 (score 4.79); swing [103, 113] deg, envelope 48.1 mm
+  set caps 15-24 mm: n 3 (allowed [3]), h 20.6 mm, serves -; out: C01 needs 22.3 mm, limit 15, C02 needs 20.6 mm, limit 15, C03 needs 20.9 mm, limit 15, C04 needs 20.7 mm, limit 9, C05 needs 22.1 mm, limit 9, C06 needs 22.1 mm, limit 14
+  set caps 28-35 mm: n 5 (allowed [3, 4, 5]), h 12.3 mm, serves C07 C08 C09 C11; out: C10 needs 12.4 mm, limit 11
+design 2 (round 1, LLM): alpha 7.12, ro 27.00, t_band 6.00, w_web 5.50, d1 20.50, d2 29.00
+  why: Core hypothesis: smallest pivot circle that keeps the large set under 130 deg swing, three sets so 4/5/6 lobes fit. Web 5.5 mm because the dry search found a wider web raises the yield force per mm.
+  FEA f (N/mm at first yield): R 17.50 in set 14.75-17.75: 11.28, R 15.00 in set 14.75-17.75: 12.23, R 14.00 in set 10.75-14.25: 12.39, R 7.50 in set 7.25-10.25: 10.14, R 11.00 in set 10.75-14.25: 12.10, R 10.00 in set 7.25-10.25: 11.67
+  SERVES 3 of 11 (score 3.89); swing [75, 111, 128] deg, envelope 38.4 mm
+  set caps 15-20 mm: n 4 (allowed [3, 4]), h 15.9 mm, serves -; out: C01 needs 17.4 mm, limit 15, C02 needs 15.9 mm, limit 15, C03 needs 16.1 mm, limit 15
+  set caps 22-28 mm: n 5 (allowed [3, 4, 5]), h 14.2 mm, serves C08; out: C04 needs 12.9 mm, limit 9, C05 needs 14.2 mm, limit 9, C06 needs 14.2 mm, limit 14, C07 needs 14.2 mm, limit 14
+  set caps 30-35 mm: n 6 (allowed [3, 4, 5, 6]), h 12.9 mm, serves C09 C11; out: C10 needs 12.7 mm, limit 11
+design 3 (round 1, LLM): alpha 7.12, ro 27.50, t_band 8.00, w_web 6.00, d1 20.50, d2 29.00
+  why: Same sets, maximum web and band. If the smaller ring costs strength, this is the most material I can put back; C01 is only 0.4 mm short, so a ~3 % gain in yield force would add it.
+  FEA f (N/mm at first yield): R 17.50 in set 14.75-17.75: 11.73, R 15.00 in set 14.75-17.75: 12.56, R 14.00 in set 10.75-14.25: 12.66, R 7.50 in set 7.25-10.25: 10.23, R 11.00 in set 10.75-14.25: 12.19, R 10.00 in set 7.25-10.25: 11.81
+  SERVES 4 of 11 (score 4.90); swing [73, 107, 123] deg, envelope 38.7 mm
+  set caps 15-20 mm: n 4 (allowed [3, 4]), h 15.8 mm, serves -; out: C01 needs 17.2 mm, limit 15, C02 needs 15.7 mm, limit 15, C03 needs 15.9 mm, limit 15
+  set caps 22-28 mm: n 5 (allowed [3, 4, 5]), h 13.8 mm, serves C07 C08; out: C04 needs 12.8 mm, limit 9, C05 needs 14.1 mm, limit 9, C06 needs 14.1 mm, limit 14
+  set caps 30-35 mm: n 6 (allowed [3, 4, 5, 6]), h 12.4 mm, serves C09 C11; out: C10 needs 12.3 mm, limit 11
+design 4 (round 1, LLM): alpha 7.12, ro 27.00, t_band 4.00, w_web 3.00, d1 20.50, d2 29.00
+  why: Deliberate contrast with design 1: thinnest web and band at the same pivot circle and sets. Tells me whether web width still matters at the 7 deg lotion angle before I spend more runs on it.
+  FEA f (N/mm at first yield): R 7.50 in set 7.25-10.25: 9.53, R 17.50 in set 14.75-17.75: 11.28, R 10.00 in set 7.25-10.25: 10.73, R 15.00 in set 14.75-17.75: 12.23, R 14.00 in set 10.75-14.25: 12.39, R 11.00 in set 10.75-14.25: 12.10
+  SERVES 3 of 11 (score 3.89); swing [75, 111, 128] deg, envelope 38.4 mm
+  set caps 15-20 mm: n 4 (allowed [3, 4]), h 17.2 mm, serves -; out: C01 needs 18.5 mm, limit 15, C02 needs 17.2 mm, limit 15, C03 needs 17.5 mm, limit 15
+  set caps 22-28 mm: n 5 (allowed [3, 4, 5]), h 14.2 mm, serves C08; out: C04 needs 12.9 mm, limit 9, C05 needs 14.2 mm, limit 9, C06 needs 14.2 mm, limit 14, C07 needs 14.2 mm, limit 14
+  set caps 30-35 mm: n 6 (allowed [3, 4, 5, 6]), h 12.9 mm, serves C09 C11; out: C10 needs 12.7 mm, limit 11
+design 5 (round 2, LLM): alpha 7.12, ro 31.00, t_band 8.00, w_web 6.00, d1 23.00, d2 31.00
+  why: Main bet: sets 24-30 mm (5 lobes, C06-C09) and 32-35 mm (6 lobes, C10 C11). Narrowest large-cap set, so the 6-lobe set is built for just two caps; tests whether C10 makes its 11 mm limit at ro 31.
+  FEA f (N/mm at first yield): R 17.50 in set 15.75-17.75: 14.01, R 16.00 in set 15.75-17.75: 14.17, R 15.00 in set 11.75-15.25: 14.28, R 7.50 in set 7.25-11.25: 10.62, R 12.00 in set 11.75-15.25: 13.60, R 11.00 in set 7.25-11.25: 13.16
+  SERVES 6 of 11 (score 6.60); swing [84, 92, 64] deg, envelope 41.1 mm
+  set caps 15-22 mm: n 3 (allowed [3]), h 19.8 mm, serves -; out: C01 needs 22.1 mm, limit 15, C02 needs 20.0 mm, limit 15, C03 needs 20.2 mm, limit 15, C04 needs 19.8 mm, limit 9
+  set caps 24-30 mm: n 5 (allowed [3, 4, 5]), h 12.8 mm, serves C06 C07 C08 C09; out: C05 needs 12.8 mm, limit 9
+  set caps 32-35 mm: n 6 (allowed [3, 4, 5, 6]), h 10.6 mm, serves C10 C11
+design 6 (round 2, LLM): alpha 7.12, ro 31.00, t_band 8.00, w_web 6.00, d1 23.00, d2 29.00
+  why: Same ring, C09 moved into the 6-lobe set (24-28 mm with 5 lobes, 30-35 mm with 6). Tests whether a wider large-cap band costs yield force per mm, which tells me how to split the big caps.
+  FEA f (N/mm at first yield): R 17.50 in set 14.75-17.75: 14.04, R 15.00 in set 14.75-17.75: 14.23, R 12.00 in set 11.75-14.25: 13.60, R 14.00 in set 11.75-14.25: 14.11, R 7.50 in set 7.25-11.25: 10.62, R 11.00 in set 7.25-11.25: 13.16
+  SERVES 6 of 11 (score 6.60); swing [84, 63, 93] deg, envelope 41.1 mm
+  set caps 15-22 mm: n 3 (allowed [3]), h 19.8 mm, serves -; out: C01 needs 22.1 mm, limit 15, C02 needs 20.0 mm, limit 15, C03 needs 20.2 mm, limit 15, C04 needs 19.8 mm, limit 9
+  set caps 24-28 mm: n 5 (allowed [3, 4, 5]), h 12.8 mm, serves C06 C07 C08; out: C05 needs 12.8 mm, limit 9
+  set caps 30-35 mm: n 6 (allowed [3, 4, 5, 6]), h 10.6 mm, serves C09 C10 C11
+design 7 (round 2, LLM): alpha 7.12, ro 30.00, t_band 8.00, w_web 6.00, d1 16.50, d2 26.00
+  why: Different allocation: C01 alone gets its own very narrow set, where 5 lobes fit at ro 30 (predicted 13.5 mm vs 15 limit), and 28-35 mm gets 6 lobes. Tests whether a single-cap set rescues a small cap; the 18-24 mm set is sacrificed.
+  FEA f (N/mm at first yield): R 7.50 in set 7.25-7.75: 10.65, R 17.50 in set 13.75-17.75: 13.38, R 14.00 in set 13.75-17.75: 13.70, R 12.00 in set 8.75-12.25: 13.29, R 9.00 in set 8.75-12.25: 11.69
+  SERVES 5 of 11 (score 5.90); swing [10, 82, 129] deg, envelope 44.0 mm
+  set caps 15-15 mm: n 5 (allowed [3, 4, 5]), h 13.2 mm, serves C01
+  set caps 18-24 mm: n 4 (allowed [3, 4]), h 15.1 mm, serves -; out: C02 needs 15.1 mm, limit 15, C03 needs 15.4 mm, limit 15, C04 needs 15.3 mm, limit 9, C05 needs 16.3 mm, limit 9, C06 needs 16.3 mm, limit 14
+  set caps 28-35 mm: n 6 (allowed [3, 4, 5, 6]), h 10.9 mm, serves C07 C08 C09 C11; out: C10 needs 11.1 mm, limit 11

@@ -1,0 +1,22 @@
+[
+ {
+  "size": 40,
+  "our_volume_mm3": 37852,
+  "their_volume_mm3": 39002,
+  "our_length_mm": 149.5,
+  "their_length_mm": 150.6,
+  "closure_ratio_jaw_per_handle": 0.138,
+  "reciprocity_C_ch_vs_minus_C_hc": 1.0,
+  "squeeze_N_per_mm_handle": 3.2
+ },
+ {
+  "size": 30,
+  "our_volume_mm3": 30110,
+  "their_volume_mm3": 34422,
+  "our_length_mm": 126.5,
+  "their_length_mm": 128.6,
+  "closure_ratio_jaw_per_handle": 0.144,
+  "reciprocity_C_ch_vs_minus_C_hc": 1.0,
+  "squeeze_N_per_mm_handle": 1.6
+ }
+]

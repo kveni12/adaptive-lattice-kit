@@ -1,0 +1,6 @@
+family,design,dry_served,dry_caps,lotion_served,lotion_caps,dry_max_hand_force_N,lotion_max_hand_force_N,height_mm,fits_hand,mu_needed_all_caps,size_mm,params,option
+cone,cone_b5_x2_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,0,,21.7,,62.9,True,0.401,252.9,beta=5 L=80 n_cones=2,best overall
+toggle,toggle_v30_p10_r5_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,21.7,21.7,,,0.081,120.0,theta=30 psi=10 ratio=5 L=80 t=10.0 web=20.0,best overall
+toggle,toggle_v30_p10_r3_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,21.7,21.7,,,0.135,120.0,theta=30 psi=10 ratio=3 L=80 t=10.0 web=20.0,runner-up
+rib_socket,socket_t1.5_f30_L80,4,C01 C04 C07 C11,4,C01 C04 C07 C11,21.7,21.7,,,,120.0,t=1.5 beta_f=30 L=80 h=10.0 rib_h=0.4,best overall
+rubber_pad,rubber_pad,0,,0,,,,,,2.302,0.0,,best overall

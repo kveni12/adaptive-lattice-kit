@@ -17,3 +17,7 @@ __pycache__/
 
 # ANM liner arrays (~19 MB, regenerate with sim/anm_liner "How to rerun"); the .json summaries are kept
 lattice-kit/sim/anm_liner/*.npz
+
+# Design-tool FEA arrays and caches (regenerate with design_tool/toggle_fea.py and squeeze_opener.py)
+lattice-kit/design_tool/out/toggle/*.npz
+lattice-kit/design_tool/out/squeeze/fea_cache.json

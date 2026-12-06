@@ -20,6 +20,9 @@ What it decides, and from what:
      on the shortest cap of the band; if it does not, the designer adds lobes (3 -> 4 -> 5) or reports the
      container as not served.
   4. Lever. Palm-post distance L = max design torque / push limit, at least clear of the plate.
+  4b. Lobe counts per set. Each set keeps its own lobe count; the plates carry the pivot holes of every set
+     (union of the patterns). That works while neighbouring holes stay MIN_HOLE_PITCH apart (M3 nut pocket
+     plus a wall); otherwise every set falls back to one common count that all of them can fit.
   5. Spacer posts. Placed at a radius and angle that clear the swept area of every lobe set on every cap.
 
 Design torque = 1.5 x the container's opening torque, as in all the FEA.
@@ -44,6 +47,9 @@ MAX_ROT_DEG = 130.0         # largest lobe swing cam_geom builds cleanly (defaul
 SF_TORQUE = 1.5
 CAP_TOL = 0.5               # band edges padded by this on the diameter, mm
 H_MIN, H_STD = 6.0, 15.0    # lobe height range, mm (FEA used 15)
+LEAD_IN = 1.0               # 45 deg chamfer on the lobe's lower (cap-entry) edge, mm. The chamfered strip of the
+                            # cam face does not touch the cap, so lobe body = load-bearing height + LEAD_IN
+                            # (h_needed below is the load-bearing height from the FEA; lobe_h is the body)
 CONTACT_SF = 1.1            # contact-yield torque moves ~7-10 % with the contact penalty (cam FEA checks)
 PLATE_R = 41.0
 GRIP_CLEAR = 20.0           # palm post at least this far outside the plate
@@ -143,7 +149,7 @@ def size_band(band, members, tan_a, f_y):
             R = c["cap_d_mm"] / 2
             N = c["T_design"] * 1000 / (n * R * tan_a)
             need[c["id"]] = dict(N_per_lobe=round(N, 1), h_needed=round(N / f_y(R), 2), cap_h=c["cap_h_mm"])
-        h = max(H_MIN, max(v["h_needed"] for v in need.values()))
+        h = max(H_MIN, max(v["h_needed"] for v in need.values()) + LEAD_IN)
         h = math.ceil(h * 2) / 2
         fit = [k for k, v in need.items() if h <= v["cap_h"] - 1.0]
         if len(fit) == len(members) and h <= H_STD:
@@ -151,37 +157,61 @@ def size_band(band, members, tan_a, f_y):
         last = (n, h, need, fit)
     n, h, need, fit = last
     # cannot serve all: keep the caps that fit at a height they all allow
-    ok = {k: v for k, v in need.items() if v["h_needed"] <= min(H_STD, v["cap_h"] - 1.0)}
-    h = max(H_MIN, math.ceil(max([v["h_needed"] for v in ok.values()] or [H_MIN]) * 2) / 2)
+    ok = {k: v for k, v in need.items() if v["h_needed"] + LEAD_IN <= min(H_STD, v["cap_h"] - 1.0)}
+    h = max(H_MIN, math.ceil((max([v["h_needed"] for v in ok.values()] or [H_MIN]) + LEAD_IN) * 2) / 2)
     served = [k for k in ok if h <= need[k]["cap_h"] - 1.0]
     bad = {k: ("needs %.1f mm of lobe on a %.0f mm tall cap" % (v["h_needed"], v["cap_h"]))
            for k, v in need.items() if k not in served}
     return dict(n_lobes=n, lobe_h=h, served=served, not_served=bad, per_cap=need)
 
 
+MIN_HOLE_PITCH = 7.5      # mm between pivot-hole centres: M3 nut pocket 6.5 mm across corners + 1 mm wall
+POST_D, PIN_D = 8.0, 3.2
+
+
+def hole_angles(ns):
+    return sorted({round(math.pi / 2 + (2 * math.pi * i / n) % (2 * math.pi), 9) for n in set(ns) for i in range(n)})
+
+
+def hole_pitch(ns, ro):
+    a = hole_angles(ns)
+    gaps = [((a[(i + 1) % len(a)] - a[i]) % (2 * math.pi)) or 2 * math.pi for i in range(len(a))]
+    return 2 * ro * math.sin(min(gaps) / 2)
+
+
 def place_posts(sets, n):
-    """Post radius and angle offset (from a pivot) clearing every lobe set on every cap in its band."""
+    """Post radius and angle offset (from a pivot) clearing every lobe set on every cap in its band, and every
+    pivot hole. n = number of posts, evenly spaced; each set is posed on its own pivots."""
     from matplotlib.path import Path
+    holes = hole_angles([s["n_lobes"] for s in sets])
     polys = []
     for s in sets:
         L = cg.Lobe(math.radians(s["alpha_deg"]), R_lo=s["band_mm"][0] / 2, R_hi=s["band_mm"][1] / 2)
         out = cg.loop_points(L.outline)
-        piv = [math.pi / 2 + 2 * math.pi * i / n for i in range(n)]
+        piv = [math.pi / 2 + 2 * math.pi * i / s["n_lobes"] for i in range(s["n_lobes"])]
         for R in np.linspace(L.R_lo, L.R_hi, 15):
             polys += [L.to_world(out, L.pose(R, phi)) for phi in piv]
     pts = np.vstack(polys)
     best = None
-    for rp in np.arange(28.0, 37.5, 1.0):
-        for ang in np.arange(5.0, 360.0 / n - 5.0, 1.0):
-            c = rp * np.array([math.cos(math.radians(90 + ang)), math.sin(math.radians(90 + ang))])
-            if any(Path(q).contains_point(c) for q in polys):
-                continue
-            clear = float(np.hypot(*(pts - c).T).min()) - 4.0      # post radius 4
-            if best is None or clear > best[0]:
-                best = (clear, rp, ang)
-    if best is None:
+    for radii in (np.arange(28.0, 37.5, 1.0), np.arange(38.0, 45.5, 1.0)):   # standard 41 mm plate first; else
+        for rp in radii:                                                     # grow it (2 mm rim round the post)
+            for ang in np.arange(5.0, 360.0 / n - 5.0, 1.0):
+                cs = [rp * np.array([math.cos(math.radians(90 + ang) + 2 * math.pi * k / n),
+                                     math.sin(math.radians(90 + ang) + 2 * math.pi * k / n)]) for k in range(n)]
+                if any(Path(q).contains_point(c) for q in polys for c in cs):
+                    continue
+                if any(math.hypot(c[0] - cg.RO * math.cos(h), c[1] - cg.RO * math.sin(h)) < (POST_D + PIN_D) / 2 + 1.0
+                       for c in cs for h in holes):
+                    continue
+                clear = min(float(np.hypot(*(pts - c).T).min()) for c in cs) - POST_D / 2
+                if best is None or clear > best[0]:
+                    best = (clear, rp, ang)
+        if best is not None and best[0] >= 0.5:
+            break
+    if best is None or best[0] < 0.5:
         return None
-    return dict(post_r=best[1], post_ang=best[2], clearance_mm=round(best[0], 2),
+    return dict(post_r=best[1], post_ang=best[2], n_posts=n, plate_r=PLATE_R if best[1] <= 37.0 else best[1] + POST_D / 2 + 2.0,
+                clearance_mm=round(best[0], 2),
                 lobe_envelope_r=round(float(np.hypot(*pts.T).max()), 1))
 
 
@@ -206,20 +236,41 @@ def design(profile):
                          members=[c["id"] for c in members], **s))
         served += s["served"]
         not_served.update(s["not_served"])
-    n = max(s["n_lobes"] for s in sets)
-    if any(s["n_lobes"] != n for s in sets):      # one plate pair: every set uses the same pivots
+    ns = [s["n_lobes"] for s in sets]
+    plate = "per-set lobe counts on one plate pair"
+    if len(set(ns)) > 1 and hole_pitch(ns, cg.RO) < MIN_HOLE_PITCH:
+        # the hole patterns crowd each other: use one count every set can fit (largest such), re-size, re-serve
+        common = [k for k in (5, 4, 3) if all(lobe_gap_ok(alpha, s["band_mm"][0] / 2, s["band_mm"][1] / 2, k)
+                                             for s in sets)]
+        k = common[0] if common else min(ns)
+        plate = f"common {k} lobes (mixed counts {ns} put pivot holes {hole_pitch(ns, cg.RO):.1f} mm apart)"
+        served, not_served = [], {}
         for s in sets:
-            if s["n_lobes"] != n:
-                b = s["band_mm"]
-                members = [c for c in caps if c["id"] in s["members"]]
-                s.update(size_band_fixed(b, members, tan_a, f_y, n))
-    posts = place_posts(sets, n)
+            members = [c for c in caps if c["id"] in s["members"]]
+            s.update(size_band_fixed(s["band_mm"], members, tan_a, f_y, k))
+            s["served"] = [c["id"] for c in members
+                           if s["per_cap"][c["id"]]["h_needed"] + LEAD_IN <= min(H_STD, c["cap_h_mm"] - 1.0)]
+            h = max(H_MIN, math.ceil((max([s["per_cap"][i]["h_needed"] for i in s["served"]] or [H_MIN]) + LEAD_IN) * 2) / 2)
+            s["lobe_h"] = h
+            s["not_served"] = {c["id"]: "needs %.1f mm of lobe on a %.0f mm tall cap" % (s["per_cap"][c["id"]]["h_needed"], c["cap_h_mm"])
+                               for c in members if c["id"] not in s["served"]}
+            served += s["served"]
+            not_served.update(s["not_served"])
+        ns = [k] * len(sets)
+    n = max(ns)
+    posts = None
+    for n_posts in dict.fromkeys([n if len(set(ns)) == 1 else 3, 3, 4, 5, 6]):
+        posts = place_posts(sets, n_posts)
+        if posts:
+            break
     srv = [c for c in caps if c["id"] in served]
     T_max = max((c["T_design"] for c in srv), default=0.0)
-    L = max(PLATE_R + GRIP_CLEAR, math.ceil(T_max * 1000 / profile["push_limit_N"] / 5) * 5)
+    plate_r = posts["plate_r"] if posts else PLATE_R
+    L = max(plate_r + GRIP_CLEAR, math.ceil(T_max * 1000 / profile["push_limit_N"] / 5) * 5)
     pushes = {c["id"]: round(c["T_design"] * 1000 / L, 1) for c in srv}
     return dict(profile=profile["name"], condition=cond, mu=mu, mu_source="measured" if profile.get("mu") else "assumed", tan_alpha=round(tan_a, 4),
-                n_lobes=n, plate_gap_lobe_h=max(s["lobe_h"] for s in sets), lobe_sets=sets, posts=posts,
+                n_lobes=n, lobe_counts=ns, plate=plate, lead_in_mm=LEAD_IN,
+                hole_pitch_mm=round(hole_pitch(ns, cg.RO), 1), plate_gap_lobe_h=max(s["lobe_h"] for s in sets), lobe_sets=sets, posts=posts,
                 lever_L_mm=L, push_N=pushes, push_limit_N=profile["push_limit_N"],
                 served=sorted(served), not_served=not_served)
 
@@ -230,7 +281,7 @@ def size_band_fixed(band, members, tan_a, f_y, n):
         R = c["cap_d_mm"] / 2
         N = c["T_design"] * 1000 / (n * R * tan_a)
         need[c["id"]] = dict(N_per_lobe=round(N, 1), h_needed=round(N / f_y(R), 2), cap_h=c["cap_h_mm"])
-    h = max(H_MIN, math.ceil(max(v["h_needed"] for v in need.values()) * 2) / 2)
+    h = max(H_MIN, math.ceil((max(v["h_needed"] for v in need.values()) + LEAD_IN) * 2) / 2)
     return dict(n_lobes=n, lobe_h=h, per_cap=need)
 
 
@@ -241,7 +292,9 @@ def build_cad(d, outdir):
     import cam_ring as cr
     from build_all import check, export
     gap_h = d["plate_gap_lobe_h"]
-    base = dict(n_lobes=d["n_lobes"], lobe_h=gap_h, lever_L=d["lever_L_mm"],
+    base = dict(n_lobes=d["n_lobes"], extra_ns=tuple(sorted(set(d["lobe_counts"]))), n_posts=d["posts"]["n_posts"],
+                plate_r=d["posts"]["plate_r"],
+                lobe_h=gap_h, lead_in=LEAD_IN, lever_L=d["lever_L_mm"],
                 post_r_pos=d["posts"]["post_r"], post_ang=d["posts"]["post_ang"])
     files = {}
     cwd = os.getcwd()
@@ -265,11 +318,11 @@ def build_cad(d, outdir):
 def report(d):
     print(f"\n== {d['profile']}  ({d['condition']}, mu {d['mu']}, tan(alpha) {d['tan_alpha']}, "
           f"alpha {d['lobe_sets'][0]['alpha_deg']} deg) ==")
-    print(f"ring: {d['n_lobes']} lobes, plate gap for {d['plate_gap_lobe_h']} mm lobes, palm post at "
+    print(f"ring: lobes per set {d['lobe_counts']} ({d['plate']}; holes {d['hole_pitch_mm']} mm apart), plate gap for {d['plate_gap_lobe_h']} mm lobes, palm post at "
           f"{d['lever_L_mm']} mm, posts r={d['posts']['post_r'] if d['posts'] else '-'}")
     for s in d["lobe_sets"]:
         print(f"  set {s['set']}: caps {s['band_mm'][0]}-{s['band_mm'][1]} mm, swing {s['lobe_swing_deg']} deg, "
-              f"lobe body {s['lobe_h']} mm, members {', '.join(s['members'])}")
+              f"{s['n_lobes']} lobes, lobe body {s['lobe_h']} mm, members {', '.join(s['members'])}")
     print("  push at the post (N):", d["push_N"])
     if d["not_served"]:
         print("  NOT served:", d["not_served"])

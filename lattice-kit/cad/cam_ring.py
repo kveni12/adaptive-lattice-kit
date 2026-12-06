@@ -49,6 +49,8 @@ class CamRingParams:
     cap_min: float = 15.0
     cap_max: float = 35.0
     n_lobes: int = 3
+    extra_ns: tuple = ()        # other lobe sets' counts: their pivot holes are drilled too (one plate pair for all)
+    n_posts: int = 0            # spacer posts, evenly spaced; 0 = one per pivot of n_lobes
     lobe_h: float = 15.0        # lobe thickness = FEA width W (sets the plate gap)
     body_h: float = 0.0         # working body height if thinner than lobe_h (0: same); the hub stays lobe_h
     lead_in: float = 2.0        # 45 deg chamfer on the lower edge of the lobe
@@ -97,8 +99,15 @@ def pivots(p):
     return [math.pi / 2 + 2 * math.pi * i / p.n_lobes for i in range(p.n_lobes)]
 
 
+def pivots_all(p):
+    """Every pivot hole on the plates: the union of the patterns of all lobe sets (all start at 90 deg)."""
+    angs = {round((2 * math.pi * i / n) % (2 * math.pi), 9) for n in {p.n_lobes, *p.extra_ns} for i in range(n)}
+    return sorted(math.pi / 2 + a for a in angs)
+
+
 def posts(p):
-    return [math.radians(p.post_ang) + phi - math.pi / 2 for phi in pivots(p)]
+    k = p.n_posts or p.n_lobes
+    return [math.radians(p.post_ang) + 2 * math.pi * i / k for i in range(k)]
 
 
 def gap(p):
@@ -211,7 +220,7 @@ def _holes(p, z0, h, d, pts):
 
 
 def _pivot_pts(p):
-    return [(cg.RO * math.cos(a), cg.RO * math.sin(a)) for a in pivots(p)]
+    return [(cg.RO * math.cos(a), cg.RO * math.sin(a)) for a in pivots_all(p)]
 
 
 def _post_pts(p):
@@ -227,7 +236,7 @@ def build_top(params: CamRingParams = None, **kw):
     top = top.cut(_holes(p, -gap(p), gap(p) + p.plate_t, 2.5, _post_pts(p)))     # M3 self-tap into posts
     top = top.cut(_holes(p, 0, p.plate_t, p.pin_d, _pivot_pts(p)))
     leg = [(cg.RO * math.cos(a) + 4.2 * math.cos(a + 1.2), cg.RO * math.sin(a) + 4.2 * math.sin(a + 1.2))
-           for a in pivots(p)]
+           for a in pivots_all(p)]
     top = top.cut(_holes(p, 0, p.plate_t, p.spring_leg_d, leg))
     return top.union(_lever(p))
 

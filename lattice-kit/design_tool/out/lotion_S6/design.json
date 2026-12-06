@@ -1,0 +1,151 @@
+{
+ "profile": "lotion_S6",
+ "source": "sim/twist_grip/cam_lotion_sets.py (FEA-checked)",
+ "condition": "lotion",
+ "mu": 0.15,
+ "ro_mm": 37.5,
+ "t_band_mm": 8.0,
+ "w_web_mm": 6.0,
+ "lead_in_mm": 1.0,
+ "h_max_mm": 16.0,
+ "n_lobes": 6,
+ "lobe_counts": [
+  4,
+  5,
+  6
+ ],
+ "hole_pitch_mm": 7.8,
+ "plate_gap_lobe_h": 15.4,
+ "lobe_sets": [
+  {
+   "set": "A",
+   "alpha_deg": 7.125,
+   "band_mm": [
+    17.5,
+    20.5
+   ],
+   "n_lobes": 4,
+   "lobe_h": 15.4,
+   "window_mm": [
+    14.85,
+    16.0
+   ],
+   "strength_spare_mm": 0.55,
+   "fit_spare_mm": 0.6,
+   "members": [
+    "C02",
+    "C03"
+   ],
+   "served": [
+    "C02",
+    "C03"
+   ]
+  },
+  {
+   "set": "B",
+   "alpha_deg": 7.125,
+   "band_mm": [
+    27.5,
+    30.5
+   ],
+   "n_lobes": 5,
+   "lobe_h": 12.9,
+   "window_mm": [
+    11.93,
+    14.0
+   ],
+   "strength_spare_mm": 0.97,
+   "fit_spare_mm": 1.1,
+   "members": [
+    "C07",
+    "C08",
+    "C09"
+   ],
+   "served": [
+    "C07",
+    "C08",
+    "C09"
+   ]
+  },
+  {
+   "set": "C",
+   "alpha_deg": 7.125,
+   "band_mm": [
+    31.5,
+    35.5
+   ],
+   "n_lobes": 6,
+   "lobe_h": 10.4,
+   "window_mm": [
+    9.95,
+    11.0
+   ],
+   "strength_spare_mm": 0.45,
+   "fit_spare_mm": 0.6,
+   "members": [
+    "C10",
+    "C11"
+   ],
+   "served": [
+    "C10",
+    "C11"
+   ]
+  }
+ ],
+ "posts": {
+  "post_r": 45.0,
+  "post_ang": 108.0,
+  "n_posts": 3,
+  "plate_r": 51.0,
+  "clearance_mm": 2.4,
+  "lobe_envelope_r": 42.5
+ },
+ "lever_L_mm": 80,
+ "push_N": {
+  "C02": 9.0,
+  "C03": 10.7,
+  "C07": 17.4,
+  "C08": 17.4,
+  "C09": 18.9,
+  "C10": 20.4,
+  "C11": 21.7
+ },
+ "served": [
+  "C02",
+  "C03",
+  "C07",
+  "C08",
+  "C09",
+  "C10",
+  "C11"
+ ],
+ "not_served": [
+  "C01",
+  "C04",
+  "C05",
+  "C06"
+ ],
+ "cad_files": {
+  "top": [
+   "top.step",
+   "top.stl"
+  ],
+  "bottom": [
+   "bottom.step",
+   "bottom.stl"
+  ],
+  "lobe_A": [
+   "lobe_A.step",
+   "lobe_A.stl"
+  ],
+  "lobe_B": [
+   "lobe_B.step",
+   "lobe_B.stl"
+  ],
+  "lobe_C": [
+   "lobe_C.step",
+   "lobe_C.stl"
+  ]
+ },
+ "n_pivot_holes": 12
+}
