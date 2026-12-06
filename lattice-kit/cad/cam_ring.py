@@ -53,7 +53,8 @@ class CamRingParams:
     n_posts: int = 0            # spacer posts, evenly spaced; 0 = one per pivot of n_lobes
     lobe_h: float = 15.0        # lobe thickness = FEA width W (sets the plate gap)
     body_h: float = 0.0         # working body height if thinner than lobe_h (0: same); the hub stays lobe_h
-    lead_in: float = 2.0        # 45 deg chamfer on the lower edge of the lobe
+    lead_in: float = 1.0        # 45 deg chamfer on the lower edge of the lobe; carries no load (the designer
+                                # sizes load-bearing height + lead_in). Was 2.0 before the lotion search.
     clr: float = 0.3            # axial clearance each side of a lobe
     plate_t: float = 4.0
     plate_r: float = 41.0       # plate outer radius (covers pins + posts)

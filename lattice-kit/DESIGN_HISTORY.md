@@ -19,6 +19,7 @@ This is the path from the proposal to the current design. Each change came from 
 | 10 | **Search over the cam geometry** (prof/TA feedback) | Bayesian optimization on an FEA surrogate (`sim/twist_grip/cam_bo.py`, below) | 33 designs, 99 contact FEA runs. Lobe height needed for all 11 caps fell from 7.52 mm (sizing rules) to 7.16 mm (−5 %). The lock angle rule was already at the optimum; the gain came from a bigger pivot circle and a wider web. Band thickness had no effect. | ...the rules were close; next search should target lotion |
 | 11 | **Lotion search: Bayesian optimization vs an LLM** (prof/TA feedback) | `cam_bo_lotion.py` and `cam_llm_lotion.py` (below), same FEA, bounds and score | Sizing rules serve 4 of 11 caps with lotion. BO reached 6 (27 designs, 141 FEA runs). The LLM propose-and-critique loop reached 7 in 13 designs. Both found the same idea: a ~30 mm pivot circle and three lobe sets. | ...searching beats the rules with lotion, but PLA alone tops out near 7–8 caps |
 | 12 | **Making the lotion search buildable** | `cam_lotion_sets.py` (hybrid: GP on all earlier FEA screens flexible lobe sets), `cam_lotion_cad.py` (below) | Two checks the searches lacked: all sets' pivot holes must fit on one plate, and the 1 mm lead-in chamfer carries no load. Under them BO and the LLM both serve 4. The hybrid serves 7 (FEA-checked), with 0.5–1 mm of spare height per set at 16 mm lobes; CAD built. The lead-in fix also raised the dry ring's lobes from 8 to 9 mm (still 11 of 11). | ...7 of 11 with lotion from one printable ring |
+| 13 | **Search inside the design tool, on a physical surrogate** | Line-contact law f = k(α)·R_eff fitted to all 252 FEA runs; exhaustive search over ring radius, set layout and lobe counts in `opener_designer.py`; new `cam_fea_check.py` (below) | The law fits the FEA to 1.8 % rms. With it, the tool alone finds the S6 lotion layout (7 caps, ≥ 1 mm spare at 16 mm lobes). FEA on every served cap: lotion 7 of 7 at 1.16–1.23×, dry 11 of 11 at 1.15–1.38× design torque; predictions within 6 %. | ...the person-specific tool now does the search |
 
 ## Why each step followed from the one before
 
@@ -386,5 +387,78 @@ once directly: within 0.3 %). Typical lotion friction only (μ 0.15). At low lot
   W = 8 mm load-bearing). All three dry cases lock (T/N 0.413–0.415 at design torque vs tan α 0.417); first yield at
   1.17× (15 mm cap), 1.22× (25 mm) and 1.31× (35 mm) the design torque, which is already 1.5× the opening torque.
   μ 0.45 locks, μ 0.40 slips, as the rule says. The v1 check (3 lobes, no lead-in deducted) yielded at 0.82–0.92×.
-- Change `cad/cam_ring.py`'s default `lead_in` from 2 mm to 1 mm and update `cad/README.md`, or explain why the
-  standalone 15 mm lobe keeps 2 mm.
+- Done: `cad/cam_ring.py`'s default `lead_in` is now 1 mm (see the next section).
+
+## A physical surrogate, and the search moved into the design tool (`design_tool/opener_designer.py`)
+
+**Why.** The hybrid search found a 7-cap lotion ring, but only with a GP trained on ~330 FEA runs. The design tool a
+person would use still followed the greedy rules and served 3 caps. Two things kept the tool behind. Its contact
+model was a curve fitted in cap radius at one ring size (ro 32), so it could not tell that a bigger ring helps.
+And it had no search: greedy bands, a fixed ring and at most 5 lobes.
+
+**The contact law.** A log-spiral lobe's radius of curvature at the contact is about D, the pivot-to-contact
+distance, and D grows with the ring radius ro. Line (Hertz) contact between the cap (R) and the lobe yields at a
+force per mm proportional to the effective radius R_eff = 1 / (1/R + 1/D). Tested on every FEA first-yield result
+on record (252 runs: the three lotion searches, the original cases and the dry-ring checks):
+
+- at α 7.125° (106 runs, ro 28–38, every band and web the searches tried): f ∝ R_eff^0.97, rms error 1.3 %.
+  A fit in R alone, which is what the designer used, is off by 8 % rms.
+- across angles, f = k(α) · R_eff with k = 2.127 − 0.0416 α (N/mm², α in degrees), rms 1.8 %.
+- for bands of 6 mm or more (the designer uses 6, the searched rings 8) the worst run is 4.5 % below the law,
+  inside the 1.1 contact margin. The few runs further below are BO designs with 4–5 mm bands, where the band
+  behind the spiral bends as well.
+
+Figure: `figures/contact_law.png` (`sim/twist_grip/plot_contact_law.py`). The old curve was up to 8 % optimistic
+on 15 mm caps. The greedy rules give the same rings under the new law (dry 9 mm and 11 of 11; lotion 3).
+
+**The search.** `design_search()` replaces the greedy steps. It is exhaustive and takes about 1 minute for lotion
+and 5 for dry.
+
+| | |
+|---|---|
+| Variables | pivot-circle radius ro (28–38 mm in 0.5 mm steps); which caps share a lobe set (runs of the caps sorted by diameter, up to 3 sets, and a cap may be left out); lobes per set (3–6); each set's body height |
+| Objective, in order | most caps served; fewest lobe sets; height spare on the tightest set, counted up to 1 mm; smallest ring |
+| Constraints | lock (α from μ / 1.2); contact first yield by the law above, with the 1.1 margin; lobes clear each other on every cap in the set; lobe swing ≤ 130°; one plate pair with pivot holes ≥ 7.5 mm apart; body ≥ load-bearing height + 1 mm lead-in and ≤ shortest cap − 1 mm and the lobe limit; spacer posts clear every set |
+
+`--rules` still gives the old greedy design. A profile can set `max_lobe_h_mm` (default 15).
+
+**What it finds** (default 11 caps):
+
+| Profile | Ring | Sets (lobes) | Bodies | Caps served |
+|---|---|---|---|---|
+| Lotion, 15 mm lobes | ro 38 | C02,C03 (4) · C07–C09 (5) · C10,C11 (6) | 14.99 / 12.8 / 10.4 mm | 7, but 0.01 mm spare |
+| **Lotion, 16 mm lobes** | **ro 38** | same | **15.4 / 12.8 / 10.4 mm** | **7, ≥ 1 mm spare on every set** |
+| Dry | ro 37 | all 11 (4) | 8.7 mm | 11 |
+
+Without a GP or any FEA at search time, the tool finds the same layout and lobe counts as the FEA-searched S6, and
+lobe bodies within 0.1 mm of it (S6: 15.4 / 12.9 / 10.4 at ro 37.5). The analytic version needs ro 38 against
+S6's 37.5 because it carries the 1.1 margin.
+
+**FEA check of what the tool designed** (`sim/twist_grip/cam_fea_check.py`, new). It reads any design.json and runs
+the contact FEA for every served cap, on that design's ro, lobe count, band and load-bearing height, with the cap's
+own torque:
+
+| Ring | Result | First yield / design torque | Law's prediction vs FEA |
+|---|---|---|---|
+| Lotion, 16 mm, ro 38 (`out/search_lotion_h16/`) | 7 of 7 lock | 1.16–1.23× | −0.3 to +2.0 % |
+| Dry, ro 37 (`out/search_dry/`) | 11 of 11 lock | 1.15–1.38× | −6.0 to +0.3 % |
+
+At 22.6° the law has only 8 FEA points, all at ro 32, so the dry ring at ro 37 is outside them. That is where the
+6 % comes from, and the 1.1 margin covers it. The design torque is already 1.5× the opening torque.
+
+**What changed in the conclusions.**
+- The search is now part of the computational design tool: a person's caps, friction and push limit go in, a
+  searched, FEA-validated ring comes out. Before, the tool used rules and the search was a separate study.
+- The surrogate that matters is physical: one fitted line, k(α), from 252 FEA runs. It matched 18 new FEA checks
+  to within 6 %. The GP got the same answer but needed the FEA runs first; the law transfers to new caps and rings.
+- For dry use the search buys 0.6 mm of spare height (C04 and C05 are only 10 mm tall) with a 37 mm pivot circle
+  and a 51 mm plate. The rules ring at ro 32 (41 mm plate) has also passed FEA (1.17–1.31×), so it is still the
+  smaller dry option.
+
+**Also done.** `cad/cam_ring.py`'s default lead-in is now 1 mm, matching the designer, and `cad/out/cam_lobe` was rebuilt
+(valid single solid). The FEA workers now pin the macOS BLAS to one thread (`VECLIB_MAXIMUM_THREADS`). Without it,
+each "single-threaded" worker ran at ~220 % CPU and 4 of the first 6 cases crashed under load. They passed on re-run.
+
+**Next.**
+- Print the 16 mm lotion ring (`design_tool/out/search_lotion_h16/`, CAD built) or S6 (nearly the same) and test with lotion.
+- Add FEA points at 22.6° on rings other than ro 32, so the dry end of the law is checked where the search goes.

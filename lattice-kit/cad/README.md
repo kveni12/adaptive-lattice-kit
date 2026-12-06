@@ -139,7 +139,7 @@ This is the twist-to-grip alternative to the strap clamp. The lobe shape is exac
 
 | Part | Count | Print | Solid PLA |
 |---|---|---|---|
-| `cam_lobe` (34 × 22 × 15 mm) | 3 | flat, with the 2 mm lead-in chamfer down | 8.6 g each |
+| `cam_lobe` (34 × 22 × 15 mm) | 3 | flat, with the 1 mm lead-in chamfer down | 8.6 g each |
 | `cam_top`, OD 82 mm plate with 3 posts and the palm lever (93 × 122 × 28 mm) | 1 | plate on the bed, posts and palm post up | 30.2 g at 30 % infill |
 | `cam_bottom`, OD 82 mm plate with M3 nut pockets | 1 | flat | 17.9 g |
 
