@@ -31,6 +31,7 @@ Design torque = 1.5 x the container's opening torque, as in all the FEA.
 Writes design_tool/out/<name>/design.json (+ CAD with --cad: STEP/STL of plates and each lobe set).
 """
 import csv
+import glob
 import json
 import math
 import os
@@ -106,20 +107,46 @@ def contact_data():
         for r in csv.DictReader(open(os.path.join(tw, fn))):
             if r["outcome"] == "lock" and r["f"]:
                 pts.append((float(r["alpha"]), float(r["R"]), float(r["ro"]), float(r["f"])))
+    for fn in sorted(glob.glob(os.path.join(HERE, "out", "*", "fea_check.json"))):   # checks of designer rings
+        for c in json.load(open(fn))["cases"]:
+            if c.get("outcome") != "lock" or not c.get("torque_at_first_yield_Nm"):
+                continue
+            f = c["torque_at_first_yield_Nm"] * 1000 / (c["n"] * c["R"] * math.tan(math.radians(c["alpha"]))) / c["W"]
+            pts.append((c["alpha"], c["R"], c["ro"], f))
     return pts
 
 
+ALPHA_REF, RO_REF = 7.0, 32.0     # reference point of the angle x ring-radius term
+
+
+def k_contact(fit, alpha_deg, ro):
+    """k = f / R_eff at angle alpha and pivot-circle radius ro."""
+    return fit["k0"] + fit["k1"] * alpha_deg + fit["k2"] * (alpha_deg - ALPHA_REF) * (ro - RO_REF)
+
+
 def contact_fit():
-    """Line-contact law f = k(alpha) * R_eff, with k linear in alpha. k is fitted to the mean f / R_eff of each
-    angle group (0.5 deg bins), so the 240 lotion runs near 7 deg do not outweigh the few at 8, 13.75 and 22.6."""
+    """Line-contact law f = k * R_eff, k = k0 + k1*alpha + k2*(alpha - 7)*(ro - 32). Least squares on the mean
+    f / R_eff of each (0.5 deg, 1 mm ro) group, so the ~240 lotion runs near 7 deg do not outweigh the few at
+    8, 13.75 and 22.6 deg. The cross term is zero near 7 deg, where k does not change with ro (1.82-1.85 over
+    ro 27-38); at 22.6 deg k falls ~0.6 % per mm of ro (1.22 at ro 28, 1.20 at 32, 1.15 at 37)."""
+    pts = contact_data()
     groups = {}
-    for a, R, ro, f in contact_data():
-        groups.setdefault(round(a * 2) / 2, []).append(f / r_eff(R, math.radians(a), ro))
-    A = np.array(sorted((a, np.mean(v), len(v)) for a, v in groups.items()))
-    b, a0 = np.polyfit(A[:, 0], A[:, 1], 1)
-    resid = [f / r_eff(R, math.radians(a), ro) / (a0 + b * a) - 1 for a, R, ro, f in contact_data()]
-    return dict(k0=float(a0), k1=float(b), alpha_range=(float(A[0, 0]), float(A[-1, 0])), n=int(A[:, 2].sum()),
-                rms=float(np.sqrt(np.mean(np.square(resid)))), worst=float(np.min(resid)), groups=A.tolist())
+    for a, R, ro, f in pts:
+        groups.setdefault((round(a * 2) / 2, round(ro)), []).append(f / r_eff(R, math.radians(a), ro))
+    G = np.array([(a, ro, np.mean(v), len(v)) for (a, ro), v in sorted(groups.items())])
+    X = np.c_[np.ones(len(G)), G[:, 0], (G[:, 0] - ALPHA_REF) * (G[:, 1] - RO_REF)]
+    k0, k1, k2 = np.linalg.lstsq(X, G[:, 2], rcond=None)[0]
+    fit = dict(k0=float(k0), k1=float(k1), k2=float(k2))
+    resid = np.array([f / r_eff(R, math.radians(a), ro) / k_contact(fit, a, ro) - 1 for a, R, ro, f in pts])
+    A = np.array([a for a, *_ in pts])
+    by_angle = {}
+    for a, r in zip(A, resid):
+        by_angle.setdefault(round(a * 2) / 2, []).append(r)
+    return dict(fit, alpha_range=(float(A.min()), float(A.max())),
+                ro_range=(float(min(p[2] for p in pts)), float(max(p[2] for p in pts))), n=len(pts),
+                rms=float(np.sqrt(np.mean(resid ** 2))), worst=float(resid.min()),
+                by_angle={a: dict(n=len(v), rms=float(np.sqrt(np.mean(np.square(v)))), worst=float(min(v)))
+                          for a, v in sorted(by_angle.items())})
 
 
 _FIT = None
@@ -130,14 +157,16 @@ def contact_limit(alpha_deg, ro=None):
     CONTACT_SF for the +-10 % contact-penalty sensitivity.
 
     Hertz line contact yields at a force per length proportional to R_eff, and the FEA agrees: across all
-    runs on record (alpha 6.4-22.6, ro 28-38, caps 7.5-17.5 mm radius) f / R_eff = k(alpha) with k falling from
-    1.84 at 7 deg to 1.20 at 22.6 deg; at fixed alpha the fit is f ~ R_eff^0.97, rms error 1.3 %. The earlier
-    curve fit in R alone (ro fixed at 32) was up to 8 % high on 15 mm caps and could not see the ring radius.
-    Outside the fitted angle range k is extrapolated (flagged in the design output)."""
+    runs on record (alpha 6.4-22.6, ro 27-38, caps 7.5-17.5 mm radius) f / R_eff = k(alpha, ro), with k falling
+    from 1.84 at 7 deg to 1.20 at 22.6 deg (ro 32), and at steep angles a little with ring radius. At fixed
+    alpha the fit is f ~ R_eff^0.97. The earlier curve fit in R alone (ro fixed at 32) was up to 8 % high on
+    15 mm caps and could not see the ring radius. Outside the fitted angle range k is extrapolated (flagged
+    in the design output)."""
     global _FIT
     if _FIT is None:
         _FIT = contact_fit()
-    k = _FIT["k0"] + _FIT["k1"] * alpha_deg
+    ro = cg.RO if ro is None else ro
+    k = k_contact(_FIT, alpha_deg, ro)
     a = math.radians(alpha_deg)
     return lambda R: k * r_eff(R, a, ro) / CONTACT_SF
 
@@ -325,7 +354,7 @@ def finish(profile, caps, sets, ns, plate, mu, tan_a, served, not_served, ro, me
     lo, hi = _FIT["alpha_range"]
     return dict(profile=profile["name"], condition=profile["condition"], mu=mu,
                 mu_source="measured" if profile.get("mu") else "assumed", tan_alpha=round(tan_a, 4),
-                method=method, ro_mm=ro, contact_law=dict(k0=round(_FIT["k0"], 4), k1=round(_FIT["k1"], 5),
+                method=method, ro_mm=ro, contact_law=dict(k0=round(_FIT["k0"], 4), k1=round(_FIT["k1"], 5), k2=round(_FIT["k2"], 6),
                                                            fea_runs=_FIT["n"], rms=round(_FIT["rms"], 3),
                                                            extrapolated=not (lo - 0.5 <= a <= hi + 0.5)),
                 n_lobes=n, lobe_counts=ns, plate=plate, lead_in_mm=LEAD_IN,

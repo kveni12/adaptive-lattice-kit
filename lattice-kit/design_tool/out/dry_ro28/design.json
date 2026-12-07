@@ -1,0 +1,193 @@
+{
+ "profile": "test12_dry",
+ "condition": "dry",
+ "mu": 0.5,
+ "mu_source": "assumed",
+ "tan_alpha": 0.4167,
+ "method": "search (ro, set layout, lobe counts)",
+ "ro_mm": 28.0,
+ "contact_law": {
+  "k0": 2.1274,
+  "k1": -0.04157,
+  "fea_runs": 252,
+  "rms": 0.018,
+  "extrapolated": false
+ },
+ "n_lobes": 5,
+ "lobe_counts": [
+  5,
+  5
+ ],
+ "plate": "per-set lobe counts on one plate pair",
+ "lead_in_mm": 1.0,
+ "hole_pitch_mm": 32.9,
+ "plate_gap_lobe_h": 8.4,
+ "lobe_sets": [
+  {
+   "set": "A",
+   "band_mm": [
+    14.5,
+    15.5
+   ],
+   "alpha_deg": 22.62,
+   "lobe_swing_deg": 3.2,
+   "members": [
+    "C01"
+   ],
+   "n_lobes": 5,
+   "lobe_h": 8.4,
+   "window_mm": [
+    7.44,
+    15.0
+   ],
+   "served": [
+    "C01"
+   ],
+   "not_served": {},
+   "per_cap": {
+    "C01": {
+     "N_per_lobe": 38.4,
+     "h_needed": 6.44,
+     "cap_h": 18.0
+    }
+   }
+  },
+  {
+   "set": "B",
+   "band_mm": [
+    17.5,
+    35.5
+   ],
+   "alpha_deg": 22.62,
+   "lobe_swing_deg": 83.2,
+   "members": [
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11"
+   ],
+   "n_lobes": 5,
+   "lobe_h": 8.2,
+   "window_mm": [
+    7.54,
+    9.0
+   ],
+   "served": [
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11"
+   ],
+   "not_served": {},
+   "per_cap": {
+    "C02": {
+     "N_per_lobe": 38.4,
+     "h_needed": 5.78,
+     "cap_h": 20.0
+    },
+    "C03": {
+     "N_per_lobe": 41.0,
+     "h_needed": 5.86,
+     "cap_h": 22.0
+    },
+    "C04": {
+     "N_per_lobe": 42.5,
+     "h_needed": 5.83,
+     "cap_h": 10.0
+    },
+    "C05": {
+     "N_per_lobe": 47.4,
+     "h_needed": 6.32,
+     "cap_h": 10.0
+    },
+    "C06": {
+     "N_per_lobe": 47.4,
+     "h_needed": 6.32,
+     "cap_h": 15.0
+    },
+    "C07": {
+     "N_per_lobe": 47.8,
+     "h_needed": 6.21,
+     "cap_h": 15.0
+    },
+    "C08": {
+     "N_per_lobe": 47.8,
+     "h_needed": 6.21,
+     "cap_h": 18.0
+    },
+    "C09": {
+     "N_per_lobe": 48.5,
+     "h_needed": 6.31,
+     "cap_h": 21.0
+    },
+    "C10": {
+     "N_per_lobe": 49.1,
+     "h_needed": 6.46,
+     "cap_h": 12.0
+    },
+    "C11": {
+     "N_per_lobe": 47.7,
+     "h_needed": 6.54,
+     "cap_h": 14.0
+    }
+   }
+  }
+ ],
+ "posts": {
+  "post_r": 37.0,
+  "post_ang": 50.0,
+  "n_posts": 5,
+  "plate_r": 41.0,
+  "clearance_mm": 3.88,
+  "lobe_envelope_r": 39.3
+ },
+ "lever_L_mm": 80,
+ "push_N": {
+  "C01": 7.5,
+  "C02": 9.0,
+  "C03": 10.7,
+  "C04": 12.2,
+  "C05": 14.8,
+  "C06": 14.8,
+  "C07": 17.4,
+  "C08": 17.4,
+  "C09": 18.9,
+  "C10": 20.4,
+  "C11": 21.7
+ },
+ "push_limit_N": 22.2,
+ "served": [
+  "C01",
+  "C02",
+  "C03",
+  "C04",
+  "C05",
+  "C06",
+  "C07",
+  "C08",
+  "C09",
+  "C10",
+  "C11"
+ ],
+ "not_served": {},
+ "search": {
+  "candidates": 7049,
+  "score": {
+   "served": 11,
+   "sets": 2,
+   "spare_mm": 1.0
+  }
+ }
+}

@@ -20,6 +20,7 @@ This is the path from the proposal to the current design. Each change came from 
 | 11 | **Lotion search: Bayesian optimization vs an LLM** (prof/TA feedback) | `cam_bo_lotion.py` and `cam_llm_lotion.py` (below), same FEA, bounds and score | Sizing rules serve 4 of 11 caps with lotion. BO reached 6 (27 designs, 141 FEA runs). The LLM propose-and-critique loop reached 7 in 13 designs. Both found the same idea: a ~30 mm pivot circle and three lobe sets. | ...searching beats the rules with lotion, but PLA alone tops out near 7–8 caps |
 | 12 | **Making the lotion search buildable** | `cam_lotion_sets.py` (hybrid: GP on all earlier FEA screens flexible lobe sets), `cam_lotion_cad.py` (below) | Two checks the searches lacked: all sets' pivot holes must fit on one plate, and the 1 mm lead-in chamfer carries no load. Under them BO and the LLM both serve 4. The hybrid serves 7 (FEA-checked), with 0.5–1 mm of spare height per set at 16 mm lobes; CAD built. The lead-in fix also raised the dry ring's lobes from 8 to 9 mm (still 11 of 11). | ...7 of 11 with lotion from one printable ring |
 | 13 | **Search inside the design tool, on a physical surrogate** | Line-contact law f = k(α)·R_eff fitted to all 252 FEA runs; exhaustive search over ring radius, set layout and lobe counts in `opener_designer.py`; new `cam_fea_check.py` (below) | The law fits the FEA to 1.8 % rms. With it, the tool alone finds the S6 lotion layout (7 caps, ≥ 1 mm spare at 16 mm lobes). FEA on every served cap: lotion 7 of 7 at 1.16–1.23×, dry 11 of 11 at 1.15–1.38× design torque; predictions within 6 %. | ...the person-specific tool now does the search |
+| 14 | **Dry end of the law checked across ring sizes** | 11 more FEA runs at 22.6° on a 28 mm ring; all FEA checks of designer rings now feed the fit; one angle × ring-radius term | At 22.6° k falls ~0.6 % per mm of ring radius (none at 7°). With the term, the law fits 281 runs at 1.8 % rms and the dry runs at 1.6 % (was 3.0 %); worst dry prediction −2.4 % in the fit, −4.1 % on the ro 37 check. The ro 28 dry ring passes 11 of 11 at 1.25–1.42×. | ...the law now holds across the rings the search picks |
 
 ## Why each step followed from the one before
 
@@ -461,4 +462,56 @@ each "single-threaded" worker ran at ~220 % CPU and 4 of the first 6 cases crash
 
 **Next.**
 - Print the 16 mm lotion ring (`design_tool/out/search_lotion_h16/`, CAD built) or S6 (nearly the same) and test with lotion.
-- Add FEA points at 22.6° on rings other than ro 32, so the dry end of the law is checked where the search goes.
+- ~~Add FEA points at 22.6° on rings other than ro 32~~: done, next section.
+
+## The dry end of the law, checked across ring sizes
+
+**Why.** At 22.6° (dry) the law had 8 FEA points, all on a 32 mm ring, and the dry search went to ro 37. There the
+law was up to 6 % optimistic. Two sources of new points: the 18 FEA checks of designer rings above, which
+`contact_data()` now reads from every `design_tool/out/*/fea_check.json`, and a new dry ring at ro 28
+(`out/dry_ro28/`: the search held at ro 28, one set of 5 lobes, 8.2–8.4 mm bodies, all 11 caps), checked with
+`cam_fea_check.py`.
+
+**FEA of the ro 28 dry ring.** 11 of 11 lock; first yield 1.25–1.42× the design torque.
+
+**What the new points show.** k = f / R_eff at 22.6° by ring radius:
+
+| ro | runs | k |
+|---|---|---|
+| 28 | 11 | 1.217 |
+| 32 | 8 | 1.197 |
+| 37 | 11 | 1.147 |
+
+About −0.6 % per mm of ring radius. At 7° there is no such trend (k 1.82–1.85 from ro 27 to 38), so R_eff alone
+captures the ring size there. A likely reason is that on steep lobes the contact sits further out on a longer lobe,
+which bends more on a bigger ring; we have not checked that. The fix is one cross term that is zero at 7°:
+
+k = 2.125 − 0.0416 α − 0.00052 (α − 7)(ro − 32)
+
+Fitted by least squares on the mean k of each (0.5° angle, 1 mm ring) group, so the ~230 lotion runs do not
+outweigh the 30 dry ones.
+
+| | linear k(α) | with the cross term |
+|---|---|---|
+| all 281 runs, rms | 2.0 % | 1.8 % |
+| dry (30 runs), rms / worst | 3.0 % / −5.5 % | 1.6 % / −2.4 % |
+| lotion (227 runs), rms | 1.8 % | 1.8 % |
+
+Against the three FEA checks, the law (now fitted with them) predicts −4.1 to +2.4 % (dry ro 37), −2.6 to +1.0 %
+(dry ro 28) and −2.0 to +0.2 % (lotion ro 38). These are in-sample, but before the ro 28 runs were added, the old
+law was already 2–6 % conservative on all 11 of them, so they were a real test of the trend.
+Figure: `figures/contact_law.png` (right panel now colored by ring radius).
+
+**What the designer does with it.**
+- The rules rings (ro 32, where the term is zero) are unchanged: dry 9.0 mm and 11 of 11; lotion 3 caps.
+- Dry search: now ro 35 (spare 0.3 mm) instead of ro 37 (0.59 mm). A bigger ring helps less on steep lobes than
+  the old law said. The checked rings at ro 28 and ro 37 both pass, and the 41 mm-plate rules ring is still the
+  one to print for dry.
+- Lotion, 16 mm lobes: same ring (ro 38, same sets and lobe counts); set A comes out at 15.5 mm instead of 15.4 mm
+  because k at 7.1° moved down 0.15 %. The built 15.4 mm ring passed FEA at 1.16×, so it is kept.
+- Lotion, 15 mm lobes: 6 caps instead of 7. The 7th only fit by 0.01 mm before, so this is a knife edge, not a change
+  in what is buildable; use 16 mm lobes.
+
+**Next.**
+- Print the 16 mm lotion ring (`design_tool/out/search_lotion_h16/`) and test with lotion.
+- The 13.75° group still has 3 runs, all at ro 32.
