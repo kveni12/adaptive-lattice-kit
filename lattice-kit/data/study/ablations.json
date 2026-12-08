@@ -1,0 +1,218 @@
+{
+ "problem": "lotion, 16 mm lobes, 11 caps",
+ "rows": [
+  {
+   "variant": "full search",
+   "ro": 38.0,
+   "sets": 3,
+   "lobes": [
+    4,
+    5,
+    6
+   ],
+   "predicted": 7,
+   "served_full_law": 7,
+   "served": [
+    "C02",
+    "C03",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11"
+   ],
+   "spare_mm": 0.99,
+   "candidates": 6397,
+   "runtime_s": 65.6,
+   "lead_in_designed": 1.0
+  },
+  {
+   "variant": "ring radius fixed at 32 mm",
+   "ro": 32.0,
+   "sets": 3,
+   "lobes": [
+    4,
+    5,
+    5
+   ],
+   "predicted": 6,
+   "served_full_law": 6,
+   "served": [
+    "C02",
+    "C03",
+    "C06",
+    "C07",
+    "C08",
+    "C09"
+   ],
+   "spare_mm": 0.05,
+   "candidates": 249,
+   "runtime_s": 16.4,
+   "lead_in_designed": 1.0
+  },
+  {
+   "variant": "at most 2 lobe sets",
+   "ro": 36.0,
+   "sets": 2,
+   "lobes": [
+    4,
+    5
+   ],
+   "predicted": 6,
+   "served_full_law": 6,
+   "served": [
+    "C02",
+    "C03",
+    "C07",
+    "C08",
+    "C09",
+    "C11"
+   ],
+   "spare_mm": 0.74,
+   "candidates": 2489,
+   "runtime_s": 114.8,
+   "lead_in_designed": 1.0
+  },
+  {
+   "variant": "1 lobe set",
+   "ro": 37.0,
+   "sets": 1,
+   "lobes": [
+    5
+   ],
+   "predicted": 4,
+   "served_full_law": 4,
+   "served": [
+    "C07",
+    "C08",
+    "C09",
+    "C11"
+   ],
+   "spare_mm": 0.99,
+   "candidates": 482,
+   "runtime_s": 61.3,
+   "lead_in_designed": 1.0
+  },
+  {
+   "variant": "3 to 5 lobes per set (rules' limit)",
+   "ro": 36.0,
+   "sets": 3,
+   "lobes": [
+    4,
+    5,
+    5
+   ],
+   "predicted": 7,
+   "served_full_law": 7,
+   "served": [
+    "C02",
+    "C03",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C11"
+   ],
+   "spare_mm": 0.74,
+   "candidates": 2801,
+   "runtime_s": 118.1,
+   "lead_in_designed": 1.0
+  },
+  {
+   "variant": "one lobe count for all sets",
+   "ro": 37.0,
+   "sets": 3,
+   "lobes": [
+    5,
+    5,
+    5
+   ],
+   "predicted": 6,
+   "served_full_law": 6,
+   "served": [
+    "C02",
+    "C03",
+    "C07",
+    "C08",
+    "C09",
+    "C11"
+   ],
+   "spare_mm": 0.99,
+   "candidates": 4648,
+   "runtime_s": 74.7,
+   "lead_in_designed": 1.0
+  },
+  {
+   "variant": "law without lobe curvature (f = k R)",
+   "ro": 28.0,
+   "sets": 3,
+   "lobes": [
+    5,
+    5,
+    5
+   ],
+   "predicted": 7,
+   "served_full_law": 1,
+   "served": [
+    "C02"
+   ],
+   "spare_mm": 0.06,
+   "candidates": 8248,
+   "runtime_s": 68.7,
+   "lead_in_designed": 1.0
+  },
+  {
+   "variant": "lead-in not deducted",
+   "ro": 33.0,
+   "sets": 3,
+   "lobes": [
+    4,
+    5,
+    5
+   ],
+   "predicted": 7,
+   "served_full_law": 0,
+   "served": [],
+   "spare_mm": 1.12,
+   "candidates": 9509,
+   "runtime_s": 100.2,
+   "lead_in_designed": 0.0
+  },
+  {
+   "variant": "no 1.1 contact margin",
+   "ro": 30.5,
+   "sets": 3,
+   "lobes": [
+    5,
+    4,
+    5
+   ],
+   "predicted": 7,
+   "served_full_law": 0,
+   "served": [],
+   "spare_mm": 1.1,
+   "candidates": 11108,
+   "runtime_s": 84.8,
+   "lead_in_designed": 1.0
+  },
+  {
+   "variant": "sizing rules (greedy, ro 32)",
+   "ro": 32.0,
+   "sets": 2,
+   "lobes": [
+    3,
+    5
+   ],
+   "predicted": 3,
+   "served_full_law": 3,
+   "served": [
+    "C07",
+    "C08",
+    "C09"
+   ],
+   "spare_mm": null,
+   "candidates": null,
+   "runtime_s": 5.9
+  }
+ ]
+}

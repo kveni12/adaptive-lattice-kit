@@ -1,0 +1,48 @@
+\section{Comparison to the state of the art}
+\label{sec:comparison}
+
+\Cref{fig:comparison} compares, on the same 11 caps with lotion and the same limits, published openers, the
+baselines and the searches. Every design is scored by the same rule (\cref{eq:served}); the searches that used the
+FEA directly were re-scored with the plate rule and the 1~mm lead-in, which they had not modelled.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{figures/comparison.pdf}
+  \caption{Caps served with lotion (of 11) by each opener or method. Black: published opener; grey: baselines and
+  earlier searches; light blue: our GP-screened ring; blue: the exhaustive search on the contact law. FEA runs
+  spent by each search are given on its bar.}
+  \label{fig:comparison}
+\end{figure}
+
+\paragraph{Published openers.} The Makers Making Change opener \citep{mmc2022bottle} serves none of the caps in
+our model of it. Its C-shaped body is stiff (3.2~N per mm of handle travel), so closing the 1~mm clearance between
+jaw and cap takes about 24~N of squeeze, more than the limit, before any grip force is made; a cap 3--6~mm smaller
+than the jaw needs 100--600~N. Our 2D FEA of the part also shows the jaw closing 0.14~mm per mm of squeeze, half the
+0.29 of its rigid-hinge design calculation. A rubber-pad gripper, where the pinch must make all the friction
+force, would need $\mu = 2.3$ to serve all caps and serves none. The cause is the same for both: the hand must
+squeeze hard enough for friction to carry the torque, and lotion cuts friction. The cam ring turns the push into
+the grip force, which is why its limit is lobe strength, not hand strength. The comparison is not like for like in
+one way: these openers need no design step and handle any cap in their size range, and the MMC opener was made for
+drink bottles, whose ribbed caps its teeth can bite.
+
+\paragraph{Same-budget baselines.} The sizing rules, our earlier greedy design (fixed $r_o = 32$~mm, caps split
+into bands, at most 5 lobes), serve 3. Random sampling with the same number of evaluations as the search serves 5
+(median of 20 seeds; 6 at best). The search serves 7 because it is exhaustive over a space in which good designs
+are rare: 7-cap rings need the right ring radius, three cap runs that skip C01 and C04--C06, and the right lobe
+count on each, together.
+
+\paragraph{Earlier searches on the FEA.} Bayesian optimization on a GP surrogate of the FEA (141 runs) and an LLM
+that proposed and critiqued designs from the FEA results (70 runs) reached 6 and 7 caps in their own models. Both
+dropped to 4 once the parts had to fit one plate pair and the 1~mm lead-in was not counted as load-bearing: the
+LLM's best had 5, 4 and 6 lobes, whose 12 holes would sit 6.3~mm apart. A third search that screened 32,248
+layout and lobe-count combinations with a GP trained on all earlier FEA, with both rules built in, found a 7-cap ring (S6, $r_o = 37.5$~mm) with
+32 new FEA runs. The exhaustive search finds the same layout and lobe counts and bodies within 0.1~mm of S6
+without running any FEA at search time; it needs $r_o = 38$ instead of 37.5 because it carries the 1.1 margin. The
+gain over BO and the LLM came from the design space and constraint model, not from the optimizer: once the space
+was right, enumeration on a physical law was enough, and it transfers to a new person's caps without new FEA.
+
+\paragraph{Other opener types.} In closed-form models with the same limits, a toggle-lock clamp that closes two
+V-jaws with an over-centre link serves all 11 caps with lotion and down to $\mu = 0.08$, and its frame passes 2D
+FEA at 24.8~MPa. It does better than the cam ring with lotion because its grip force does not depend on friction
+through the lock rule. It needs the jaw opening set per container with a thumbwheel, a fine-motor step the cam ring
+avoids, and it has not been checked in 3D.

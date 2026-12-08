@@ -1,0 +1,47 @@
+\section{Ablations}
+\label{sec:ablations}
+
+We removed or replaced one part of the search or the model at a time, with everything else fixed, and reran the
+search on the same caps (\cref{tab:ablations}). The search is deterministic, so there is no spread over seeds. For
+the variants that change the model, the ring each one picks is re-scored with the full model; ``predicted'' is what
+the variant believes it serves.
+
+\begin{table}[!htb]
+  \centering
+  \caption{Ablations, lotion, 11 caps. Served: caps served under the full model. Spare: spare height of the
+  tightest set in mm. Candidates: rings ranked.}
+  \label{tab:ablations}
+  \small\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrrrrl}
+    \toprule
+    Variant & Predicted & Served & Spare (mm) & Candidates & Ring picked \\
+    \midrule
+    full search                                & 7 & 7 & 0.99 & 6,397  & $r_o$ 38, 4/5/6 lobes \\
+    \addlinespace
+    ring radius fixed at 32~mm                 & 6 & 6 & 0.05 & 249    & $r_o$ 32, 4/5/5 \\
+    at most 2 lobe sets                        & 6 & 6 & 0.74 & 2,489  & $r_o$ 36, 4/5 \\
+    one lobe set                               & 4 & 4 & 0.99 & 482    & $r_o$ 37, 5 \\
+    3 to 5 lobes per set                       & 7 & 7 & 0.74 & 2,801  & $r_o$ 36, 4/5/5 \\
+    one lobe count for all sets                & 6 & 6 & 0.99 & 4,648  & $r_o$ 37, 5/5/5 \\
+    \addlinespace
+    law without lobe curvature ($f = kR$)      & 7 & 1 & 0.06 & 8,248  & $r_o$ 28, 5/5/5 \\
+    lead-in counted as bearing            & 7 & 0 & 1.12 & 9,509  & $r_o$ 33, 4/5/5 \\
+    no 1.1 contact margin                      & 7 & 0 & 1.10 & 11,108 & $r_o$ 30.5, 5/4/5 \\
+    \addlinespace
+    sizing rules (greedy, $r_o$ 32)            & 3 & 3 & --   & --     & $r_o$ 32, 3/5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Design space.} Fixing the ring radius at the 32~mm of our first rings loses one cap and leaves 0.05~mm
+of spare height, which a print error would take: a larger ring gives the lobe a flatter contact and more strength
+per millimetre (\cref{eq:law}). Two sets instead of three lose one cap, one set loses three. Forcing one lobe count
+on all sets loses one cap. Limiting lobes to 3--5, as the rules did, still serves 7 (C06 replaces C10) but with
+0.74 instead of 0.99~mm spare, so the sixth lobe buys margin, not caps.
+
+\paragraph{Model.} The three model ablations show that each modelling choice is needed for the search to be
+trusted. Dropping the lobe's curvature from the law makes small rings look as strong as large ones; the search then
+picks $r_o = 28$~mm, which really serves 1 cap. Counting the 1~mm chamfer as load-bearing, or removing the 1.1
+margin, gives rings the variant believes serve 7 and the full model says serve none, because the search pushes every
+set to the edge of what the model allows. An optimizer exploits any error in its model, so the margins matter more
+with a search than with hand rules.

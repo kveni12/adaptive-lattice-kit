@@ -1,0 +1,234 @@
+\section{Technical details}
+\label{sec:technical}
+
+\subsection{Design and representation}
+\label{sec:representation}
+
+\paragraph{What is designed.} The opener (\cref{fig:representation}) is two printed PLA plates held apart by
+spacer posts, a set of lobes that pivot on pins between the plates, and an 80~mm lever. The plates, posts, pins
+and lever are fixed; the lobes and the radius of the circle their pivots sit on are designed. The user slides the
+ring over the cap and pushes the lever: the lobes rotate until they touch the cap and, if they lock, carry the
+torque. A ring may come with up to three interchangeable \emph{lobe sets}, each for a range of cap sizes; all
+sets pivot in holes of the same plate pair.
+
+\paragraph{One lobe.} Let $O$ be the cap centre, $P$ a pivot at distance $r_o$ from $O$, and $C$ the contact
+point on a cap of radius $R$. The lobe face is a logarithmic spiral about $P$, $\rho(\theta) = \rho_0
+e^{\theta\tan\alpha}$, so the angle between $PC$ and the contact normal is the same angle $\alpha$ for every
+$R$. The pivot-to-contact distance follows from the triangle $OCP$ (angle $\pi - \alpha$ at $C$):
+\begin{equation}
+  D(R) = -R\cos\alpha + \sqrt{r_o^2 - R^2\sin^2\alpha}.
+  \label{eq:D}
+\end{equation}
+Moment balance about $P$ gives a tangential-to-normal force ratio $T/N = \tan\alpha$ at every cap size, so the
+lobe locks (sticks rather than slides) when
+\begin{equation}
+  \tan\alpha \le \mu ,
+  \label{eq:lock}
+\end{equation}
+the rule of climbing cams \citep{bonney1998friend}. We design at $\tan\alpha = \mu/1.2$: with lotion
+($\mu = 0.15$) $\alpha = 7.125^\circ$, dry ($\mu = 0.5$) $\alpha = 22.6^\circ$. A set that covers caps of radius
+$R_{lo}$ to $R_{hi}$ needs the lobe to swing by
+\begin{equation}
+  \phi = \frac{\ln\bigl(D(R_{lo})/D(R_{hi})\bigr)}{\tan\alpha}.
+  \label{eq:swing}
+\end{equation}
+Each lobe has a 1~mm $45^\circ$ chamfer on its entry edge so caps slide in; the chamfered strip does not touch the
+cap, so a lobe body of height $b$ has $b - \ell$ of load-bearing face, $\ell = 1$~mm.
+
+\paragraph{Encoding.} With $\alpha$ fixed by \cref{eq:lock}, a ring is
+\begin{equation}
+  \mathbf{x} = \bigl(r_o,\; \{(i_s, j_s, n_s, b_s)\}_{s=1}^{S}\bigr), \qquad S \in \{1, 2, 3\},
+  \label{eq:design}
+\end{equation}
+where the caps are sorted by diameter, set $s$ serves the run of caps $i_s, \dots, j_s$ (runs do not overlap, and
+a cap may be in no set), $n_s \in \{3, \dots, 6\}$ is its lobe count and $b_s$ its lobe body height in mm. The
+CAD generator turns $\mathbf{x}$ into STEP parts: each lobe is the spiral face between $R_{lo,s} = d_{i_s}/2 -
+0.25$ and $R_{hi,s} = d_{j_s}/2 + 0.25$~mm, a solid web to the pivot boss, and the chamfer. The encoding can
+express any number of caps but only contiguous runs of them per set, one angle per ring, and identical lobes
+within a set. Not every $\mathbf{x}$ is buildable (lobes can collide or holes crowd); \cref{sec:design-space}
+lists the checks. Most variables are integer, so the representation is not differentiable.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{figures/representation.pdf}
+  \caption{The representation. Left: one lobe, a log spiral about pivot $P$ on the pivot circle of radius
+  $r_o$, touching a cap of radius $R$ at $C$ at distance $D$, with the contact normal at angle $\alpha$ to $PC$.
+  Right: the three lobe sets of the ring we found ($r_o = 38$~mm), each drawn on one of its caps.}
+  \label{fig:representation}
+\end{figure}
+
+\subsection{Design space}
+\label{sec:design-space}
+
+\Cref{tab:space} lists the variables. The design space is
+\begin{equation}
+  \begin{aligned}
+  \mathcal{X} = \bigl\{\mathbf{x} \text{ of \cref{eq:design}} :\;
+    & \phi_s \le 130^\circ,\;\; g_s(R) > 1~\text{mm}\ \forall R \in [R_{lo,s}, R_{hi,s}], \\
+    & p(\{n_s\}, r_o) \ge 7.5~\text{mm},\;\; \text{posts clear all sets} \bigr\},
+  \end{aligned}
+  \label{eq:space}
+\end{equation}
+where $\phi_s$ is the swing of \cref{eq:swing}, $g_s(R)$ the smallest gap between neighbouring lobes of set $s$
+on a cap of radius $R$ (checked at 9 radii), and $p$ the smallest distance between pivot-hole centres when the
+hole patterns of all sets are drilled in one plate (an M3 nut pocket is 6.5~mm across corners). Lobe heights are
+bounded per cap in \cref{eq:served}. Counting runs, lobe counts and the 21 ring radii, the raw space holds
+1,413,720 designs; of designs drawn uniformly from it, 23.5\,\% satisfy \cref{eq:space}. \Cref{fig:gallery} shows
+feasible designs drawn at random.
+
+\begin{table}[!htb]
+  \centering
+  \caption{Design variables. The spiral angle is not a variable: \cref{eq:lock} fixes it from $\mu$.}
+  \label{tab:space}
+  \small
+  \begin{tabular}{llp{3.3cm}p{5.0cm}}
+    \toprule
+    Symbol & Meaning & Range & Why this range \\
+    \midrule
+    $r_o$ & pivot-circle radius & 28--38~mm, step 0.5 & the range of the FEA runs behind the law \\
+    $S$ & number of lobe sets & 1--3 & each extra set is a part to swap \\
+    $(i_s, j_s)$ & caps of set $s$ & contiguous runs of the sorted caps & one lobe covers a range of radii \\
+    $n_s$ & lobes in set $s$ & 3--6 & 3 is the fewest that centre a cap; 6 the most built so far \\
+    $b_s$ & lobe body height & 6--16~mm & 16~mm is the plate gap \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{figures/gallery.pdf}
+  \caption{Twelve feasible rings drawn uniformly from $\mathcal{X}$ (first lobe set shown on its smallest cap),
+  with the caps each serves with lotion.}
+  \label{fig:gallery}
+\end{figure}
+
+\subsection{Mapping to performance: simulation}
+\label{sec:simulation}
+
+\paragraph{Contact FEA.} We model one lobe and the cap in 2D plane stress with a lobe thickness $W$ (the
+load-bearing height), in DOLFINx 0.9 \citep{baratta2023dolfinx} with gmsh meshes. The lobe is linear-elastic PLA
+($E = 2900$~MPa, $\nu = 0.35$), pinned at its pivot; the cap is rigid. Contact is a penalty method
+(penalty parameter $10^5$) with regularized Coulomb friction (regularization $5\times10^{-4}$). A seating moment
+brings the lobe to the cap; the cap torque is then raised in steps. Each run returns whether the lobe locks or
+slips, the ratio $T/N$, and the torque $\tau_y$ at which the von Mises stress first reaches the PLA yield stress of
+40~MPa. One run takes 490--900~s on one core.
+
+\paragraph{Verification.} Halving the mesh size twice (0.08, 0.04, 0.02~mm) moved $\tau_y$ from 1.573 to 1.563 to
+1.576~N\,m (under 1\,\%). Tripling the penalty lowered it by 6.8\,\%, which is why we size with a 1.1 contact
+margin. Meshing all three lobes of a ring gave the same $\tau_y$ as one lobe (1.5731~N\,m), and doubling the
+seating moment changed it by 0.4\,\%. At $13.75^\circ$ the FEA ratio $T/N$ was 0.2438 against
+$\tan\alpha = 0.2447$ in theory. The lock rule held in every test (\cref{fig:model-checks}, right): at
+$22.6^\circ$, $\mu = 0.45$ locks and $\mu = 0.40$ slips; at $13.75^\circ$, $\mu = 0.5$ locks and $\mu = 0.15$
+slips; at $8^\circ$, $\mu = 0.15$ locks; at $30^\circ$, $\mu = 0.5$ slips.
+
+\paragraph{Contact law.} The FEA is too slow to search with, so we fit a law to it. At the contact, a log
+spiral's radius of curvature is close to $D$, so the lobe and the cap form a line contact of effective radius
+$R_{\mathrm{eff}} = (1/R + 1/D)^{-1}$, and Hertz line contact reaches a given stress at a force per length
+proportional to $R_{\mathrm{eff}}$. The force per millimetre of load-bearing height at first yield is then
+\begin{equation}
+  f(R; \alpha, r_o) = k(\alpha, r_o)\, R_{\mathrm{eff}}(R), \qquad
+  k = 2.125 - 0.0416\,\alpha - 0.00052\,(\alpha - 7)(r_o - 32)~\text{N/mm}^2,
+  \label{eq:law}
+\end{equation}
+with $\alpha$ in degrees and $r_o$ in mm. We fitted $k$ by least squares to all 281 FEA first-yield results on
+record ($\alpha$ 6.4--22.6$^\circ$, $r_o$ 27--38~mm, $R$ 7.5--17.5~mm; the runs of three earlier searches and of
+every FEA check of a designed ring). The rms error is 1.8\,\% (\cref{fig:model-checks}, left); a fit in $R$ alone,
+which our earlier rules used, is off by 8\,\%. Evaluating \cref{eq:law} takes microseconds.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{figures/model_checks.pdf}
+  \caption{Checks of the forward model. Left: FEA force per mm at first yield against the contact law
+  \cref{eq:law}, 281 runs; the band is $\pm5$\,\%. Right: every FEA lock test against the lock rule
+  \cref{eq:lock}; points above the dashed line should lock.}
+  \label{fig:model-checks}
+\end{figure}
+
+\subsection{Performance metrics}
+\label{sec:metrics}
+
+A lobe set with $n$ lobes on cap $c_i$ must carry the design torque $\tau_{d,i} = 1.5\,\tau_i$. Each lobe then
+pushes on the cap with the normal force and needs the load-bearing height
+\begin{equation}
+  N_i = \frac{\tau_{d,i}}{n R_i \tan\alpha}, \qquad
+  w_i(n) = \frac{1.1\, N_i}{f(R_i; \alpha, r_o)},
+  \label{eq:need}
+\end{equation}
+with $R_i = d_i/2$. Cap $i$ in set $s$ is \emph{served} if the body fits both the strength and the cap:
+\begin{equation}
+  \sigma_i(\mathbf{x}) = \mathbb{1}\Bigl[\, w_i(n_s) + \ell \;\le\; b_s \;\le\; \min(h_i - 1~\text{mm},\; 16~\text{mm}) \,\Bigr]
+  \quad\text{and}\quad F_i = \frac{\tau_{d,i}}{L} \le F_{\max},
+  \label{eq:served}
+\end{equation}
+where $L = 80$~mm is the lever and $F_i$ the push. The metrics are the number of caps served
+$C(\mathbf{x}) = \sum_i \sigma_i(\mathbf{x})$; the number of sets $S$; the spare height
+$e(\mathbf{x}) = \min_s \bigl(\min_{i \in s} (h_i - 1, 16) - \max_{i \in s} (w_i + \ell)\bigr)$ in mm, the room
+left for print error on the tightest set; and $r_o$. The body $b_s$ is placed in the middle of its window.
+
+\subsection{Optimization and inverse design}
+\label{sec:optimization}
+
+The problem is
+\begin{equation}
+  \mathbf{x}^\star = \operatorname*{lex\,max}_{\mathbf{x} \in \mathcal{X}}
+  \Bigl( C(\mathbf{x}),\; -S,\; \min\bigl(e(\mathbf{x}), 1~\text{mm}\bigr),\; -r_o \Bigr),
+  \label{eq:problem}
+\end{equation}
+a lexicographic objective: serve the most caps; among those, use the fewest sets to swap; then keep up to 1~mm of
+spare height; then use the smallest ring. The variables are few and mostly discrete, there are no gradients, and
+\cref{eq:law} is cheap, so we enumerate (\cref{alg:search}). Two prunings keep it exact: for each run of caps,
+lobe counts are tried in increasing order and stop at the first that collides (more lobes only crowd more), and a
+run is kept only if its first and last caps are served (otherwise a shorter run with the same caps is as good).
+For each ring radius, only the maximal sets of lobe counts whose hole patterns fit one plate are tried. With lotion
+the search ranks 6,397 candidates in 66~s on a laptop core; then it builds the CAD, poses every lobe set in 3D on
+each of its caps and at its band ends, and checks overlaps with the other lobes, the plates, the posts and the
+cap.
+
+\begin{algorithm}[!htb]
+  \caption{Exhaustive search for a cam ring}
+  \label{alg:search}
+  \begin{algorithmic}[1]
+    \Require caps $\{(d_i, h_i, \tau_i)\}$ sorted by diameter, friction $\mu$, lever $L$, contact law $k$
+    \Ensure ring $\mathbf{x}^\star$, caps served, STEP parts
+    \State $\alpha \gets \arctan(\mu / 1.2)$
+    \For{$r_o = 28, 28.5, \dots, 38$~mm}
+      \State $w_i(n) \gets$ required load-bearing height of every cap for $n = 3..6$ \Comment{\cref{eq:need,eq:law}}
+      \State $O \gets \emptyset$
+      \For{every run of caps $i..j$ with swing $\phi \le 130^\circ$}
+        \For{$n = 3, \dots, 6$}
+          \State \textbf{break} if neighbouring lobes come within 1~mm on any cap of the run
+          \State $(\text{served}, b_{lo}, b_{hi}) \gets$ largest group of the run one body height can serve \Comment{\cref{eq:served}}
+          \State add $(i, j, n, \text{served}, b_{lo}, b_{hi})$ to $O$ if caps $i$ and $j$ are served
+        \EndFor
+      \EndFor
+      \For{every maximal set $M$ of lobe counts whose pivot holes stay $\ge 7.5$~mm apart}
+        \For{every 1 to 3 non-overlapping options from $O$ with lobe counts in $M$}
+          \State score $\bigl(C, -S, \min(e, 1), -r_o\bigr)$ and keep it in the ranking
+        \EndFor
+      \EndFor
+    \EndFor
+    \State $\mathbf{x}^\star \gets$ best-ranked candidate whose spacer posts clear every set
+    \State build STEP parts of $\mathbf{x}^\star$; check every lobe pose in 3D for overlaps
+    \State \Return $\mathbf{x}^\star$, served caps, pushes $F_i = 1.5\tau_i/L$
+  \end{algorithmic}
+\end{algorithm}
+
+\subsection{Sim-to-real gap}
+\label{sec:sim2real}
+
+Nothing has been printed or measured yet, so we bound the gap with a sensitivity study on the FEA results of the
+ring we found. The margin of a cap is $m_i = \tau_{y,i}/\tau_i$, the FEA first-yield torque over the opening
+torque; it must stay above 1 for the cap to open without yielding the lobe, and the design asks for 1.5 plus the
+1.1 contact margin. We scaled $\tau_y$ or $\tau_i$ by each uncertain input and re-checked the lock rule:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \emph{Friction.} Our $\mu = 0.15$ with lotion is a proxy from published tests of PLA on steel and polymer
+        pairs (range 0.10--0.22); no lotion-on-PLA value was found. Below $\mu = \tan\alpha = 0.125$ the lobes
+        slip, whatever their strength.
+  \item \emph{Opening torque.} The caps' torques are planning values interpolated by diameter from a closures
+        dataset, with a high estimate about 1.5 times the mid one. We tried $\pm20\,\%$ and the high estimate.
+  \item \emph{Material.} Printed PLA's yield stress varies with print settings; we tried $-10$ and $-20\,\%$.
+  \item \emph{Print error.} $\pm0.3$~mm on the lobe body height (the load-bearing height changes by the same).
+  \item \emph{Model error.} The law at its worst residual on the lotion runs ($-5.5\,\%$).
+\end{itemize}
+The FEA is 2D, so it leaves out bending of the lobe along its height, a cap wall that deforms, and printed layers.
+\Cref{sec:results} gives the margins.

@@ -1,0 +1,20 @@
+\section{Method overview}
+\label{sec:overview}
+
+\Cref{fig:pipeline} shows the pipeline. The input is a person's caps, the friction between lobe and cap and the
+push limit. The friction fixes the spiral angle through the lock rule. A ring is then a pivot-circle radius and up
+to three lobe sets, each serving a run of the caps with its own lobe count and height
+(\cref{sec:representation,sec:design-space}). A line-contact law fitted to contact FEA gives the force per
+millimetre of lobe height at which a lobe first yields, so each cap's required lobe height is a closed-form number
+(\cref{sec:simulation,sec:metrics}). An exhaustive search ranks every candidate ring by caps served, then fewer
+sets, then spare height, then a smaller ring (\cref{sec:optimization}). The chosen ring is built as STEP parts,
+checked in 3D for overlaps at every pose, and every served cap is re-run in the contact FEA
+(\cref{sec:results}).
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{figures/pipeline.pdf}
+  \caption{Pipeline of the design tool, from a person's caps to a printable, FEA-checked ring. Blue boxes are
+  the computational steps; the section that details each is below it.}
+  \label{fig:pipeline}
+\end{figure}

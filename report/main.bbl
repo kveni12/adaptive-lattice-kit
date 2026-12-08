@@ -1,0 +1,137 @@
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Aptar Beauty}(2024)]{aptar2024inclusive}
+{Aptar Beauty}.
+\newblock From field work to prototype: A comprehensive guide to aptar's
+  inclusive product design process.
+\newblock White paper, Aptar Beauty, 2024.
+
+\bibitem[{Arthritis Foundation}(2024)]{af2024bottles}
+{Arthritis Foundation}.
+\newblock Ease of use rigid packaging guide: Bottles and bases.
+\newblock Technical report, Arthritis Foundation, 2024.
+
+\bibitem[Baratta et~al.(2023)Baratta, Dean, Dokken, Habera, Hale, Richardson,
+  Rognes, Scroggs, Sime, and Wells]{baratta2023dolfinx}
+Igor~A. Baratta, Joseph~P. Dean, J{\o}rgen~S. Dokken, Michal Habera, Jack~S.
+  Hale, Chris~N. Richardson, Marie~E. Rognes, Matthew~W. Scroggs, Nathan Sime,
+  and Garth~N. Wells.
+\newblock {DOLFINx}: The next generation {FEniCS} problem solving environment.
+\newblock Preprint, Zenodo, 2023.
+\newblock URL
+  \url{https://web-backend.simula.no/sites/default/files/2024-01/main-1_0.pdf}.
+
+\bibitem[Bonney et~al.(1998)Bonney, Coaplen, and Doeff]{bonney1998friend}
+Matthew Bonney, Joshua Coaplen, and Erik Doeff.
+\newblock What makes a good friend? {The} mathematics of rock climbing.
+\newblock \emph{SIAM Review}, 40\penalty0 (3):\penalty0 674--679, 1998.
+\newblock URL \url{https://web.mit.edu/people/custer/rocking/camcurve.pdf}.
+
+\bibitem[Carse et~al.(2009)Carse, Thomson, and Stansfield]{carse2009wrist}
+Bruce Carse, Avril Thomson, and Ben Stansfield.
+\newblock {3D} wrist kinetics during jar and bottle opening in older adults.
+\newblock In \emph{Congress of the International Society of Biomechanics
+  (ISB)}, 2009.
+
+\bibitem[Chen et~al.(2014)Chen, Zheng, Xu, and Zhou]{chen2014anm}
+Xiang Chen, Changxi Zheng, Weiwei Xu, and Kun Zhou.
+\newblock An asymptotic numerical method for inverse elastic shape design.
+\newblock \emph{ACM Transactions on Graphics (SIGGRAPH)}, 33\penalty0 (4),
+  2014.
+\newblock URL
+  \url{https://www.cs.columbia.edu/~cxz/publications/ANMdesign.pdf}.
+
+\bibitem[Fullmer et~al.(2024)Fullmer, Cone, Gumarang, Kieffer, Bae, and
+  Rosario]{fullmer2024beauty}
+Niko Fullmer, Hannah Cone, Jeanette Gumarang, Emily Kieffer, Soyoung~Esther
+  Bae, and Emily~R. Rosario.
+\newblock Exploring beauty product accessibility for individuals with upper
+  extremity disabilities.
+\newblock medRxiv preprint, 2024.
+
+\bibitem[Giordani(2019)]{giordani2019}
+Bianca~Marina Giordani.
+\newblock Fatores humanos e embalagens: relação entre características
+  físicas que se alteram com o envelhecimento e a abertura de produtos
+  cosméticos.
+\newblock Master's thesis, Universidade do Estado de Santa Catarina (UDESC),
+  Florianópolis, 2019.
+\newblock MSc dissertation in design.
+
+\bibitem[Jardine(1980)]{jardine1980cams}
+Raymond~D. Jardine.
+\newblock Climbing aids.
+\newblock US Patent 4,184,657, 1980.
+\newblock URL
+  \url{https://patentimages.storage.googleapis.com/e0/2f/72/0e7ff835f292a7/US4184657.pdf}.
+
+\bibitem[Langley et~al.(2004)Langley, Yoxall, Wearn, and
+  Janson]{langley2004inclusive}
+Joseph Langley, Alaster Yoxall, Jenny Wearn, and Rob Janson.
+\newblock Inclusive design: making packaging easier to open for all.
+\newblock In \emph{14th IAPRI World Conference on Packaging}, Stockholm, 2004.
+
+\bibitem[Makatura et~al.(2023)Makatura, Foshey, Wang, H{\"a}hnlein, Ma, Deng,
+  Tjandrasuwita, Spielberg, Owens, Chen, Zhao, Zhu, Norton, Gu, Jacob, Li,
+  Schulz, and Matusik]{makatura2023llm}
+Liane Makatura, Michael Foshey, Bohan Wang, Felix H{\"a}hnlein, Pingchuan Ma,
+  Bolei Deng, Megan Tjandrasuwita, Andrew Spielberg, Crystal~Elaine Owens,
+  Peter~Yichen Chen, Allan Zhao, Amy Zhu, Wil~J. Norton, Edward Gu, Joshua
+  Jacob, Yifei Li, Adriana Schulz, and Wojciech Matusik.
+\newblock How can large language models help humans in design and
+  manufacturing?, 2023.
+
+\bibitem[{Makers Making Change (Neil Squire Society)}(2022)]{mmc2022bottle}
+{Makers Making Change (Neil Squire Society)}.
+\newblock Bottle opener (sizes 30--50), step files and design rationale v1.0,
+  2022.
+\newblock URL \url{https://github.com/makersmakingchange/Bottle-Opener}.
+\newblock CC BY-SA 4.0; local copy of the STEP files and the design rationale.
+
+\bibitem[Park and Park(2023)]{park2023orthosis}
+Chan~Beom Park and Hyung-Soon Park.
+\newblock Portable {3D}-printed hand orthosis with spatial stiffness
+  distribution personalized for assisting grasping in daily living.
+\newblock \emph{Frontiers in Bioengineering and Biotechnology}, 2023.
+\newblock \doi{10.3389/fbioe.2023.895745}.
+
+\bibitem[Rasmussen and Williams(2006)]{rasmussen2006gpml}
+Carl~Edward Rasmussen and Christopher K.~I. Williams.
+\newblock \emph{Gaussian Processes for Machine Learning}.
+\newblock MIT Press, 2006.
+\newblock URL \url{https://gaussianprocess.org/gpml/chapters/RW.pdf}.
+
+\bibitem[Srinivas et~al.(2010)Srinivas, Krause, Kakade, and
+  Seeger]{srinivas2010gpucb}
+Niranjan Srinivas, Andreas Krause, Sham~M. Kakade, and Matthias Seeger.
+\newblock Gaussian process optimization in the bandit setting: No regret and
+  experimental design.
+\newblock In \emph{Proceedings of the 27th International Conference on Machine
+  Learning (ICML)}, 2010.
+
+\bibitem[Wolniakowski et~al.(2017)Wolniakowski, Miatliuk, Gosiewski,
+  Bodenhagen, Petersen, Schwartz, J{\o}rgensen, Ellekilde, and
+  Kr{\"u}ger]{wolniakowski2017gripper}
+Adam Wolniakowski, Kanstantsin Miatliuk, Zdzis{\l}aw Gosiewski, Leon
+  Bodenhagen, Henrik~Gordon Petersen, Lukas Christoffer Malte~Wiuf Schwartz,
+  Jimmy~Alison J{\o}rgensen, Lars-Peter Ellekilde, and Norbert Kr{\"u}ger.
+\newblock Task and context sensitive gripper design learning using dynamic
+  grasp simulation.
+\newblock \emph{Journal of Intelligent \& Robotic Systems}, 87:\penalty0
+  15--42, 2017.
+\newblock \doi{10.1007/s10846-017-0492-y}.
+
+\bibitem[Yang et~al.(2024)Yang, Wang, Lu, Liu, Le, Zhou, and
+  Chen]{yang2024opro}
+Chengrun Yang, Xuezhi Wang, Yifeng Lu, Hanxiao Liu, Quoc~V. Le, Denny Zhou, and
+  Xinyun Chen.
+\newblock Large language models as optimizers.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+
+\end{thebibliography}

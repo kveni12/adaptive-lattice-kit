@@ -1,0 +1,86 @@
+\section{Results}
+\label{sec:results}
+
+\paragraph{Setup.} We ran the tool on 11 twist caps from serum, dropper, lotion and jar packages (C01--C11,
+15--35~mm diameter, 10--22~mm tall, opening torque 0.40--1.16~N\,m), with lotion on the cap ($\mu = 0.15$,
+$\alpha = 7.125^\circ$), a 16~mm plate gap, an 80~mm lever and a 22.2~N push limit.
+
+\paragraph{The ring found.} The search returns $r_o = 38$~mm with three lobe sets (\cref{fig:rings}): set A,
+4 lobes of 15.4~mm for C02 and C03 (18 and 20~mm caps); set B, 5 lobes of 12.8~mm for C07--C09 (28--30~mm); set C,
+6 lobes of 10.4~mm for C10 and C11 (32 and 35~mm). It serves 7 of the 11 caps with 0.99~mm of spare height on the
+tightest set, at a push of 9.0 to 21.7~N. The 12 pivot holes are 7.9~mm apart. \Cref{fig:constraints} shows why the
+other four are out: C04 and C05 are pump-lock caps only 10~mm tall, and with lotion they would need 10.1 and 10.6~mm
+of lobe body even with 6 lobes, more than the 9~mm the cap leaves; C01 and C06 would each need a set of their own,
+and three sets are already used. The 3D check of the built parts found no overlap in any of the 12 poses (each set
+at its band ends and on each served cap). Dry ($\mu = 0.5$), the same tool serves all 11 caps with one set of 4 lobes
+of 9~mm.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.32\linewidth]{figures/ring_search_lotion_h16_A_20_iso.png}\hfill
+  \includegraphics[width=0.32\linewidth]{figures/ring_search_lotion_h16_B_28_iso.png}\hfill
+  \includegraphics[width=0.32\linewidth]{figures/ring_search_lotion_h16_C_35_iso.png}\\[2pt]
+  \includegraphics[width=0.32\linewidth]{figures/ring_search_lotion_h16_A_20_top.png}\hfill
+  \includegraphics[width=0.32\linewidth]{figures/ring_search_lotion_h16_B_28_top.png}\hfill
+  \includegraphics[width=0.32\linewidth]{figures/ring_search_lotion_h16_C_35_top.png}
+  \caption{The ring found, rendered from its STEP parts with the top plate hidden: lobe set A on the 20~mm cap,
+  B on the 28~mm cap and C on the 35~mm cap (lobes blue, plate light grey, cap dark grey). Top row: view from
+  above at an angle; bottom row: from above.}
+  \label{fig:rings}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{figures/constraints.pdf}
+  \caption{Lobe body height each cap needs with lotion (load-bearing height plus the 1~mm lead-in) against its
+  limit, the cap height minus 1~mm and at most 16~mm. Served caps use their set's lobe count; the grey bars are
+  caps in no set, at 6 lobes.}
+  \label{fig:constraints}
+\end{figure}
+
+\paragraph{Convergence.} \Cref{fig:convergence} compares the search with random sampling, which draws designs
+uniformly from the raw space (infeasible draws count against the budget) and keeps the best, scored with the same
+law and rules. Over 20 seeds and 6,400 draws each (more than the 6,397 candidates the search ranks), random
+sampling ends at 5 caps on 16 seeds and 6 on 4, and never reaches 7. Its median reaches 4 caps after 57 draws and 5
+after about 1,060.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{figures/convergence.pdf}
+  \caption{Best caps served against designs evaluated with the contact law. Grey: random sampling, median of 20
+  seeds with the 25th--75th percentile band and the min-to-max band. Blue: the exhaustive search, placed at the
+  number of candidates it ranks. Dotted: the sizing rules.}
+  \label{fig:convergence}
+\end{figure}
+
+\paragraph{Verification of the final design.} We ran the contact FEA on every served cap with the ring's own
+$r_o$, lobe count and load-bearing height and the cap's own design torque (\cref{fig:fea-check}). All 7 lock, with
+$T/N$ of 0.127--0.129 against $\tan\alpha = 0.125$. The lobes first yield at 1.16 to 1.23 times the design torque,
+so at 1.73 to 1.85 times the opening torque, and the law's predictions are within $-0.3$ to $+2.0\,\%$ of the FEA.
+The dry rings also pass: the search's ring at $r_o = 37$ at 1.15--1.38 times and a ring at $r_o = 28$ at
+1.25--1.42 times the design torque, all 11 caps locking.
+
+\begin{figure}[!htb]
+  \centering
+  \begin{subfigure}[t]{0.49\linewidth}
+    \includegraphics[width=\linewidth]{figures/fea_check.pdf}
+    \caption{FEA check of designed rings.}
+    \label{fig:fea-check}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\linewidth}
+    \includegraphics[width=\linewidth]{figures/sensitivity.pdf}
+    \caption{Sensitivity of the lotion ring.}
+    \label{fig:sensitivity}
+  \end{subfigure}
+  \caption{(a) FEA first-yield torque over design torque for every served cap of three rings; above 1 the lobe
+  carries 1.5 times the opening torque without yielding. (b) Range over the 7 served caps of the margin
+  $\tau_y/\tau_i$ when one input is changed; dashed: 1 (opens without yield), dotted: 1.5 (the design rule).}
+\end{figure}
+
+\paragraph{Sim-to-real sensitivity.} \Cref{fig:sensitivity} gives the margins under the changes of
+\cref{sec:sim2real}. The nominal margin is 1.73--1.85. Every change that keeps the lock still opens all 7 caps
+without yield: $\pm20\,\%$ torque gives 1.44--1.54 and 2.16--2.31, the high torque estimate 1.17--1.24, PLA
+20\,\% weaker 1.39--1.48, a lobe 0.3~mm short 1.70--1.79, and the law at its worst residual 1.64--1.74. Friction
+is different: at $\mu = 0.13$ and $0.20$ nothing changes, but at $\mu = 0.12$ every lobe slips and no cap opens.
+The design is robust in strength and fragile in friction, so the first measurement to make is the friction of
+lotion on printed PLA.

@@ -1,0 +1,210 @@
+{
+ "design": "design_tool/out/search_lotion_h16",
+ "tan_alpha": 0.125,
+ "rows": [
+  {
+   "case": "nominal",
+   "locks": true,
+   "min_margin": 1.73,
+   "max_margin": 1.85,
+   "open_without_yield": 7,
+   "meet_design_rule": 7,
+   "per_cap": {
+    "C02": 1.73,
+    "C03": 1.73,
+    "C07": 1.8,
+    "C08": 1.8,
+    "C09": 1.83,
+    "C10": 1.75,
+    "C11": 1.85
+   }
+  },
+  {
+   "case": "lotion friction 0.12",
+   "locks": false,
+   "min_margin": 0.0,
+   "max_margin": 0.0,
+   "open_without_yield": 0,
+   "meet_design_rule": 0,
+   "per_cap": {
+    "C02": 0.0,
+    "C03": 0.0,
+    "C07": 0.0,
+    "C08": 0.0,
+    "C09": 0.0,
+    "C10": 0.0,
+    "C11": 0.0
+   }
+  },
+  {
+   "case": "lotion friction 0.13",
+   "locks": true,
+   "min_margin": 1.73,
+   "max_margin": 1.85,
+   "open_without_yield": 7,
+   "meet_design_rule": 7,
+   "per_cap": {
+    "C02": 1.73,
+    "C03": 1.73,
+    "C07": 1.8,
+    "C08": 1.8,
+    "C09": 1.83,
+    "C10": 1.75,
+    "C11": 1.85
+   }
+  },
+  {
+   "case": "lotion friction 0.20",
+   "locks": true,
+   "min_margin": 1.73,
+   "max_margin": 1.85,
+   "open_without_yield": 7,
+   "meet_design_rule": 7,
+   "per_cap": {
+    "C02": 1.73,
+    "C03": 1.73,
+    "C07": 1.8,
+    "C08": 1.8,
+    "C09": 1.83,
+    "C10": 1.75,
+    "C11": 1.85
+   }
+  },
+  {
+   "case": "opening torque +20 %",
+   "locks": true,
+   "min_margin": 1.44,
+   "max_margin": 1.54,
+   "open_without_yield": 7,
+   "meet_design_rule": 4,
+   "per_cap": {
+    "C02": 1.44,
+    "C03": 1.44,
+    "C07": 1.5,
+    "C08": 1.5,
+    "C09": 1.52,
+    "C10": 1.46,
+    "C11": 1.54
+   }
+  },
+  {
+   "case": "opening torque -20 %",
+   "locks": true,
+   "min_margin": 2.16,
+   "max_margin": 2.31,
+   "open_without_yield": 7,
+   "meet_design_rule": 7,
+   "per_cap": {
+    "C02": 2.16,
+    "C03": 2.17,
+    "C07": 2.25,
+    "C08": 2.25,
+    "C09": 2.28,
+    "C10": 2.19,
+    "C11": 2.31
+   }
+  },
+  {
+   "case": "high torque estimate (per cap)",
+   "locks": true,
+   "min_margin": 1.17,
+   "max_margin": 1.24,
+   "open_without_yield": 7,
+   "meet_design_rule": 0,
+   "per_cap": {
+    "C02": 1.22,
+    "C03": 1.22,
+    "C07": 1.18,
+    "C08": 1.18,
+    "C09": 1.21,
+    "C10": 1.17,
+    "C11": 1.24
+   }
+  },
+  {
+   "case": "PLA strength -20 %",
+   "locks": true,
+   "min_margin": 1.39,
+   "max_margin": 1.48,
+   "open_without_yield": 7,
+   "meet_design_rule": 0,
+   "per_cap": {
+    "C02": 1.39,
+    "C03": 1.39,
+    "C07": 1.44,
+    "C08": 1.44,
+    "C09": 1.46,
+    "C10": 1.4,
+    "C11": 1.48
+   }
+  },
+  {
+   "case": "PLA strength -10 %",
+   "locks": true,
+   "min_margin": 1.56,
+   "max_margin": 1.66,
+   "open_without_yield": 7,
+   "meet_design_rule": 7,
+   "per_cap": {
+    "C02": 1.56,
+    "C03": 1.56,
+    "C07": 1.62,
+    "C08": 1.62,
+    "C09": 1.64,
+    "C10": 1.58,
+    "C11": 1.66
+   }
+  },
+  {
+   "case": "lobe body -0.3 mm (print)",
+   "locks": true,
+   "min_margin": 1.7,
+   "max_margin": 1.79,
+   "open_without_yield": 7,
+   "meet_design_rule": 7,
+   "per_cap": {
+    "C02": 1.7,
+    "C03": 1.7,
+    "C07": 1.76,
+    "C08": 1.76,
+    "C09": 1.78,
+    "C10": 1.7,
+    "C11": 1.79
+   }
+  },
+  {
+   "case": "lobe body +0.3 mm (print)",
+   "locks": true,
+   "min_margin": 1.77,
+   "max_margin": 1.9,
+   "open_without_yield": 7,
+   "meet_design_rule": 7,
+   "per_cap": {
+    "C02": 1.77,
+    "C03": 1.77,
+    "C07": 1.85,
+    "C08": 1.85,
+    "C09": 1.87,
+    "C10": 1.81,
+    "C11": 1.9
+   }
+  },
+  {
+   "case": "law at its worst residual (-5.5 %)",
+   "locks": true,
+   "min_margin": 1.64,
+   "max_margin": 1.74,
+   "open_without_yield": 7,
+   "meet_design_rule": 7,
+   "per_cap": {
+    "C02": 1.64,
+    "C03": 1.64,
+    "C07": 1.7,
+    "C08": 1.7,
+    "C09": 1.73,
+    "C10": 1.66,
+    "C11": 1.74
+   }
+  }
+ ]
+}

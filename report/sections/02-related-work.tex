@@ -1,0 +1,48 @@
+\section{Related work}
+\label{sec:related}
+
+\subsection{State of the art: making closures easier to open}
+\paragraph{Openable packaging.} The packaging side sets limits rather than designs openers. The Arthritis
+Foundation's guide for bottles and bases asks for less than 5.0~lbf of force for multi-finger or palm operation
+\citep[p.~4]{af2024bottles}; we use this 22.2~N as the push limit. Inclusive-design work on packaging notes that
+many people, young and able-bodied ones included, struggle to open it, and argues for changing the closure itself \citep{langley2004inclusive}, and Aptar's guide
+describes a field-work-to-prototype process for dispensers used by people with limited dexterity
+\citep{aptar2024inclusive}. Studies of the user measure wrist loads during jar and bottle opening in older adults
+\citep{carse2009wrist}, success at opening cosmetic packages with age \citep{giordani2019}, and the barriers people
+with upper-limb disabilities meet with beauty products \citep{fullmer2024beauty}. All of these change or rate the
+package; our setting is the opposite one, where the caps are given and the tool adapts to them.
+
+\paragraph{Assistive openers.} The Makers Making Change Bottle Opener \citep{mmc2022bottle} is the closest open
+design: a flat printed part whose C-shaped body closes a toothed jaw when the hand squeezes it, offered in five
+sizes from 30 to 50~mm. Its design rationale sizes it with a rigid-hinge calculation. We rebuilt it in our own
+model (2D FEA of the part with the same 11 caps and limits) and it serves none of our caps: closing its 1~mm
+clearance alone takes about 24~N of squeeze. Rubber-pad grippers, the common commercial aid, need the pinch to
+supply all the friction force and serve none either (\cref{sec:comparison}). Both ask the hand to squeeze and
+turn at once; the cam ring takes the grip force from the turning push, which is what lets it work with lotion.
+What these openers can do that ours cannot is open caps of any size without a design step.
+
+\paragraph{Computationally designed grippers and assistive devices.} \citet{wolniakowski2017gripper} optimize the
+finger geometry and mechanism parameters of a parallel robot gripper for a given object and task with dynamic grasp
+simulation, and \citet{park2023orthosis} personalize the stiffness distribution of a printed hand orthosis for one
+stroke survivor. Like them, we design one device for one person's objects. Unlike them, the objects are a
+discrete list of caps, the grip is a friction lock, and the failure mode is local contact yield of a printed part,
+which our forward model must predict.
+
+\subsection{Related methods}
+\paragraph{Cams that lock by friction.} Spring-loaded climbing cams \citep{jardine1980cams} hold in a crack of any
+width because each cam is a logarithmic spiral: the angle between the cam's radius and the contact normal is the
+same at every width, so the ratio of tangential to normal force is constant and the cam holds when that angle's
+tangent is below the friction coefficient. \citet{bonney1998friend} derive the spiral from this condition. We use
+the same shape around a cap instead of inside a crack, and the same lock rule.
+
+\paragraph{Simulation.} We solve 2D plane-stress contact between a printed lobe and a cap with DOLFINx
+\citep{baratta2023dolfinx}. Earlier in the project we also used the asymptotic numerical method for inverse elastic
+shape design \citep{chen2014anm} to set the rest shape of a liner for a fallback clamp; it is not part of the final
+pipeline.
+
+\paragraph{Surrogates and search.} Our earlier searches used a Gaussian process surrogate \citep{rasmussen2006gpml}
+with an upper-confidence-bound acquisition \citep{srinivas2010gpucb} on the contact FEA, and an LLM that proposed
+and critiqued designs from the FEA results, following work on LLMs in design and manufacturing
+\citep{makatura2023llm} and on LLMs as optimizers \citep{yang2024opro}. Both are kept as baselines
+(\cref{sec:comparison}). The final method replaces the learned surrogate with a physical one, a line-contact law
+fitted to the FEA, which is cheap enough that the search can be exhaustive.
