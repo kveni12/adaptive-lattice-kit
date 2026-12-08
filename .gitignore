@@ -21,3 +21,8 @@ lattice-kit/sim/anm_liner/*.npz
 # Design-tool FEA arrays and caches (regenerate with design_tool/toggle_fea.py and squeeze_opener.py)
 lattice-kit/design_tool/out/toggle/*.npz
 lattice-kit/design_tool/out/squeeze/fea_cache.json
+
+# Third-party sources: kept locally, not redistributed (see related-work/references.bib for each source)
+related-work/papers/
+corpus/
+markdown/0[1-8]_*/
