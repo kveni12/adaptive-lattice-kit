@@ -54,9 +54,10 @@ def save(fig, path):
         txt = t.get_text()
         if not txt:
             continue
-        if name == "gallery" and "caps served" in txt:
-            n = re.search(r"(\d+) caps? served", txt).group(1)
-            t.set_text(n + (" cap" if n == "1" else " caps"))
+        if name == "gallery" and txt.startswith("serves"):
+            t.set_text(txt.split("\n")[0])
+        if name == "representation" and txt.startswith("cap, radius"):
+            t.set_text("cap")
         if name == "sensitivity" and txt in SHORT:
             t.set_text(SHORT[txt])
         t.set_fontsize(max(18, min(22, t.get_fontsize() * s)))
@@ -77,7 +78,7 @@ def save(fig, path):
         if name == "convergence":
             ax.legend(loc="upper left", fontsize=18, labels=["random: min-max", "random: 25-75 %",
                       "random: median, 20 seeds", "sizing rules", "exhaustive search"])
-            ax.set_ylim(0, 12)
+            ax.set_ylim(0, 14.5)
             ax.set_yticks(range(0, 9))
     out = os.path.join(OUT, os.path.basename(path).replace(".pdf", ".png"))
     slidefig.save(fig, out)
