@@ -3,7 +3,7 @@
 
 \paragraph{Setup.} We ran the tool on a planning set of 11 twist caps of serum, dropper, lotion and jar packages
 (C01--C11, 15--35~mm diameter, 10--22~mm tall). The caps are typical sizes, not measured from one person's shelf,
-and their opening torques (0.40--1.16~N\,m) are planning values interpolated by diameter from a closures dataset;
+and their opening torques (0.40--1.16~N\,m) are planning values interpolated by diameter from a closures dataset compiled from supplier capping guides (e.g.\ \citealp{pbc2024torque});
 measured caps would only change the input file, and the search reruns in about a minute. We assumed lotion on the cap ($\mu = 0.15$,
 $\alpha = 7.125^\circ$), a 16~mm plate gap, an 80~mm lever and a 22.2~N push limit.
 
@@ -16,8 +16,8 @@ the new height windows (set A: 15.4~mm in 15.01--16.0~mm). \Cref{fig:constraints
 other four are out: C04 and C05 are pump-lock caps only 10~mm tall, and with lotion they would need 10.1 and 10.6~mm
 of lobe body even with 6 lobes, more than the 9~mm the cap leaves; C01 and C06 would each need a set of their own,
 and three sets are already used. The 3D check of the built parts found no overlap in any of the 12 poses (each set
-at its band ends and on each served cap). Dry ($\mu = 0.5$), the same tool serves all 11 caps with one set of 4 lobes
-of 9~mm.
+at its band ends and on each served cap). Dry ($\mu = 0.5$), an earlier run of the same search served all 11 caps with one set of 4 lobes
+of 8.7~mm on a 37~mm ring.
 
 \begin{figure}[!htb]
   \centering
@@ -60,8 +60,8 @@ after about 1,060.
 \paragraph{Verification of the final design.} We ran the contact FEA on every served cap with the ring's own
 $r_o$, lobe count and load-bearing height and the cap's own design torque (\cref{fig:fea-check}). All 7 lock, with
 $T/N$ of 0.127--0.129 against $\tan\alpha = 0.125$. The lobes first yield at 1.16 to 1.23 times the design torque,
-so at 1.73 to 1.85 times the opening torque, and the law's predictions are within $-0.3$ to $+2.0\,\%$ of the FEA.
-The dry rings also pass: the search's ring at $r_o = 37$ at 1.15--1.38 times and a ring at $r_o = 28$ at
+so at 1.73 to 1.85 times the opening torque, and the law's predictions are within $-2.0$ to $+0.2\,\%$ of the FEA.
+The dry rings also pass: the ring an earlier version of the search returned ($r_o = 37$) at 1.15--1.38 times and a ring at $r_o = 28$ at
 1.25--1.42 times the design torque, all 11 caps locking.
 
 \begin{figure}[!htb]
@@ -84,26 +84,27 @@ The dry rings also pass: the search's ring at $r_o = 37$ at 1.15--1.38 times and
 \paragraph{Sim-to-real sensitivity.} \Cref{fig:sensitivity} gives the margins under the changes of
 \cref{sec:sim2real}. The nominal margin is 1.73--1.85. Every change that keeps the lock still opens all 7 caps
 without yield: $\pm20\,\%$ torque gives 1.44--1.54 and 2.16--2.31, the high torque estimate 1.17--1.24, PLA
-20\,\% weaker 1.39--1.48, a lobe 0.3~mm short 1.70--1.79, and the law at its worst residual 1.64--1.74. Friction
+20\,\% weaker 1.39--1.48, a lobe 0.3~mm short 1.70--1.79, and the law at its worst residual 1.57--1.67. Friction
 is different: at $\mu = 0.13$ and $0.20$ nothing changes, but at $\mu = 0.12$ every lobe slips and no cap opens.
 The design is robust in strength and fragile in friction, so the first measurement to make is the friction of
 lotion on printed PLA.
 
 \paragraph{Rings that grip at lower friction.} Since friction cannot be pinned down without a measurement
 (\cref{sec:sim2real}), we re-ran the search for rings that must grip down to a given friction $\mu_{\min}$,
-designing at $\mu = 1.2\,\mu_{\min}$ (\cref{fig:friction-robust}). Down to 0.125, the search returns our ring
-(7 caps). Down to 0.10, the bottom of the literature range, it serves 5 (C03, C06--C09) with 6 lobes per set on
+designing at $\mu = 1.2\,\mu_{\min}$ (\cref{fig:friction-robust}). Down to 0.125 by the lock rule (about 0.13 by
+the FEA ratio $T/N$ of 0.127--0.129), the search returns our ring (7 caps). Down to 0.10 by the rule, the bottom of the literature range, it serves 5 (C03, C06--C09) with 6 lobes per set on
 a 31.5~mm pivot circle; down to 0.08, only 2. If friction is at least 0.15, a ring designed for it serves 9. The
 0.10 ring uses a spiral angle of $5.7^\circ$, below the $6.4$--$22.6^\circ$ the contact law was fitted on, so we
 checked all 5 of its caps in the contact FEA: all lock, with $T/N$ of 0.103--0.105 (so it grips down to about
 0.105), and first yield comes at 1.10--1.20 times the design torque, at or above the 1.1 margin the law was asked
-for. Choosing between the 7-cap ring and the 5-cap ring is choosing between more caps and certainty that it
+for. Its lobes have only 0.09~mm of spare height, so unlike our ring it would not absorb a 0.3~mm print error. Choosing between the 7-cap ring and the 5-cap ring is choosing between more caps and certainty that it
 grips; a measurement of friction would decide it.
 
 \begin{figure}[!htb]
   \centering
   \includegraphics[width=0.48\linewidth]{figures/friction_robust.pdf}
   \caption{Caps served by the best ring that grips down to a given friction (lock with the 1.2 margin). Grey
-  band: the literature range for lotion on printed PLA. Our ring grips down to 0.125.}
+  band: the range of published boundary-lubricated polymer friction, 0.10--0.22. Friction is the lock-rule value $\tan\alpha$; by the FEA force ratio each ring needs about
+  0.005 more (our ring: 0.125 by the rule, about 0.13 by FEA; the 5-cap ring: 0.10 and about 0.105).}
   \label{fig:friction-robust}
 \end{figure}

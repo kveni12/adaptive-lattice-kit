@@ -112,7 +112,7 @@ load-bearing height), in DOLFINx 0.9 \citep{baratta2023dolfinx} with gmsh meshes
 (penalty parameter $10^5$) with regularized Coulomb friction (regularization $5\times10^{-4}$). A seating moment
 brings the lobe to the cap; the cap torque is then raised in steps. Each run returns whether the lobe locks or
 slips, the ratio $T/N$, and the torque $\tau_y$ at which the von Mises stress first reaches the PLA yield stress of
-40~MPa. One run takes 490--900~s on one core.
+40~MPa. One run takes about 5--15~min on one core (443--898~s for the checks of the final ring).
 
 \paragraph{Verification.} \Cref{tab:verification} lists the checks of the FEA. The mesh changes $\tau_y$ by under
 1\,\%. Tripling the penalty lowered it by 6.8\,\%, which is why we size with a 1.1 contact margin.
@@ -129,7 +129,7 @@ slips, the ratio $T/N$, and the torque $\tau_y$ at which the von Mises stress fi
     mesh size 0.08 / 0.04 / 0.02~mm & $\tau_y$ = 1.573 / 1.563 / 1.576~N\,m & $<1\,\%$ \\
     contact penalty $\times 3$ & $\tau_y$ lower & $-6.8\,\%$ \\
     three lobes meshed instead of one & $\tau_y$ = 1.5731~N\,m, same as one lobe & 0\,\% \\
-    seating moment $\times 2$ & $\tau_y$ & 0.4\,\% \\
+    seating moment $\times 2$ & $\tau_y$ & $-0.4$\,\% \\
     force ratio $T/N$ against $\tan\alpha$ & 0.2438 against 0.2447 & $-0.4\,\%$ \\
     \bottomrule
   \end{tabular}
@@ -150,8 +150,8 @@ proportional to $R_{\mathrm{eff}}$. The force per millimetre of load-bearing hei
 \end{equation}
 with $\alpha$ in degrees and $r_o$ in mm. We fitted $k$ by least squares to all 281 FEA first-yield results on
 record ($\alpha$ 6.4--22.6$^\circ$, $r_o$ 27--38~mm, $R$ 7.5--17.5~mm; the runs of three earlier searches and of
-every FEA check of a designed ring). The rms error is 1.8\,\% (\cref{fig:model-checks}, left); a fit in $R$ alone,
-which our earlier rules used, is off by 8\,\%. Evaluating \cref{eq:law} takes microseconds.
+every FEA check of a designed ring). The rms error is 1.8\,\% (\cref{fig:model-checks}, left); a linear fit in $R$ alone,
+which our earlier rules used, is off by 8.2\,\% rms on the 227 runs at the lotion angle, against 1.9\,\% for the law. Evaluating \cref{eq:law} takes microseconds.
 
 \begin{figure}[!htb]
   \centering
@@ -244,14 +244,14 @@ bound it with a sensitivity study on the FEA results of the ring we found. The m
 torque; it must stay above 1 for the cap to open without yielding the lobe, and the design asks for 1.5 plus the
 1.1 contact margin. We scaled $\tau_y$ or $\tau_i$ by each uncertain input and re-checked the lock rule. What the study covers:
 \begin{enumerate}[leftmargin=*,nosep]
-  \item \emph{Friction.} Our $\mu = 0.15$ with lotion is a proxy from published tests of PLA on steel and polymer
-        pairs (range 0.10--0.22); no lotion-on-PLA value was found. Below $\mu = \tan\alpha = 0.125$ the lobes
-        slip, whatever their strength.
+  \item \emph{Friction.} Our $\mu = 0.15$ with lotion is a proxy from published tests of printed PLA on steel, dry and oiled \citep{stoimenov2024pla}, and of
+        polymer pairs, dry and lubricated \citep{ptak2023polymer} (range 0.10--0.22); no lotion-on-PLA value was found. Below $\mu = \tan\alpha = 0.125$ (lock rule; about 0.13 by
+        the FEA force ratio of \cref{sec:results}) the lobes slip, whatever their strength.
   \item \emph{Opening torque.} The caps' torques are planning values interpolated by diameter from a closures
-        dataset, with a high estimate about 1.5 times the mid one. We tried $\pm20\,\%$ and the high estimate.
+        dataset we compiled from eight supplier capping guides (one is \citealp{pbc2024torque}; all are listed with links in the dataset), with a high estimate about 1.5 times the mid one. We tried $\pm20\,\%$ and the high estimate.
   \item \emph{Material.} Printed PLA's yield stress varies with print settings; we tried $-10$ and $-20\,\%$.
   \item \emph{Print error.} $\pm0.3$~mm on the lobe body height (the load-bearing height changes by the same).
-  \item \emph{Model error.} The law at its worst residual on the lotion runs ($-5.5\,\%$).
+  \item \emph{Model error.} The law at its worst residual on the runs at the ring's angle ($-9.3\,\%$).
 \end{enumerate}
 What the model leaves out:
 \begin{enumerate}[leftmargin=*,nosep]
@@ -266,14 +266,14 @@ What the model leaves out:
 sits between them; no model we know predicts it for an unknown lotion on printed PLA without a measurement to
 calibrate it. What a simulation can settle is which regime the lock is in, and so which data apply. The lock is
 static, so there is no sliding to drag lotion into the contact; the only film is the lotion that the lobe's
-normal force squeezes out. We modelled the PLA lobe on a polypropylene cap as a Hertz line contact
+normal force squeezes out. We modelled the PLA lobe on a polypropylene cap as a Hertz line contact \citep{hamrock1991lubrication}
 ($E^* = 1.17$~GPa; half-width 0.11--0.44~mm, peak pressure 8--31~MPa at 2--15~N/mm), the squeeze film by the
-Reynolds equation on the flattened strip, $t = (4\eta b^3/w)(h^{-2} - h_0^{-2})$, and the film a lobe drags in
-while it slides into place by the isoviscous-elastic line-contact formula. Over 432 combinations of load,
+Reynolds equation on the flattened strip, $t = (4\eta b^3/w)(h^{-2} - h_0^{-2})$ \citep[ch.~13]{hamrock1991lubrication}, and the film a lobe drags in
+while it slides into place by an isoviscous-elastic (soft-EHL) film estimate of the form collected by \citet[chs.~21 and 23]{hamrock1991lubrication}, whose constant we take as uncertain by $\pm50\,\%$. Over 432 combinations of load,
 contact radius, lotion viscosity (0.05--20~Pa\,s), engagement speed (1--20~mm/s) and composite roughness
 (1--10~\textmu m), the squeeze film is thinner than the roughness ($\lambda = h/\sigma < 1$) within 0.46~s in
-every case, and after 1~s $\lambda \le 0.68$. The lock is therefore held by boundary friction between touching
+every case, and after 1~s $\lambda \le 0.68$. The film dragged in while the lobe slides into place is thicker than the roughness in 37 of the 432 cases ($\lambda$ up to 4.4), but once the lobe stops that film is squeezed out the same way. The lock is therefore held by boundary friction between touching
 asperities coated with the lotion's adsorbed oils and fatty compounds; the lotion's viscosity does not help. This
-is the regime of the boundary-lubricated polymer data behind our range of 0.10--0.22, so the simulation supports
+is the regime of the boundary-lubricated polymer data behind our range of 0.10--0.22 \citep{stoimenov2024pla,ptak2023polymer}, so the simulation supports
 that range but cannot narrow it. We therefore also designed rings that do not depend on where in the range the
 real value lies (\cref{sec:results}).

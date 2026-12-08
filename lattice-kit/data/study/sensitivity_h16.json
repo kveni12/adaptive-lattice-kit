@@ -190,20 +190,20 @@
    }
   },
   {
-   "case": "law at its worst residual (-5.5 %)",
+   "case": "law at its worst residual (-9.3 %)",
    "locks": true,
-   "min_margin": 1.64,
-   "max_margin": 1.74,
+   "min_margin": 1.57,
+   "max_margin": 1.67,
    "open_without_yield": 7,
    "meet_design_rule": 7,
    "per_cap": {
-    "C02": 1.64,
-    "C03": 1.64,
-    "C07": 1.7,
-    "C08": 1.7,
-    "C09": 1.73,
-    "C10": 1.66,
-    "C11": 1.74
+    "C02": 1.57,
+    "C03": 1.57,
+    "C07": 1.63,
+    "C08": 1.63,
+    "C09": 1.66,
+    "C10": 1.59,
+    "C11": 1.67
    }
   }
  ]

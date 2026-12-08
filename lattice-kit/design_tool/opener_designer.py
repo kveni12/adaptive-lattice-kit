@@ -108,6 +108,8 @@ def contact_data():
             if r["outcome"] == "lock" and r["f"]:
                 pts.append((float(r["alpha"]), float(r["R"]), float(r["ro"]), float(r["f"])))
     for fn in sorted(glob.glob(os.path.join(HERE, "out", "*", "fea_check.json"))):   # checks of designer rings
+        if os.path.basename(os.path.dirname(fn)).startswith("robust_mu_"):
+            continue   # held-out checks of the friction-robust rings, made after the law was fixed
         for c in json.load(open(fn))["cases"]:
             if c.get("outcome") != "lock" or not c.get("torque_at_first_yield_Nm"):
                 continue

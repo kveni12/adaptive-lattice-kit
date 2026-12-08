@@ -240,7 +240,8 @@ def fig_convergence():
     ax.fill_between(b, r["min"], r["max"], color=GREY, alpha=0.12, lw=0, step="post", label="random: min to max")
     ax.fill_between(b, r["p25"], r["p75"], color=GREY, alpha=0.3, lw=0, step="post", label="random: 25th-75th pct.")
     ax.step(b, r["median"], where="post", color=GREY, lw=1.6, label=f"random sampling, median of {r['seeds']} seeds")
-    ax.axhline(3, color=GREY, ls=":", lw=1.2, label="sizing rules (greedy)")
+    rules = next(x for x in ab if x["variant"].startswith("sizing rules"))
+    ax.axhline(len(rules["served"]), color=GREY, ls=":", lw=1.2, label="sizing rules (greedy)")
     ax.plot([full["candidates"]], [full["served_full_law"]], "o", color=BLUE, ms=6,
             label=f"exhaustive search ({full['candidates']} candidates)")
     ax.axhline(full["served_full_law"], color=BLUE, lw=0.8, ls="--")
@@ -255,17 +256,30 @@ def fig_convergence():
 
 
 # ----------------------------------------------------------------------------------------- 7 comparison
+def comparison_values():
+    """Caps served with lotion and FEA runs spent, read from the result files (derived_numbers.py writes
+    derived_numbers.json; the FEA run counts are the rows of the search logs)."""
+    import csv
+    c = json.load(open(os.path.join(STUDY, "derived_numbers.json")))["comparison"]
+    tw = os.path.join(os.path.dirname(STUDY), "..", "sim", "twist_grip")
+    runs = {k: sum(1 for _ in csv.DictReader(open(os.path.join(tw, f))))
+            for k, f in (("BO on FEA", "cam_bo_lotion_evals.csv"), ("LLM on FEA", "cam_llm_lotion_evals.csv"),
+                         ("GP screen", "cam_lotion_sets_evals.csv"))}
+    return c, runs
+
+
 def fig_comparison():
     rnd = json.load(open(os.path.join(STUDY, "random_baseline.json")))
+    c, runs = comparison_values()
     rows = [  # (label, caps served with lotion, FEA runs spent searching, kind)
-        ("MMC Bottle\nOpener\n(published)", 0, 0, "sota"),
-        ("rubber-pad\ngripper", 0, 0, "base"),
-        ("sizing rules", 3, 0, "base"),
+        ("MMC Bottle\nOpener\n(published)", c["MMC opener"], 0, "sota"),
+        ("rubber-pad\ngripper", c["rubber pad"], 0, "base"),
+        ("sizing rules", c["sizing rules"], 0, "base"),
         (f"random\nsampling\n({rnd["budget"]})", float(np.median(rnd["final"])), 0, "base"),
-        ("BO\non FEA\n(buildable)", 4, 141, "base"),
-        ("LLM loop\non FEA\n(buildable)", 4, 70, "base"),
-        ("GP screen\n+ FEA\n(S6 ring)", 7, 32, "ours2"),
-        ("exhaustive\nsearch on\ncontact law", 7, 0, "ours"),
+        ("BO\non FEA\n(buildable)", c["BO on FEA"], runs["BO on FEA"], "base"),
+        ("LLM loop\non FEA\n(buildable)", c["LLM on FEA"], runs["LLM on FEA"], "base"),
+        ("GP screen\n+ FEA\n(S6 ring)", c["GP screen"], runs["GP screen"], "ours2"),
+        ("exhaustive\nsearch on\ncontact law", c["ours: exhaustive"], 0, "ours"),
     ]
     col = dict(sota=BLACK, base=GREY, ours=BLUE, ours2=LIGHT)
     fig, ax = figure((6.5, 3.0))
@@ -309,8 +323,16 @@ SHORT = {  # sensitivity rows, shortened so they print at 8 pt
     "opening torque -20 %": "torque \u221220 %", "high torque estimate (per cap)": "high torque",
     "PLA strength -20 %": "PLA \u221220 %", "PLA strength -10 %": "PLA \u221210 %",
     "lobe body -0.3 mm (print)": "body \u22120.3 mm", "lobe body +0.3 mm (print)": "body +0.3 mm",
-    "law at its worst residual (-5.5 %)": "law \u22125.5 %",
 }
+
+
+def _law_label(case):
+    """'law at its worst residual (-9.3 %)' -> 'law -9.3 %' (the value comes from study_search.py)."""
+    return "law " + case.split("(")[1].rstrip(")").replace("-", "\u2212")
+
+
+def short(case):
+    return _law_label(case) if case.startswith("law at its worst residual") else SHORT.get(case, case)
 
 def fig_sensitivity():
     s = json.load(open(os.path.join(STUDY, "sensitivity_h16.json")))["rows"]
@@ -324,7 +346,7 @@ def fig_sensitivity():
             ax.text(0.05, yy, "slips: no grip", va="center", fontsize=8, color=BLACK)
     ax.axvline(1.0, color=BLACK, ls="--", lw=0.8)
     ax.axvline(1.5, color=BLACK, ls=":", lw=0.8)
-    ax.set_yticks(y, [SHORT.get(r["case"], r["case"]) for r in s], fontsize=8)
+    ax.set_yticks(y, [short(r["case"]) for r in s], fontsize=8)
     ax.set_xlabel("first-yield torque / opening torque")
     ax.set_xlim(0, 2.55)
     ax.set_xticks([0, 0.5, 1, 1.5, 2, 2.5])

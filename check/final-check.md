@@ -212,3 +212,22 @@ the report and slides.
 ## Not checked
 The slides were drawn from the .pptx shapes, not by PowerPoint (scripted export fails here). Open the deck once in
 PowerPoint before the talk to confirm text wrapping on slides 10 and 17.
+
+## Fourth check (Dec 8): sources downloaded, citations and results audited
+
+Loop: update -> rerun final-project-check -> fix -> rebuild, until clean. Final pass: deck 0 FAIL 0 WARN (notes 9:30), report 0 FAIL 0 WARN (18 pages, abstract 142 words), 21 of 21 cited works local and matching their PDFs, 0 overfull or undefined.
+
+**Sources.** Four sources the text relied on were not downloaded or cited; now both: Stoimenov et al. 2024 and Ptak et al. 2023 (the 0.10-0.22 friction range), Hamrock 1991 NASA RP-1255 (Hertz, squeeze film ch. 13, film formulas chs. 21/23), Plastic Bottle Corp. torque guide (closures dataset). New related-work paragraph ties them to the design; deck has a third References slide.
+
+**Citation audit** (every attributed claim opened in its PDF): no fabricated source. Fixed: AF 5 lbf is for linear force, page 7 not 4; Giordani "gave up" (pp. 68-69); Fullmer "a challenge", not "main barrier"; Park evaluated with ten survivors, not one; Jardine gives the constant angle, Bonney the log spiral; Hamrock line-contact wording; Fig. friction-robust caption; PBC undated; bib notes for preprint/arXiv copies; Park volume and article number.
+
+**Results audit** (every number traced to a data file and the script that writes it): no fabricated result. Fixed:
+- worst-residual case was typed in as -5.5 %; now computed in study_search.py (-9.3 %, margin 1.57-1.67);
+- law vs FEA was quoted from the old law; now computed by design_tool/derived_numbers.py (-2.0 to +0.2 %);
+- contact law silently grew to 286 runs when the held-out 0.10 ring was checked; held-out rings now excluded (281);
+- comparison and convergence figures had typed-in bar values; now read from ablations.json, search_compare.json (written by cam_search_compare.py) and derived_numbers.json;
+- design.json candidate count 6,509 was stale; search rerun gives 6,397;
+- FEA run time, R-only fit (8.2 %), MMC 23 N and 140-630 N, seating -0.4 %, dry-ring wording, 0.10 ring's 0.09 mm spare, sliding film 37 of 432 cases: now stated as the files give them;
+- facts.md claimed an FEA result for the dry rules ring that no file holds; removed.
+
+Not rerun: FEA (stored outputs exist for every FEA claim), the random baseline (checked from its JSON and code).

@@ -88,3 +88,10 @@ print(out)
 for name, seq in (("BO", bo), ("LLM", llm), ("hybrid", hy)):
     print(f"{name}: {len(seq)} designs; best ignoring plate rule {max(f for _, f, _ in seq)}, "
           f"best one plate {max(p for _, _, p in seq)}")
+# counts the report and the comparison figures read (data/study/search_compare.json)
+import json  # noqa: E402
+summary = {name: dict(designs=len(seq), best_as_run=max(f for _, f, _ in seq),
+                      best_buildable=max(p for _, _, p in seq))
+           for name, seq in (("BO", bo), ("LLM", llm), ("hybrid", hy))}
+json.dump(summary, open(os.path.join(bl.ROOT, "data", "study", "search_compare.json"), "w"), indent=1)
+print(summary)

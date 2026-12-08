@@ -176,12 +176,13 @@
   "C06": "in no lobe set (needs 10.6 mm of lobe even with 6 lobes on a 15 mm tall cap)"
  },
  "search": {
-  "candidates": 6509,
+  "candidates": 6397,
   "score": {
    "served": 7,
    "sets": 3,
    "spare_mm": 1.0
-  }
+  },
+  "note": "candidate count re-run Dec 8 with study_search.profile() + design_search (6,397, as in ablations.json); 6,509 was left from an earlier run"
  },
  "cad_files": {
   "top": [

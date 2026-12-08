@@ -15,7 +15,7 @@ text:
 - Lotion on the cap: less friction
 - Openers today: squeeze and turn at once
 notes:
-(Krishna) Small twist caps on serums, lotions and jars are hard to open with weak or painful hands. In Giordani's 2019 study, 6 of 14 older women could not open the hardest package within 60 seconds (giordani2019 p. 68). Lotion on the cap lowers friction. Today's aids are rubber pads or fixed jaws: the hand has to squeeze and turn at the same time, and a jaw fits one size. On the right are the 11 caps we design for, to scale: 15 to 35 mm, opening torque 0.4 to 1.2 N m. They are a planning set of typical sizes with torques interpolated from a closures dataset, not one person's measured shelf. Our opener is a ring of lobes: you push a lever, the lobes wedge onto the cap, and the push itself makes the grip.
+(Krishna) Small twist caps on serums, lotions and jars are hard to open with weak or painful hands. In Giordani's 2019 study, 6 of 14 older women gave up on the hardest package (giordani2019 pp. 68-69). Lotion on the cap lowers friction. Today's aids are rubber pads or fixed jaws: the hand has to squeeze and turn at the same time, and a jaw fits one size. On the right are the 11 caps we design for, to scale: 15 to 35 mm, opening torque 0.4 to 1.2 N m. They are a planning set of typical sizes with torques interpolated from a closures dataset, not one person's measured shelf. Our opener is a ring of lobes: you push a lever, the lobes wedge onto the cap, and the push itself makes the grip.
 
 ## Problem statement: input and output
 items: problem, input-output
@@ -28,7 +28,7 @@ flow:
 - out: Ring: radius, lobe sets
 - out: STEP parts, FEA check
 notes:
-(Krishna) Given a person's caps - diameter, height and opening torque - the friction between lobe and cap, and a push limit of 22.2 N at an 80 mm lever (Arthritis Foundation guide, under 5 lbf, af2024bottles p. 4), find the ring that serves the most caps. Served means the lobes lock, they do not yield at 1.5 times the opening torque, the parts fit on one plate pair and the lobes fit under the cap. Output: the ring radius, lobe sets with counts and heights, printable STEP parts and an FEA check of every served cap. Our test case: 11 caps, 15 to 35 mm, with lotion, friction 0.15.
+(Krishna) Given a person's caps - diameter, height and opening torque - the friction between lobe and cap, and a push limit of 22.2 N at an 80 mm lever (Arthritis Foundation guide, under 5 lbf, af2024bottles p. 7), find the ring that serves the most caps. Served means the lobes lock, they do not yield at 1.5 times the opening torque, the parts fit on one plate pair and the lobes fit under the cap. Output: the ring radius, lobe sets with counts and heights, printable STEP parts and an FEA check of every served cap. Our test case: 11 caps, 15 to 35 mm, with lotion, friction 0.15.
 
 ## State of the art: no opener grips by itself
 items: sota
@@ -40,7 +40,7 @@ table:
 | Park, Front. Bioeng. 2023 | Orthosis | Not a cap tool |
 | Bonney, SIAM Rev. 1998 | Cam spiral | Gives lock rule |
 notes:
-(Krishna) The closest open design is the Makers Making Change Bottle Opener (mmc2022bottle): a printed C-shaped jaw you squeeze, five sizes. No published opener reports caps served, so we scored it in our model: closing its 1 mm clearance alone takes about 24 N of squeeze, so it serves none of our 11 caps. Wolniakowski et al. 2017 optimize robot gripper fingers for an object with dynamic grasp simulation; Park and Park 2023 personalize a printed hand orthosis for one stroke survivor. Like them we design for one person's objects, but our objects are a list of caps and the failure is contact yield of a printed lobe. The lobe shape comes from climbing cams (Jardine 1980 patent; Bonney et al. 1998 derive the log spiral): it locks when tan alpha is below the friction coefficient.
+(Krishna) The closest open design is the Makers Making Change Bottle Opener (mmc2022bottle): a printed C-shaped jaw you squeeze, five sizes. No published opener reports caps served, so we scored it in our model: closing its 1 mm clearance alone takes about 23 N of squeeze, so it serves none of our 11 caps. Wolniakowski et al. 2017 optimize robot gripper fingers for an object with dynamic grasp simulation; Park and Park 2023 personalize a printed hand orthosis to each user, tested with ten stroke survivors. Like them we design for one person's objects, but our objects are a list of caps and the failure is contact yield of a printed lobe. The lobe shape comes from climbing cams (Jardine 1980 patent: constant contact angle; Bonney et al. 1998 derive the log spiral): it locks when tan alpha is below the friction coefficient.
 
 ## Design representation: a ring of lobe sets
 items: representation
@@ -71,7 +71,7 @@ flow:
 - out: Lobe height needed
 figure: figures/model_checks.png
 notes:
-(Krishna) The forward model is 2D plane-stress contact FEA in DOLFINx: a PLA lobe pinned at its pivot, a rigid cap, penalty contact with Coulomb friction. It gives lock or slip and the torque at first yield (40 MPa). Verified: mesh refinement within 1 %, three lobes meshed equal one lobe, T/N matches tan alpha to 0.4 %. One run takes 8 to 15 minutes, too slow to search. So we fit a line-contact law: force per mm at first yield = k times the effective radius of cap and lobe. Left: 281 FEA runs, 1.8 % rms error. Right: every lock test falls on the right side of tan alpha = mu.
+(Krishna) The forward model is 2D plane-stress contact FEA in DOLFINx: a PLA lobe pinned at its pivot, a rigid cap, penalty contact with Coulomb friction. It gives lock or slip and the torque at first yield (40 MPa). Verified: mesh refinement within 1 %, three lobes meshed equal one lobe, T/N matches tan alpha to 0.4 %. One run takes 5 to 15 minutes, too slow to search. So we fit a line-contact law: force per mm at first yield = k times the effective radius of cap and lobe. Left: 281 FEA runs, 1.8 % rms error. Right: every lock test falls on the right side of tan alpha = mu.
 
 ## Performance objectives: caps served
 items: objectives
@@ -137,11 +137,11 @@ seconds: 40
 figure: figures/ring_search_lotion_h16_B_28_iso.png
 text:
 - 7 of 11 caps with lotion
-- Needs friction ≥ 0.125
+- Needs friction ≥ 0.13
 - Next: measure lotion friction
 - Next: print, torque-test
 notes:
-(Kathleen) From a person's caps the tool designs a printable ring in about a minute; with lotion it serves 7 of 11 caps, against 3 for the rules and 5 for random search, and the FEA confirms all 7. Limits: nothing printed yet; friction 0.15 is an estimate and below 0.125 the lobes slip; C04 and C05 need another opener type. Next: measure lotion friction on printed PLA, print the ring and test C02, C03 and C07 to C11 with a torque gauge, and add a TPU face as a design variable.
+(Kathleen) From a person's caps the tool designs a printable ring in about a minute; with lotion it serves 7 of 11 caps, against 3 for the rules and 5 for random search, and the FEA confirms all 7. Limits: nothing printed yet; friction 0.15 is an estimate, below about 0.13 the lobes slip; C04 and C05 need another opener type. Next: measure lotion friction on printed PLA, print the ring and test C02, C03 and C07 to C11 with a torque gauge, and add a TPU face as a design variable.
 
 # Backup
 
@@ -163,17 +163,17 @@ text:
 - Law within 2 %
 - Mesh: under 1 % change
 notes:
-Every served cap re-run in the contact FEA with the ring's own geometry: all lock, first yield 1.16 to 1.23 times the design torque, the contact law within -0.3 to +2.0 %. Model checks: penalty x3 gives -6.8 % (why we size with a 1.1 margin); T/N 0.2438 against tan alpha 0.2447. Mesh 0.08 / 0.04 / 0.02 mm gave 1.573 / 1.563 / 1.576 N m; three lobes meshed equal one lobe (1.5731). From the FEA verification runs (DESIGN_HISTORY rows 6, 13, 14).
+Every served cap re-run in the contact FEA with the ring's own geometry: all lock, first yield 1.16 to 1.23 times the design torque, the contact law within -2.0 to +0.2 %. Model checks: penalty x3 gives -6.8 % (why we size with a 1.1 margin); T/N 0.2438 against tan alpha 0.2447. Mesh 0.08 / 0.04 / 0.02 mm gave 1.573 / 1.563 / 1.576 N m; three lobes meshed equal one lobe (1.5731). From the FEA verification runs (DESIGN_HISTORY rows 6, 13, 14).
 
 ## Friction: what a simulation can tell us
 figure: figures/friction_robust.png
 text:
-- Lock is static: no film forms
+- Lock is static: no film
 - Squeeze film < roughness in 0.5 s
-- So: boundary friction, 0.10 to 0.22
+- Boundary: 0.10 to 0.22 [Stoimenov; Ptak]
 - Grip down to 0.105: 5 caps
 notes:
-A friction coefficient cannot be predicted for an unknown lotion on printed PLA without a measurement. What we can simulate is the regime. The lock is static, so no lotion is dragged into the contact. A Reynolds squeeze-film model of the Hertz contact, over 432 combinations of load, viscosity, speed and roughness, thins the film below the surface roughness within 0.46 s every time. So the grip is boundary friction, the regime of the published polymer data behind our 0.10 to 0.22 range. Instead of betting on one value, we re-ran the search for rings that must grip down to a given friction: down to 0.10, the bottom of the range, it serves 5 caps, and the FEA confirms all 5 lock (force ratio 0.103 to 0.105, so it grips down to about 0.105) without yield; our ring, down to 0.125, serves 7.
+A friction coefficient cannot be predicted for an unknown lotion on printed PLA without a measurement. What we can simulate is the regime. The lock is static, so no lotion is dragged into the contact. A Reynolds squeeze-film model of the Hertz contact, with the formulas from Hamrock's NASA lubrication text (1991), over 432 combinations of load, viscosity, speed and roughness, thins the film below the surface roughness within 0.46 s every time. So the grip is boundary friction, the regime of the published data behind our 0.10 to 0.22 range: printed PLA on steel, dry and oiled (Stoimenov et al. 2024), and polymer pairs, dry and lubricated (Ptak et al. 2023). Instead of betting on one value, we re-ran the search for rings that must grip down to a given friction: down to 0.10, the bottom of the range, it serves 5 caps, and the FEA confirms all 5 lock (force ratio 0.103 to 0.105, so it grips down to about 0.105) without yield; our ring grips down to 0.125 by the rule, about 0.13 by the same FEA measure, and serves 7.
 
 ## Limitations
 text:
@@ -182,7 +182,7 @@ text:
 - Caps: a planning set, not one shelf
 - C04, C05: pump locks, need another tool
 notes:
-Every number in the talk comes from the model and the FEA. Below friction 0.125 the lobes slip, so the measurement of lotion on printed PLA decides whether the ring works. The 11 caps are typical sizes with interpolated torques. The two pump locks leave 9 mm under the cap, less than even 6 lobes need.
+Every number in the talk comes from the model and the FEA. Below friction of about 0.13 (0.125 by the lock rule) the lobes slip, so the measurement of lotion on printed PLA decides whether the ring works. The 11 caps are typical sizes with interpolated torques. The two pump locks leave 9 mm under the cap, less than even 6 lobes need.
 
 ## AI tools: what they did, how we checked
 text:
@@ -193,19 +193,28 @@ text:
 notes:
 We used Claude Code to help write and debug the search, the FEA scripts, the CAD and the figures. An LLM that proposed designs from FEA results is one of our baselines, not our method. We checked the code with the FEA on every served cap, with mesh refinement, with a stiffer contact penalty, and by comparing the tangential-to-normal force ratio with tan alpha.
 
-## References (1 of 2)
+## References (1 of 3)
 text:
 - Giordani, MSc thesis, 2019
 - Arthritis Foundation, guide, 2024
 - Makers Making Change, 2022
 - Wolniakowski et al., JIRS 2017
 notes:
-The works the talk cites; the full list of 17 is in the report.
+The works the talk cites; the full list of 21 is in the report.
 
-## References (2 of 2)
+## References (2 of 3)
 text:
 - Park and Park, Front. Bioeng. 2023
 - Jardine, US Patent 4,184,657, 1980
 - Bonney et al., SIAM Rev. 1998
+- Plastic Bottle Corp., torque guide, n.d.
 notes:
-The works the talk cites; the full list of 17 is in the report.
+The works the talk cites; the full list of 21 is in the report.
+
+## References (3 of 3)
+text:
+- Stoimenov et al., Tribol. Ind. 2024
+- Ptak et al., Aviation 2023
+- Hamrock, NASA RP-1255, 1991
+notes:
+The friction and lubrication sources behind the friction range and the regime simulation; all downloaded in related-work/papers.

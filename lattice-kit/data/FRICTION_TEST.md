@@ -10,7 +10,8 @@ Neither value has been measured. This test measures μ for PLA and TPU 95A again
 ## Quick version: phone tilt test (10 minutes)
 
 If you have no force gauge, this answers the one question that decides the lotion ring: is lotion friction between
-printed PLA and the cap plastic at least **0.125**? It measures static friction, which is what the lock needs.
+printed PLA and the cap plastic at least **0.13**? (The lock rule says 0.125; the contact FEA of the
+built ring needs a force ratio of 0.127–0.129, so 0.13 is the safe cutoff.) It measures static friction, which is what the lock needs.
 
 **You need:** the PLA sled (`design_tool/out/friction_pad.stl`) or any small flat PLA print, a flat piece of the
 caps' plastic (the flat top of a cap, or a polypropylene lid; most caps are PP), a stiff board or book to tilt,
@@ -30,8 +31,8 @@ a phone with a level or inclinometer app, and the lotion.
 
 | slides at | μ | what it means for the lotion ring |
 |---|---|---|
-| below 7.1° | < 0.125 | the lobes would slip: the ring does not work with lotion |
-| 7.1° to 8.5° | 0.125–0.15 | it locks, with less margin than designed; rerun the designer with the measured μ |
+| below 7.4° | < 0.13 | the lobes would slip: the ring does not work with lotion |
+| 7.4° to 8.5° | 0.13–0.15 | it locks, with less margin than designed; rerun the designer with the measured μ |
 | above 8.5° | ≥ 0.15 | the design assumption holds |
 
 Use the **smallest** of the 5 angles, not the mean: the ring has to lock on the slipperiest try. The tilt test

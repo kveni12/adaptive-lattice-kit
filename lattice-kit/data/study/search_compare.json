@@ -1,0 +1,17 @@
+{
+ "BO": {
+  "designs": 27,
+  "best_as_run": 6,
+  "best_buildable": 4
+ },
+ "LLM": {
+  "designs": 13,
+  "best_as_run": 7,
+  "best_buildable": 4
+ },
+ "hybrid": {
+  "designs": 6,
+  "best_as_run": 8,
+  "best_buildable": 7
+ }
+}

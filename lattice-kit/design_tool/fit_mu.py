@@ -18,14 +18,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 SHEET = os.path.join(ROOT, "data", "tests", "t8_friction.csv")
 TILT = os.path.join(ROOT, "data", "tests", "t8b_tilt.csv")
-LOCK_MIN, DESIGN_MU = 0.125, 0.15   # lotion ring: tan(alpha) = 0.125 locks at all; 0.15 is the design value
+LOCK_MIN, DESIGN_MU = 0.13, 0.15   # lotion ring: lock rule 0.125, FEA force ratio 0.127-0.129 -> 0.13; 0.15 design value
 
 
 def verdict(mu):
     if mu < LOCK_MIN:
-        return "below 0.125: the lotion ring's lobes would slip"
+        return "below 0.13: the lotion ring's lobes would slip"
     if mu < DESIGN_MU:
-        return "0.125-0.15: locks with less margin than designed; rerun the designer"
+        return "0.13-0.15: locks with less margin than designed; rerun the designer"
     return "at least 0.15: the lotion design assumption holds"
 
 

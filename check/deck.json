@@ -51,7 +51,7 @@
     }
    ],
    "videos": 0,
-   "notes_words": 137,
+   "notes_words": 134,
    "items": [
     "motivation"
    ],
@@ -97,7 +97,7 @@
    "min_pt": 24.0,
    "pictures": [],
    "videos": 0,
-   "notes_words": 136,
+   "notes_words": 143,
    "items": [
     "sota"
    ],
@@ -417,7 +417,7 @@
    "n": 17,
    "title": "Friction: what a simulation can tell us",
    "backup": true,
-   "words": 28,
+   "words": 27,
    "lines": 4,
    "min_pt": 28.0,
    "pictures": [
@@ -433,7 +433,7 @@
     }
    ],
    "videos": 0,
-   "notes_words": 143,
+   "notes_words": 184,
    "items": [],
    "pseudocode": false,
    "table_words": 0,
@@ -448,7 +448,7 @@
    "min_pt": 28.0,
    "pictures": [],
    "videos": 0,
-   "notes_words": 56,
+   "notes_words": 63,
    "items": [],
    "pseudocode": false,
    "table_words": 0,
@@ -471,7 +471,7 @@
   },
   {
    "n": 20,
-   "title": "References (1 of 2)",
+   "title": "References (1 of 3)",
    "backup": true,
    "words": 17,
    "lines": 4,
@@ -486,14 +486,29 @@
   },
   {
    "n": 21,
-   "title": "References (2 of 2)",
+   "title": "References (2 of 3)",
    "backup": true,
-   "words": 19,
-   "lines": 3,
+   "words": 26,
+   "lines": 4,
    "min_pt": 28.0,
    "pictures": [],
    "videos": 0,
    "notes_words": 14,
+   "items": [],
+   "pseudocode": false,
+   "table_words": 0,
+   "years": 3
+  },
+  {
+   "n": 22,
+   "title": "References (3 of 3)",
+   "backup": true,
+   "words": 16,
+   "lines": 3,
+   "min_pt": 28.0,
+   "pictures": [],
+   "videos": 0,
+   "notes_words": 17,
    "items": [],
    "pseudocode": false,
    "table_words": 0,
@@ -543,9 +558,9 @@
   ]
  },
  "problems": [],
- "notes_seconds": 568,
+ "notes_seconds": 570,
  "main_slides": 13,
- "backup_slides": 8,
+ "backup_slides": 9,
  "pseudocode_slides": [
   9
  ]

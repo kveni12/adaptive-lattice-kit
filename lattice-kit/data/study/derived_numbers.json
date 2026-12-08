@@ -1,0 +1,85 @@
+{
+ "law_vs_fea": {
+  "n_fit": 281,
+  "min_pct": -2.03,
+  "max_pct": 0.15,
+  "cases": [
+   {
+    "id": "C02",
+    "T_fea": 0.8313,
+    "T_law": 0.8145,
+    "law_over_fea_pct": -2.03
+   },
+   {
+    "id": "C03",
+    "T_fea": 0.9874,
+    "T_law": 0.9709,
+    "law_over_fea_pct": -1.67
+   },
+   {
+    "id": "C07",
+    "T_fea": 1.6759,
+    "T_law": 1.6717,
+    "law_over_fea_pct": -0.25
+   },
+   {
+    "id": "C08",
+    "T_fea": 1.6759,
+    "T_law": 1.6717,
+    "law_over_fea_pct": -0.25
+   },
+   {
+    "id": "C09",
+    "T_fea": 1.8455,
+    "T_law": 1.8393,
+    "law_over_fea_pct": -0.33
+   },
+   {
+    "id": "C10",
+    "T_fea": 1.9109,
+    "T_law": 1.9139,
+    "law_over_fea_pct": 0.15
+   },
+   {
+    "id": "C11",
+    "T_fea": 2.1409,
+    "T_law": 2.134,
+    "law_over_fea_pct": -0.32
+   }
+  ]
+ },
+ "r_only_fit": {
+  "angle_group": 7.0,
+  "n": 227,
+  "r_only_rms_pct": 8.2,
+  "law_rms_pct_same_runs": 1.9
+ },
+ "fea_runtime": {
+  "lotion_check_s": [
+   443,
+   898
+  ],
+  "all_stored_s": [
+   149,
+   2906
+  ],
+  "n_all": 376
+ },
+ "mmc_squeeze": {
+  "close_1mm_N": 23.2,
+  "squeeze_on_caps_N": [
+   144,
+   634
+  ],
+  "served_lotion": 0
+ },
+ "comparison": {
+  "MMC opener": 0,
+  "rubber pad": 0,
+  "sizing rules": 3,
+  "BO on FEA": 4,
+  "LLM on FEA": 4,
+  "GP screen": 7,
+  "ours: exhaustive": 7
+ }
+}

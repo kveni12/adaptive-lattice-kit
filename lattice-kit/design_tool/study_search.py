@@ -242,7 +242,11 @@ def run_sensitivity(design_dir=os.path.join(HERE, "out", "search_lotion_h16")):
              ("high torque estimate (per cap)", dict(t="high")),
              ("PLA strength -20 %", dict(s=0.8)), ("PLA strength -10 %", dict(s=0.9)),
              ("lobe body -0.3 mm (print)", dict(dh=-0.3)), ("lobe body +0.3 mm (print)", dict(dh=0.3)),
-             ("law at its worst residual (-5.5 %)", dict(s=0.945))]
+             ]
+    # law error: the fit's worst residual among the FEA runs at this ring's angle (0.5 deg group), from the code
+    fit = od.contact_fit()
+    w = fit["by_angle"][round(math.degrees(math.atan(tan_a)) * 2) / 2]["worst"]
+    cases.append((f"law at its worst residual ({100 * w:+.1f} %)", dict(s=1 + w)))
     rows = []
     for label, p in cases:
         mu = p.get("mu", d["mu"])

@@ -1,4 +1,4 @@
-\begin{thebibliography}{17}
+\begin{thebibliography}{21}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -37,6 +37,8 @@ Bruce Carse, Avril Thomson, and Ben Stansfield.
 \newblock {3D} wrist kinetics during jar and bottle opening in older adults.
 \newblock In \emph{Congress of the International Society of Biomechanics
   (ISB)}, 2009.
+\newblock Abstract; venue and year from the repository record, not printed in
+  the local copy.
 
 \bibitem[Chen et~al.(2014)Chen, Zheng, Xu, and Zhou]{chen2014anm}
 Xiang Chen, Changxi Zheng, Weiwei Xu, and Kun Zhou.
@@ -45,6 +47,7 @@ Xiang Chen, Changxi Zheng, Weiwei Xu, and Kun Zhou.
   2014.
 \newblock URL
   \url{https://www.cs.columbia.edu/~cxz/publications/ANMdesign.pdf}.
+\newblock Local copy is the authors' preprint.
 
 \bibitem[Fullmer et~al.(2024)Fullmer, Cone, Gumarang, Kieffer, Bae, and
   Rosario]{fullmer2024beauty}
@@ -62,6 +65,11 @@ Bianca~Marina Giordani.
 \newblock Master's thesis, Universidade do Estado de Santa Catarina (UDESC),
   Florianópolis, 2019.
 \newblock MSc dissertation in design.
+
+\bibitem[Hamrock(1991)]{hamrock1991lubrication}
+Bernard~J. Hamrock.
+\newblock Fundamentals of fluid film lubrication.
+\newblock Reference Publication 1255, NASA, 1991.
 
 \bibitem[Jardine(1980)]{jardine1980cams}
 Raymond~D. Jardine.
@@ -97,8 +105,24 @@ Liane Makatura, Michael Foshey, Bohan Wang, Felix H{\"a}hnlein, Pingchuan Ma,
 Chan~Beom Park and Hyung-Soon Park.
 \newblock Portable {3D}-printed hand orthosis with spatial stiffness
   distribution personalized for assisting grasping in daily living.
-\newblock \emph{Frontiers in Bioengineering and Biotechnology}, 2023.
+\newblock \emph{Frontiers in Bioengineering and Biotechnology}, 11:\penalty0
+  895745, 2023.
 \newblock \doi{10.3389/fbioe.2023.895745}.
+
+\bibitem[{Plastic Bottle Corporation}(n.d.)]{pbc2024torque}
+{Plastic Bottle Corporation}.
+\newblock Torque guidelines for capping bottles, n.d.
+\newblock Technical guide, undated (local PDF created 2020); application torque
+  by neck finish, removal about 40--80\,\% of application.
+
+\bibitem[Ptak et~al.(2023)Ptak, Le{\'s}niewski, Purzycki, and
+  P{\l}onka]{ptak2023polymer}
+Anita Ptak, Tadeusz Le{\'s}niewski, Micha{\l} Purzycki, and Krzysztof
+  P{\l}onka.
+\newblock Efficiency of polymer materials in highly loaded systems in the
+  aviation industry.
+\newblock \emph{Aviation}, 27\penalty0 (4):\penalty0 272--278, 2023.
+\newblock \doi{10.3846/aviation.2023.20650}.
 
 \bibitem[Rasmussen and Williams(2006)]{rasmussen2006gpml}
 Carl~Edward Rasmussen and Christopher K.~I. Williams.
@@ -113,6 +137,14 @@ Niranjan Srinivas, Andreas Krause, Sham~M. Kakade, and Matthias Seeger.
   experimental design.
 \newblock In \emph{Proceedings of the 27th International Conference on Machine
   Learning (ICML)}, 2010.
+
+\bibitem[Stoimenov et~al.(2024)Stoimenov, Kandeva, Zagorski, and
+  Panev]{stoimenov2024pla}
+Nikolay Stoimenov, Mara Kandeva, Mihail Zagorski, and Peter Panev.
+\newblock Static and kinetic friction of 3d printed polymers and composites.
+\newblock \emph{Tribology in Industry}, 46\penalty0 (1):\penalty0 97--106,
+  2024.
+\newblock \doi{10.24874/ti.1546.08.23.10}.
 
 \bibitem[Wolniakowski et~al.(2017)Wolniakowski, Miatliuk, Gosiewski,
   Bodenhagen, Petersen, Schwartz, J{\o}rgensen, Ellekilde, and
@@ -133,5 +165,6 @@ Chengrun Yang, Xuezhi Wang, Yifeng Lu, Hanxiao Liu, Quoc~V. Le, Denny Zhou, and
 \newblock Large language models as optimizers.
 \newblock In \emph{International Conference on Learning Representations
   (ICLR)}, 2024.
+\newblock Local copy is arXiv v3.
 
 \end{thebibliography}

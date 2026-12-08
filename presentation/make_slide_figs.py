@@ -33,7 +33,6 @@ SHORT = {  # sensitivity rows, shortened for the slide
     "opening torque -20 %": "torque −20 %", "high torque estimate (per cap)": "high torque",
     "PLA strength -20 %": "PLA −20 %", "PLA strength -10 %": "PLA −10 %",
     "lobe body -0.3 mm (print)": "body −0.3 mm", "lobe body +0.3 mm (print)": "body +0.3 mm",
-    "law at its worst residual (-5.5 %)": "law −5.5 %",
 }
 _current = {}
 
@@ -59,15 +58,15 @@ def save(fig, path):
             t.set_text(txt.split("\n")[0])
         if name == "representation" and txt.startswith("cap, radius"):
             t.set_text("cap")
-        if name == "sensitivity" and txt in SHORT:
-            t.set_text(SHORT[txt])
+        if name == "sensitivity" and (txt in SHORT or txt.startswith("law at its worst residual")):
+            t.set_text(mf.short(txt))
         t.set_fontsize(max(18, min(22, t.get_fontsize() * s)))
     for ln in fig.findobj(lambda a: hasattr(a, "set_markersize")):
         ln.set_markersize(max(ln.get_markersize() * s * 0.8, 6))
         ln.set_linewidth(min(12, ln.get_linewidth() * s * 0.8))
     for ax in fig.axes:
         if name == "sensitivity":
-            ax.set_yticks(ax.get_yticks(), [SHORT.get(t.get_text(), t.get_text()) for t in ax.get_yticklabels()],
+            ax.set_yticks(ax.get_yticks(), [mf.short(t.get_text()) for t in ax.get_yticklabels()],
                           fontsize=18)
             ax.set_xlabel("first-yield / opening torque")
             ax.set_xticks([0, 1, 1.5, 2])
@@ -114,9 +113,14 @@ def fig_comparison_slide():
     import json
     import numpy as np
     rnd = json.load(open(os.path.join(mf.STUDY, "random_baseline.json")))
-    rows = [("MMC opener", 0, 0, mf.BLACK), ("rubber pad", 0, 0, mf.GREY), ("sizing rules", 3, 0, mf.GREY),
-            ("random search", float(np.median(rnd["final"])), 0, mf.GREY), ("BO on FEA", 4, 141, mf.GREY),
-            ("LLM on FEA", 4, 70, mf.GREY), ("GP screen", 7, 32, mf.LIGHT), ("ours: exhaustive", 7, 0, mf.BLUE)]
+    c, runs = mf.comparison_values()
+    rows = [("MMC opener", c["MMC opener"], 0, mf.BLACK), ("rubber pad", c["rubber pad"], 0, mf.GREY),
+            ("sizing rules", c["sizing rules"], 0, mf.GREY),
+            ("random search", float(np.median(rnd["final"])), 0, mf.GREY),
+            ("BO on FEA", c["BO on FEA"], runs["BO on FEA"], mf.GREY),
+            ("LLM on FEA", c["LLM on FEA"], runs["LLM on FEA"], mf.GREY),
+            ("GP screen", c["GP screen"], runs["GP screen"], mf.LIGHT),
+            ("ours: exhaustive", c["ours: exhaustive"], 0, mf.BLUE)]
     fig, ax = slidefig.figure((7.18, 5.45))
     y = np.arange(len(rows))[::-1]
     ax.barh(y, [r[1] for r in rows], color=[r[3] for r in rows], height=0.62)

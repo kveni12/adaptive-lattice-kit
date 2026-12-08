@@ -625,13 +625,14 @@ LaTeX Font Info:    External font `lmex10' loaded for size
  [1
 
 ])
-(sections/02-related-work [2]) (sections/03-overview
+(sections/02-related-work [2]) (sections/03-overview [3]
 File: figures/pipeline.pdf Graphic file (type pdf)
 <use figures/pipeline.pdf>
-) (sections/04-technical
-[3] [4]
+)
+(sections/04-technical [4]
 File: figures/representation.pdf Graphic file (type pdf)
 <use figures/representation.pdf>
+ [5]
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10> on input line 85.
 LaTeX Font Info:    External font `lmex10' loaded for size
@@ -640,7 +641,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <5> on input line 85.
 File: figures/gallery.pdf Graphic file (type pdf)
 <use figures/gallery.pdf>
- [5] [6]
+ [6]
 File: figures/model_checks.pdf Graphic file (type pdf)
 <use figures/model_checks.pdf>
  [7]
@@ -664,19 +665,19 @@ File: figures/constraints.pdf Graphic file (type pdf)
 File: figures/convergence.pdf Graphic file (type pdf)
 <use figures/convergence.pdf>
  [10]
+[11]
 File: figures/fea_check.pdf Graphic file (type pdf)
 <use figures/fea_check.pdf>
 File: figures/sensitivity.pdf Graphic file (type pdf)
 <use figures/sensitivity.pdf>
- [11]
+ [12]
 File: figures/friction_robust.pdf Graphic file (type pdf)
 <use figures/friction_robust.pdf>
-)
-(sections/06-comparison [12]
+) (sections/06-comparison
 File: figures/comparison.pdf Graphic file (type pdf)
 <use figures/comparison.pdf>
- [13]) (sections/07-ablations [14])
-(sections/08-conclusions [15]) (sections/09-future-work) (main.bbl
+ [13] [14]) (sections/07-ablations [15])
+(sections/08-conclusions) (sections/09-future-work [16]) (main.bbl
 LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 2
 7.
  (t1lmtt.fd
@@ -687,8 +688,8 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-[16] [17]) [18] (main.aux)
+[17]) [18] (main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 361218CDD967FADDE840B085747395BF;2576.
  )
-Output written on main.xdv (18 pages, 98332 bytes).
+Output written on main.xdv (18 pages, 105468 bytes).
