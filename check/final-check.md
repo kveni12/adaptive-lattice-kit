@@ -139,3 +139,76 @@ the .pptx shapes with text wrapping and no text box overflowed. Open the deck on
 - 2: slide 10 now shows `ring_search_lotion_h16_B_28_top.png` (all 5 lobes of set B on the 28 mm cap).
 - 3: `caps.png` redrawn in 3 rows at 5.4 x 5.45 in; the caps are about twice as large.
 - 1 (friction measurement) is still open. Deck rechecked: 0 FAIL 0 WARN, 580 s.
+
+# Third check (Dec 8, after the restyle, the friction simulation and the pasted check's fixes)
+
+## Verdict
+Ready to submit. All checkers pass (deck 0 FAIL 0 WARN; report 0 FAIL 0 WARN; 17 of 17 sources local and matched).
+One new inconsistency in how the friction threshold is quoted (5-10 minutes to fix). The physical measurement is
+still missing, but it is now bounded: a ring that grips at the bottom of the literature range is designed and
+FEA-checked.
+
+## Still open or new, most costly first
+1. **INCORRECT (minor), new: two definitions of "grips down to"** (report 4.6 item 1, 5 "Rings that grip at lower
+   friction", Fig. 9 caption, 8, 9; slide 13 "Needs friction ≥ 0.125"; slide 17 "Grip down to 0.105"). The 7-cap
+   ring is quoted by the lock rule (tan α = 0.125) while the 5-cap ring is quoted by its FEA force ratio (0.103-0.105).
+   By the same FEA measure the 7-cap ring needs 0.127-0.129 (report 5, "Verification of the final design";
+   `out/search_lotion_h16/fea_check.json`), which fits the sensitivity study (0.13 locks, 0.12 slips). Fix: quote
+   both rings the same way, e.g. "0.125 by the lock rule, about 0.13 by the FEA" and "0.10 by the rule, about 0.105
+   by the FEA". 10 minutes.
+2. **WEAK, open since the first check: nothing measured.** Unchanged in kind, smaller in effect: report 4.6 now shows
+   by simulation (432 cases) that the lock is boundary friction, and report 5 / slide 17 give a 5-cap ring that
+   grips at the bottom of the range, FEA-checked on all 5 caps. Only a measurement would decide between the 7-cap
+   and 5-cap rings; the report says so.
+
+## Confirmed fixed (pasted check)
+| # | Item | Evidence |
+|---|---|---|
+| 1 | source-level checks | check_report.py and sources.py pass on report/ and related-work/ |
+| 2 | abstract | 142 words |
+| 3 | references slides | slides 20-21 list the 7 works the talk cites (Park, Jardine US 4,184,657, AF 2024 added) |
+| 4 | slide 16 | bullets: 7 of 7 lock; first yield 1.16-1.23 x; law within 2 %; mesh under 1 % |
+| 5 | slide 3 formula | "parts fit" added to s.t. |
+| 6 | course number | slide 1 "6.4420 / 6.8420" |
+
+## Required items
+| Item | Talk | Report |
+|---|---|---|
+| Motivation | OK (s2, 6 of 14, caps to scale) | OK (1, [8, p. 68]) |
+| Problem statement | OK (s3 formula with all constraints) | OK (1; Eq. 9) |
+| Input and output | OK (s3 flow) | OK (1, ranges and units) |
+| State of the art | OK (s4, 4 publications, caps-served column) | OK (2; Table 3) |
+| Design and representation | OK (s5) | OK (4.1, Eqs. 1-4, Fig. 2) |
+| Design space | OK (s6, ranges, 1.41 M, 23.5 %, gallery) | OK (4.2, Eq. 5, Table 1 with types) |
+| Design to performance | OK (s7, 281 runs, 1.8 %) | OK (4.3, Table 2 verification, Eq. 6) |
+| Performance objectives | OK (s8) | OK (4.4, Eqs. 7-8) |
+| Optimization | OK (s9 pseudocode) | OK (4.5, Algorithm 1; 3 on sizing rules vs search) |
+| Results | OK (s10-11; 20 seeds; FEA 7 of 7) | OK (5; Figs. 5-9) |
+| Comparison | OK (s12; rules, random, BO, LLM, GP screen) | OK (6; Table 3 with evaluations and FEA runs) |
+| Conclusions | OK (s13) | OK (8, "does not support" list) — see fix 1 |
+| Future work | OK (s13) | OK (9, tied to 8) |
+
+## Rules
+| Rule | Result |
+|---|---|
+| Talk time | 580 s planned; notes about 9:28 at 140 wpm (limit 10:00) |
+| Smallest font, main slides | 20 pt in text; figures 18 pt or more |
+| Items in titles, in order | all 13, slides 2-13 |
+| Pseudocode | slide 9; Algorithm 1 |
+| Report order and sections | all 10 sections and 6 technical subsections, in order |
+| Abstract | 142 words |
+| Build | 18 pages; no undefined references; no overfull lines; no \missing |
+| Sources | 17 cited, 17 in BibTeX, 17 local and matched |
+
+## Numbers
+compare_numbers.py: nothing on the slides contradicts the report; the 22 near-misses are different quantities
+(e.g. 22.2 N push vs 22.6° angle; 0.103 vs 0.105 are the two ends of one range). Recomputed with
+`check/trace_friction.py` from `data/study/lubrication_regime.json`, `data/study/robust_mu_*.json` and
+`out/robust_mu_0.100/fea_check.json`: 432 cases, E* 1.17 GPa, half-width 0.11-0.44 mm, pressure 8-31 MPa, slowest
+squeeze to λ = 1 0.46 s, λ after 1 s ≤ 0.68, all 432 below 1; caps served 2 / 5 / 5 / 7 / 9 / 9 at 0.08 / 0.10 /
+0.11 / 0.125 / 0.15 / 0.18; 0.10 ring α 5.71°, r_o 31.5, 5 of 5 lock, T/N 0.103-0.105, yield 1.10-1.20 x. All match
+the report and slides.
+
+## Not checked
+The slides were drawn from the .pptx shapes, not by PowerPoint (scripted export fails here). Open the deck once in
+PowerPoint before the talk to confirm text wrapping on slides 10 and 17.
