@@ -1,0 +1,74 @@
+{
+ "name": "search_lotion_h16",
+ "condition": "lotion",
+ "push_limit_N": 22.2,
+ "containers": [
+  {
+   "id": "C01",
+   "cap_d_mm": 15.0,
+   "cap_h_mm": 18.0,
+   "torque_Nm": 0.4
+  },
+  {
+   "id": "C02",
+   "cap_d_mm": 18.0,
+   "cap_h_mm": 20.0,
+   "torque_Nm": 0.48
+  },
+  {
+   "id": "C03",
+   "cap_d_mm": 20.0,
+   "cap_h_mm": 22.0,
+   "torque_Nm": 0.57
+  },
+  {
+   "id": "C04",
+   "cap_d_mm": 22.0,
+   "cap_h_mm": 10.0,
+   "torque_Nm": 0.65
+  },
+  {
+   "id": "C05",
+   "cap_d_mm": 24.0,
+   "cap_h_mm": 10.0,
+   "torque_Nm": 0.79
+  },
+  {
+   "id": "C06",
+   "cap_d_mm": 24.0,
+   "cap_h_mm": 15.0,
+   "torque_Nm": 0.79
+  },
+  {
+   "id": "C07",
+   "cap_d_mm": 28.0,
+   "cap_h_mm": 15.0,
+   "torque_Nm": 0.93
+  },
+  {
+   "id": "C08",
+   "cap_d_mm": 28.0,
+   "cap_h_mm": 18.0,
+   "torque_Nm": 0.93
+  },
+  {
+   "id": "C09",
+   "cap_d_mm": 30.0,
+   "cap_h_mm": 21.0,
+   "torque_Nm": 1.01
+  },
+  {
+   "id": "C10",
+   "cap_d_mm": 32.0,
+   "cap_h_mm": 12.0,
+   "torque_Nm": 1.09
+  },
+  {
+   "id": "C11",
+   "cap_d_mm": 35.0,
+   "cap_h_mm": 14.0,
+   "torque_Nm": 1.16
+  }
+ ],
+ "max_lobe_h_mm": 16.0
+}

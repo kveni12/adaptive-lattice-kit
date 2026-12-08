@@ -1,5 +1,8 @@
 # Accessible cosmetic packaging: computational design workflow
 
+**Final project (cam-ring opener): the report is `report/main.pdf`, the talk `presentation/deck.pptx`, and
+[REPRODUCE.md](REPRODUCE.md) explains how to rerun every result and check every quoted number.**
+
 This folder holds all prior-work material for a computational design workflow for
 accessible and inclusive cosmetic packaging. The material includes guidelines, standards,
 regulations, scientific papers, computational-design prior work, industry use cases,
