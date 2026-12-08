@@ -1,7 +1,7 @@
 ---
 title: A Cam-Ring Cap Opener Designed from a Person's List of Caps
 members: Krishna Parvataneni, Kathleen Zhang
-course: 6.4420 Computational Design and Fabrication
+course: 6.4420 / 6.8420 Computational Design and Fabrication
 date: December 10, 2026
 figure: figures/ring_search_lotion_h16_B_28_iso.png
 ---
@@ -20,7 +20,7 @@ notes:
 ## Problem statement: input and output
 items: problem, input-output
 seconds: 50
-math: \max_{x \in X}\; \#\{\mathrm{caps\ served}\} \quad \mathrm{s.t.}\quad \mathrm{lock},\ \mathrm{no\ yield\ at}\ 1.5\,\tau,\ F_{push} \leq 22.2\,\mathrm{N}
+math: \max_{x \in X}\; \#\{\mathrm{caps\ served}\} \quad \mathrm{s.t.}\quad \mathrm{lock},\ \mathrm{no\ yield\ at}\ 1.5\,\tau,\ F_{push} \leq 22.2\,\mathrm{N},\ \mathrm{parts\ fit}
 flow:
 - in: Caps: diameter, height, torque
 - in: Friction, push limit
@@ -158,11 +158,12 @@ More rows in the report table: one set 4; one lobe count for all sets 6; 3 to 5 
 ## FEA verification: all 7 served caps
 figure: figures/fea_check.png
 text:
-- Mesh refined twice: under 1 % change
-- Penalty x3: −6.8 %
-- T/N 0.2438 vs tan α 0.2447
+- 7 of 7 lock
+- First yield 1.16 to 1.23 × design torque
+- Law within 2 %
+- Mesh: under 1 % change
 notes:
-Mesh 0.08 / 0.04 / 0.02 mm gave 1.573 / 1.563 / 1.576 N m; three lobes meshed equal one lobe (1.5731). From the FEA verification runs (DESIGN_HISTORY rows 6, 13, 14).
+Every served cap re-run in the contact FEA with the ring's own geometry: all lock, first yield 1.16 to 1.23 times the design torque, the contact law within -0.3 to +2.0 %. Model checks: penalty x3 gives -6.8 % (why we size with a 1.1 margin); T/N 0.2438 against tan alpha 0.2447. Mesh 0.08 / 0.04 / 0.02 mm gave 1.573 / 1.563 / 1.576 N m; three lobes meshed equal one lobe (1.5731). From the FEA verification runs (DESIGN_HISTORY rows 6, 13, 14).
 
 ## Friction: what a simulation can tell us
 figure: figures/friction_robust.png
@@ -192,11 +193,19 @@ text:
 notes:
 We used Claude Code to help write and debug the search, the FEA scripts, the CAD and the figures. An LLM that proposed designs from FEA results is one of our baselines, not our method. We checked the code with the FEA on every served cap, with mesh refinement, with a stiffer contact penalty, and by comparing the tangential-to-normal force ratio with tan alpha.
 
-## References
+## References (1 of 2)
 text:
-- Bonney et al., SIAM Rev. 1998
-- Wolniakowski et al., JIRS 2017
+- Giordani, MSc thesis, 2019
+- Arthritis Foundation, guide, 2024
 - Makers Making Change, 2022
-- Giordani, thesis, 2019
+- Wolniakowski et al., JIRS 2017
 notes:
-Full list with all 17 entries in the report.
+The works the talk cites; the full list of 17 is in the report.
+
+## References (2 of 2)
+text:
+- Park and Park, Front. Bioeng. 2023
+- Jardine, US Patent 4,184,657, 1980
+- Bonney et al., SIAM Rev. 1998
+notes:
+The works the talk cites; the full list of 17 is in the report.
