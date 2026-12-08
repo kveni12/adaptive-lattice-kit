@@ -7,7 +7,39 @@ The opener designer needs one number more than any other: the friction coefficie
 
 Neither value has been measured. This test measures μ for PLA and TPU 95A against our caps, dry and with lotion, in about an hour. Results go in `tests/t8_friction.csv`. Then `python3 design_tool/fit_mu.py` turns them into the μ values the designer uses.
 
-## What you need
+## Quick version: phone tilt test (10 minutes)
+
+If you have no force gauge, this answers the one question that decides the lotion ring: is lotion friction between
+printed PLA and the cap plastic at least **0.125**? It measures static friction, which is what the lock needs.
+
+**You need:** the PLA sled (`design_tool/out/friction_pad.stl`) or any small flat PLA print, a flat piece of the
+caps' plastic (the flat top of a cap, or a polypropylene lid; most caps are PP), a stiff board or book to tilt,
+a phone with a level or inclinometer app, and the lotion.
+
+1. Tape the plastic piece flat to the board. Put the phone on the board next to it and zero the app with the
+   board flat.
+2. Spread a thin layer of lotion (about 0.1 g) on the plastic. Lay the PLA piece on it, test face down, with its
+   print lines running across the slope, as on a lobe.
+3. Lift one end of the board slowly, about 1° per second, and stop the moment the piece starts to slide. Read
+   the angle θ.
+4. Put the piece back and repeat 5 times. Then wipe the plastic once with a tissue (the "I wiped my hands"
+   case) and do 5 more. If you like, do 5 dry ones too.
+5. Write each angle in `tests/t8b_tilt.csv`. Then μ = tan θ.
+
+**How to read it** (`fit_mu.py` prints the same verdict):
+
+| slides at | μ | what it means for the lotion ring |
+|---|---|---|
+| below 7.1° | < 0.125 | the lobes would slip: the ring does not work with lotion |
+| 7.1° to 8.5° | 0.125–0.15 | it locks, with less margin than designed; rerun the designer with the measured μ |
+| above 8.5° | ≥ 0.15 | the design assumption holds |
+
+Use the **smallest** of the 5 angles, not the mean: the ring has to lock on the slipperiest try. The tilt test
+uses a flat surface, so it says nothing about ribs; the full test below uses real caps.
+
+## Full test with a force gauge
+
+### What you need
 
 - **Sled:** `design_tool/out/friction_pad.stl`, printed once in PLA and once in TPU 95A, flat as exported, 0.2 mm layers, 100 % infill.
   - The test face is the 30 × 15 mm side wall. Its perimeter lines run along the sliding direction, as on a cam lobe.
@@ -16,14 +48,14 @@ Neither value has been measured. This test measures μ for PLA and TPU 95A again
 - **Other:** string, tape, and the same body lotion as in `TEST_PROTOCOL.md`.
 - **Caps:** at least one smooth cap and one ribbed cap. Ideally C01, C03, C06, C09 and C11 from `containers.csv`.
 
-## Setup
+### Setup
 
 1. Lay the container on its side on a table. Tape or clamp the body so it can't roll; the cap must not turn.
 2. Lay the sled on its test face across the top of the cap, so the 15 mm contact line runs along the cap axis.
 3. Hang the weight from the pocket on top of the sled so it pulls straight down through the contact. Record the weight plus the sled's own mass as the normal load W.
 4. Tie the string through the end hole and pull horizontally, perpendicular to the cap axis, at about 5 mm/s. This direction is around the cap, which is how a lobe loads it.
 
-## Measurements
+### Measurements
 
 For each combination of cap, material (PLA or TPU), condition and weight (500 g or 1000 g):
 
@@ -40,7 +72,9 @@ Also note, per cap:
 - **Ribs:** whether it is ribbed, and whether the sled snagged on the ribs. If it did, μ is measuring interlock rather than friction; write that in `notes`.
 - **Marks:** any visible mark on the cap or the sled after the pulls.
 
-## Sheet: `tests/t8_friction.csv`
+## Sheets
+
+`tests/t8_friction.csv` (force gauge):
 
 | column | meaning |
 |---|---|
@@ -52,9 +86,20 @@ Also note, per cap:
 | peak_N | peak pull before sliding, in N |
 | notes | ribs snagging, marks, anything odd |
 
+`tests/t8b_tilt.csv` (tilt test):
+
+| column | meaning |
+|---|---|
+| surface | what the PLA slid on: a cap id (C01 … C12) or e.g. PP_lid |
+| material | PLA or TPU |
+| condition | dry, lotion or lotion_wiped |
+| rep | 1–5 |
+| angle_deg | board angle when the piece started to slide |
+| notes | anything odd |
+
 ## How the designer uses it
 
-`fit_mu.py` writes `data/mu_measured.json` with, for each material and condition, the lowest of the per-cap mean μ values. The designer is conservative: it designs for the most slippery cap the person owns. Then:
+`fit_mu.py` reads both sheets and writes `data/mu_measured.json` with, for each material and condition, the lowest of the per-cap mean μ values (for tilt rows, the lowest single angle on each surface). The designer is conservative: it designs for the most slippery cap the person owns. Then:
 
 ```bash
 python3 design_tool/fit_mu.py                       # writes data/mu_measured.json and two profiles
