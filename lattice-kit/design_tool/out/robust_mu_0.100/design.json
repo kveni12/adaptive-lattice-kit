@@ -1,0 +1,170 @@
+{
+ "profile": "study_lotion_h16",
+ "condition": "lotion",
+ "mu": 0.12,
+ "mu_source": "measured",
+ "tan_alpha": 0.1,
+ "method": "search (ro, set layout, lobe counts)",
+ "ro_mm": 31.5,
+ "contact_law": {
+  "k0": 2.125,
+  "k1": -0.04162,
+  "k2": -0.000523,
+  "fea_runs": 281,
+  "rms": 0.018,
+  "extrapolated": true
+ },
+ "n_lobes": 6,
+ "lobe_counts": [
+  6,
+  6,
+  6
+ ],
+ "plate": "per-set lobe counts on one plate pair",
+ "lead_in_mm": 1.0,
+ "hole_pitch_mm": 31.5,
+ "plate_gap_lobe_h": 14.1,
+ "lobe_sets": [
+  {
+   "set": "A",
+   "band_mm": [
+    19.5,
+    20.5
+   ],
+   "alpha_deg": 5.71,
+   "lobe_swing_deg": 13.3,
+   "members": [
+    "C03"
+   ],
+   "n_lobes": 6,
+   "lobe_h": 14.1,
+   "window_mm": [
+    13.16,
+    16.0
+   ],
+   "served": [
+    "C03"
+   ],
+   "not_served": {},
+   "per_cap": {
+    "C03": {
+     "N_per_lobe": 142.5,
+     "h_needed": 12.16,
+     "cap_h": 22.0
+    }
+   }
+  },
+  {
+   "set": "B",
+   "band_mm": [
+    23.5,
+    24.5
+   ],
+   "alpha_deg": 5.71,
+   "lobe_swing_deg": 14.6,
+   "members": [
+    "C06"
+   ],
+   "n_lobes": 6,
+   "lobe_h": 13.91,
+   "window_mm": [
+    13.91,
+    14.0
+   ],
+   "served": [
+    "C06"
+   ],
+   "not_served": {},
+   "per_cap": {
+    "C06": {
+     "N_per_lobe": 164.6,
+     "h_needed": 12.91,
+     "cap_h": 15.0
+    }
+   }
+  },
+  {
+   "set": "C",
+   "band_mm": [
+    27.5,
+    30.5
+   ],
+   "alpha_deg": 5.71,
+   "lobe_swing_deg": 50.5,
+   "members": [
+    "C07",
+    "C08",
+    "C09"
+   ],
+   "n_lobes": 6,
+   "lobe_h": 13.7,
+   "window_mm": [
+    13.47,
+    14.0
+   ],
+   "served": [
+    "C07",
+    "C08",
+    "C09"
+   ],
+   "not_served": {},
+   "per_cap": {
+    "C07": {
+     "N_per_lobe": 166.1,
+     "h_needed": 12.43,
+     "cap_h": 15.0
+    },
+    "C08": {
+     "N_per_lobe": 166.1,
+     "h_needed": 12.43,
+     "cap_h": 18.0
+    },
+    "C09": {
+     "N_per_lobe": 168.3,
+     "h_needed": 12.47,
+     "cap_h": 21.0
+    }
+   }
+  }
+ ],
+ "posts": {
+  "post_r": 37.0,
+  "post_ang": 34.0,
+  "n_posts": 6,
+  "plate_r": 41.0,
+  "clearance_mm": 4.46,
+  "lobe_envelope_r": 36.5
+ },
+ "lever_L_mm": 70,
+ "push_N": {
+  "C03": 12.2,
+  "C06": 16.9,
+  "C07": 19.9,
+  "C08": 19.9,
+  "C09": 21.6
+ },
+ "push_limit_N": 22.2,
+ "served": [
+  "C03",
+  "C06",
+  "C07",
+  "C08",
+  "C09"
+ ],
+ "not_served": {
+  "C01": "in no lobe set (needs 14.6 mm of lobe even with 6 lobes on a 18 mm tall cap)",
+  "C02": "in no lobe set (needs 13.1 mm of lobe even with 6 lobes on a 20 mm tall cap)",
+  "C04": "in no lobe set (needs 13.0 mm of lobe even with 6 lobes on a 10 mm tall cap)",
+  "C05": "in no lobe set (needs 13.9 mm of lobe even with 6 lobes on a 10 mm tall cap)",
+  "C10": "in no lobe set (needs 13.6 mm of lobe even with 6 lobes on a 12 mm tall cap)",
+  "C11": "in no lobe set (needs 13.4 mm of lobe even with 6 lobes on a 14 mm tall cap)"
+ },
+ "search": {
+  "candidates": 916,
+  "score": {
+   "served": 5,
+   "sets": 3,
+   "spare_mm": 0.09
+  }
+ }
+}

@@ -164,6 +164,16 @@ text:
 notes:
 Mesh 0.08 / 0.04 / 0.02 mm gave 1.573 / 1.563 / 1.576 N m; three lobes meshed equal one lobe (1.5731). From the FEA verification runs (DESIGN_HISTORY rows 6, 13, 14).
 
+## Friction: what a simulation can tell us
+figure: figures/friction_robust.png
+text:
+- Lock is static: no film forms
+- Squeeze film < roughness in 0.5 s
+- So: boundary friction, 0.10 to 0.22
+- Grip down to 0.105: 5 caps
+notes:
+A friction coefficient cannot be predicted for an unknown lotion on printed PLA without a measurement. What we can simulate is the regime. The lock is static, so no lotion is dragged into the contact. A Reynolds squeeze-film model of the Hertz contact, over 432 combinations of load, viscosity, speed and roughness, thins the film below the surface roughness within 0.46 s every time. So the grip is boundary friction, the regime of the published polymer data behind our 0.10 to 0.22 range. Instead of betting on one value, we re-ran the search for rings that must grip down to a given friction: down to 0.10, the bottom of the range, it serves 5 caps, and the FEA confirms all 5 lock (force ratio 0.103 to 0.105, so it grips down to about 0.105) without yield; our ring, down to 0.125, serves 7.
+
 ## Limitations
 text:
 - Nothing printed or measured yet

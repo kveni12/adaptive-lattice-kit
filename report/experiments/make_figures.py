@@ -332,9 +332,31 @@ def fig_sensitivity():
     save(fig, os.path.join(FIG, "sensitivity.pdf"))
 
 
+# ----------------------------------------------------------------------------------------- 10 friction-robust rings
+def fig_friction_robust():
+    rows = sorted((json.load(open(f)) for f in glob.glob(os.path.join(STUDY, "robust_mu_*.json"))),
+                  key=lambda r: r["mu_min"])
+    fig, ax = figure((3.15, 2.4))
+    x = [r["mu_min"] for r in rows]
+    y = [r["n_served"] for r in rows]
+    ax.plot(x, y, "o-", color=GREY, ms=5)
+    for r in rows:
+        if abs(r["mu_min"] - 0.125) < 1e-9:
+            ax.plot(r["mu_min"], r["n_served"], "o", color=BLUE, ms=7, zorder=3)
+            ax.annotate("our ring", (r["mu_min"], r["n_served"]), xytext=(0.128, 3.2), fontsize=8, color=BLUE,
+                        arrowprops=dict(arrowstyle="-", color=BLUE, lw=0.6))
+    ax.axvspan(0.10, 0.22, color=GREY, alpha=0.12, lw=0)
+    ax.text(0.103, 10.3, "literature range", fontsize=8, color=GREY)
+    ax.set_xlabel("lowest friction the ring must grip at")
+    ax.set_ylabel("caps served (of 11)")
+    ax.set_ylim(0, 11.5)
+    ax.set_xlim(0.07, 0.19)
+    save(fig, os.path.join(FIG, "friction_robust.pdf"))
+
+
 if __name__ == "__main__":
     os.makedirs(FIG, exist_ok=True)
     what = sys.argv[1:] or ["pipeline", "representation", "gallery", "model_checks", "constraints", "convergence",
-                            "comparison", "fea_check", "sensitivity"]
+                            "comparison", "fea_check", "sensitivity", "friction_robust"]
     for w in what:
         globals()["fig_" + w]()

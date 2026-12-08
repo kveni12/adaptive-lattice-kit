@@ -25,6 +25,7 @@ SLOT = {  # figure -> slide slot (w, h) in inches
     "comparison": (12.13, 5.45),
     "fea_check": (5.92, 5.45),
     "sensitivity": (5.92, 5.0),
+    "friction_robust": (7.18, 5.45),
 }
 SHORT = {  # sensitivity rows, shortened for the slide
     "lotion friction 0.12": "friction 0.12", "lotion friction 0.13": "friction 0.13",

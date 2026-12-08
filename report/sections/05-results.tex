@@ -88,3 +88,22 @@ without yield: $\pm20\,\%$ torque gives 1.44--1.54 and 2.16--2.31, the high torq
 is different: at $\mu = 0.13$ and $0.20$ nothing changes, but at $\mu = 0.12$ every lobe slips and no cap opens.
 The design is robust in strength and fragile in friction, so the first measurement to make is the friction of
 lotion on printed PLA.
+
+\paragraph{Rings that grip at lower friction.} Since friction cannot be pinned down without a measurement
+(\cref{sec:sim2real}), we re-ran the search for rings that must grip down to a given friction $\mu_{\min}$,
+designing at $\mu = 1.2\,\mu_{\min}$ (\cref{fig:friction-robust}). Down to 0.125, the search returns our ring
+(7 caps). Down to 0.10, the bottom of the literature range, it serves 5 (C03, C06--C09) with 6 lobes per set on
+a 31.5~mm pivot circle; down to 0.08, only 2. If friction is at least 0.15, a ring designed for it serves 9. The
+0.10 ring uses a spiral angle of $5.7^\circ$, below the $6.4$--$22.6^\circ$ the contact law was fitted on, so we
+checked all 5 of its caps in the contact FEA: all lock, with $T/N$ of 0.103--0.105 (so it grips down to about
+0.105), and first yield comes at 1.10--1.20 times the design torque, at or above the 1.1 margin the law was asked
+for. Choosing between the 7-cap ring and the 5-cap ring is choosing between more caps and certainty that it
+grips; a measurement of friction would decide it.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.48\linewidth]{figures/friction_robust.pdf}
+  \caption{Caps served by the best ring that grips down to a given friction (lock with the 1.2 margin). Grey
+  band: the literature range for lotion on printed PLA. Our ring grips down to 0.125.}
+  \label{fig:friction-robust}
+\end{figure}

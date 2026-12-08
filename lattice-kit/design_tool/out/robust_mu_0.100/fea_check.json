@@ -1,0 +1,132 @@
+{
+ "design": "../../design_tool/out/robust_mu_0.100/design.json",
+ "ro_mm": 31.5,
+ "cases": [
+  {
+   "id": "C03",
+   "set": "A",
+   "ro": 31.5,
+   "n": 6,
+   "alpha": 5.71,
+   "mu": 0.12,
+   "band_R": [
+    9.75,
+    10.25
+   ],
+   "W": 13.1,
+   "N": 142.5,
+   "h_needed": 12.16,
+   "R": 10.0,
+   "T_open": 0.57,
+   "outcome": "lock",
+   "theory": "lock",
+   "final_ratio": 0.10269055960122923,
+   "torque_at_first_yield_Nm": 1.0228199975252692,
+   "design_torque_Nm": 0.855,
+   "runtime_s": 547.2151234170015,
+   "yield_over_design": 1.196,
+   "pass": true
+  },
+  {
+   "id": "C06",
+   "set": "B",
+   "ro": 31.5,
+   "n": 6,
+   "alpha": 5.71,
+   "mu": 0.12,
+   "band_R": [
+    11.75,
+    12.25
+   ],
+   "W": 12.91,
+   "N": 164.6,
+   "h_needed": 12.91,
+   "R": 12.0,
+   "T_open": 0.79,
+   "outcome": "lock",
+   "theory": "lock",
+   "final_ratio": 0.10343252269914684,
+   "torque_at_first_yield_Nm": 1.3032249972405907,
+   "design_torque_Nm": 1.185,
+   "runtime_s": 506.24364441700163,
+   "yield_over_design": 1.1,
+   "pass": true
+  },
+  {
+   "id": "C07",
+   "set": "C",
+   "ro": 31.5,
+   "n": 6,
+   "alpha": 5.71,
+   "mu": 0.12,
+   "band_R": [
+    13.75,
+    15.25
+   ],
+   "W": 12.7,
+   "N": 166.1,
+   "h_needed": 12.43,
+   "R": 14.0,
+   "T_open": 0.93,
+   "outcome": "lock",
+   "theory": "lock",
+   "final_ratio": 0.10378697996697112,
+   "torque_at_first_yield_Nm": 1.5653081533326565,
+   "design_torque_Nm": 1.395,
+   "runtime_s": 525.8826112499955,
+   "yield_over_design": 1.122,
+   "pass": true
+  },
+  {
+   "id": "C08",
+   "set": "C",
+   "ro": 31.5,
+   "n": 6,
+   "alpha": 5.71,
+   "mu": 0.12,
+   "band_R": [
+    13.75,
+    15.25
+   ],
+   "W": 12.7,
+   "N": 166.1,
+   "h_needed": 12.43,
+   "R": 14.0,
+   "T_open": 0.93,
+   "outcome": "lock",
+   "theory": "lock",
+   "final_ratio": 0.10378697996697112,
+   "torque_at_first_yield_Nm": 1.5653081533326565,
+   "design_torque_Nm": 1.395,
+   "runtime_s": 525.1130194580037,
+   "yield_over_design": 1.122,
+   "pass": true
+  },
+  {
+   "id": "C09",
+   "set": "C",
+   "ro": 31.5,
+   "n": 6,
+   "alpha": 5.71,
+   "mu": 0.12,
+   "band_R": [
+    13.75,
+    15.25
+   ],
+   "W": 12.7,
+   "N": 168.3,
+   "h_needed": 12.47,
+   "R": 15.0,
+   "T_open": 1.01,
+   "outcome": "lock",
+   "theory": "lock",
+   "final_ratio": 0.10465479466959204,
+   "torque_at_first_yield_Nm": 1.692391249315794,
+   "design_torque_Nm": 1.5150000000000001,
+   "runtime_s": 508.82163691701135,
+   "yield_over_design": 1.117,
+   "pass": true
+  }
+ ],
+ "all_pass": true
+}

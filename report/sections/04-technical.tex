@@ -261,3 +261,19 @@ What the model leaves out:
   \item wear and creep of the lobe face over repeated use.
 \end{enumerate}
 \Cref{sec:results} gives the margins.
+
+\paragraph{Can the friction be simulated?} A friction coefficient is a property of two surfaces and whatever
+sits between them; no model we know predicts it for an unknown lotion on printed PLA without a measurement to
+calibrate it. What a simulation can settle is which regime the lock is in, and so which data apply. The lock is
+static, so there is no sliding to drag lotion into the contact; the only film is the lotion that the lobe's
+normal force squeezes out. We modelled the PLA lobe on a polypropylene cap as a Hertz line contact
+($E^* = 1.17$~GPa; half-width 0.11--0.44~mm, peak pressure 8--31~MPa at 2--15~N/mm), the squeeze film by the
+Reynolds equation on the flattened strip, $t = (4\eta b^3/w)(h^{-2} - h_0^{-2})$, and the film a lobe drags in
+while it slides into place by the isoviscous-elastic line-contact formula. Over 432 combinations of load,
+contact radius, lotion viscosity (0.05--20~Pa\,s), engagement speed (1--20~mm/s) and composite roughness
+(1--10~\textmu m), the squeeze film is thinner than the roughness ($\lambda = h/\sigma < 1$) within 0.46~s in
+every case, and after 1~s $\lambda \le 0.68$. The lock is therefore held by boundary friction between touching
+asperities coated with the lotion's adsorbed oils and fatty compounds; the lotion's viscosity does not help. This
+is the regime of the boundary-lubricated polymer data behind our range of 0.10--0.22, so the simulation supports
+that range but cannot narrow it. We therefore also designed rings that do not depend on where in the range the
+real value lies (\cref{sec:results}).
