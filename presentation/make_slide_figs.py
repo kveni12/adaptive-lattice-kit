@@ -88,8 +88,10 @@ def fig_caps():
     import csv
     from matplotlib.patches import Rectangle
     rows = [r for r in csv.DictReader(open(os.path.join(mf.KIT, "data", "containers.csv"))) if r["torque_est_nm"]]
-    fig, ax = slidefig.figure((7.18, 5.45))
-    for row, (y0, sel) in enumerate(((44, rows[:6]), (0, rows[6:]))):
+    fig, ax = slidefig.figure((5.4, 5.45))
+    fig.set_constrained_layout(False)
+    fig.subplots_adjust(0.01, 0.01, 0.99, 0.99)
+    for row, (y0, sel) in enumerate(((88, rows[:4]), (44, rows[4:8]), (0, rows[8:]))):
         x = 0.0
         for r in sel:
             d, h = float(r["cap_d_mm"]), float(r["cap_h_mm"])
@@ -97,9 +99,9 @@ def fig_caps():
             ax.text(x + d / 2, y0 - 1.5, r["id"], ha="center", va="top", fontsize=18)
             ax.text(x + d / 2, y0 + h + 1, f"{float(r['torque_est_nm']):.1f}", ha="center", va="bottom", fontsize=18)
             x += d + 6
-    ax.text(0, 74, "15-35 mm caps to scale; opening torque (N m)", fontsize=18, va="bottom")
-    ax.set_xlim(-2, 190)
-    ax.set_ylim(-9, 82)
+    ax.text(0, 122, "Caps to scale; opening torque (N m)", fontsize=18, va="bottom")
+    ax.set_xlim(-2, 126)
+    ax.set_ylim(-9, 130)
     ax.set_aspect("equal")
     ax.set_axis_off()
     slidefig.save(fig, os.path.join(OUT, "caps.png"))

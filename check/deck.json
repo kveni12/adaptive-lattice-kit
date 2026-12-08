@@ -7,7 +7,7 @@
  "slides": [
   {
    "n": 1,
-   "title": "A Cam-Ring Cap Opener Designed from a Person's Own Caps",
+   "title": "A Cam-Ring Cap Opener Designed from a Person's List of Caps",
    "backup": false,
    "words": 13,
    "lines": 3,
@@ -41,17 +41,17 @@
    "pictures": [
     {
      "name": "Picture 4",
-     "ppi": 230,
+     "ppi": 200,
      "stretch": 1.0,
      "size_in": [
-      5.45,
+      7.18,
       5.45
      ],
      "off_theme": 0.0
     }
    ],
    "videos": 0,
-   "notes_words": 93,
+   "notes_words": 136,
    "items": [
     "motivation"
    ],
@@ -79,7 +79,7 @@
     }
    ],
    "videos": 0,
-   "notes_words": 109,
+   "notes_words": 140,
    "items": [
     "problem",
     "input-output"
@@ -97,12 +97,12 @@
    "min_pt": 24.0,
    "pictures": [],
    "videos": 0,
-   "notes_words": 127,
+   "notes_words": 158,
    "items": [
     "sota"
    ],
    "pseudocode": false,
-   "table_words": 37,
+   "table_words": 39,
    "years": 4
   },
   {
@@ -137,12 +137,12 @@
    "n": 6,
    "title": "Design space: 1.41 million rings",
    "backup": false,
-   "words": 0,
-   "lines": 0,
-   "min_pt": 36.0,
+   "words": 13,
+   "lines": 1,
+   "min_pt": 20.0,
    "pictures": [
     {
-     "name": "Picture 3",
+     "name": "Picture 4",
      "ppi": 200,
      "stretch": 1.0,
      "size_in": [
@@ -209,7 +209,7 @@
     }
    ],
    "videos": 0,
-   "notes_words": 98,
+   "notes_words": 117,
    "items": [
     "objectives"
    ],
@@ -456,7 +456,7 @@
   ]
  },
  "problems": [],
- "notes_seconds": 509,
+ "notes_seconds": 562,
  "main_slides": 13,
  "backup_slides": 3,
  "pseudocode_slides": [

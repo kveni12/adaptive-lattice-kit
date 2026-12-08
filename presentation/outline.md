@@ -93,7 +93,7 @@ Most variables are discrete, there are no gradients and the law takes microsecon
 ## Results: 7 of 11 caps with lotion
 items: results
 seconds: 55
-figure: figures/ring_search_lotion_h16_B_28_iso.png | Set B on the 28 mm cap
+figure: figures/ring_search_lotion_h16_B_28_top.png | Set B: 5 lobes on the 28 mm cap
 figure: figures/fea_check.png | FEA check: 7 of 7 lock
 notes:
 The ring: pivot radius 38 mm; set A, 4 lobes of 15.4 mm for the 18 and 20 mm caps; set B, 5 lobes for 28 to 30 mm; set C, 6 lobes for 32 and 35 mm. It serves 7 of 11 with lotion, 1 mm spare height, push 9 to 21.7 N. The 3D check passes all 12 poses. We re-ran the contact FEA on every served cap: all 7 lock, first yield at 1.16 to 1.23 times design torque, law within 2 %. Dry, the tool serves all 11.

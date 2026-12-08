@@ -93,3 +93,49 @@ first yield / design torque 1.155–1.23 (`fea_check.json`). Contact law: see fi
 - 7: Fig. 2 / slide 5 labels moved outside the lobe with leader lines.
 - 8: slide 3 notes give the lexicographic order and why no budget is needed.
 Checks rerun: report 0 FAIL 0 WARN (abstract 148 words), deck 0 FAIL 0 WARN (580 s), talk and report numbers agree.
+
+# Second check (Dec 8, after fixes 2-8)
+
+## Verdict
+Ready to submit. Fixes 2-8 are confirmed in the files and on the slides; all checkers pass. One item from the first
+check is still open (no physical measurement), and the review found two small new ones on the slides.
+
+## Still open or new, most costly first
+1. **WEAK, open: no measurement** (report 4.6, 5; slides 11, 13). Unchanged from fix 1: the design is fragile only
+   to lotion friction (slips below 0.125), and 0.15 is a proxy. A tilt test (1 hour) is the single change that
+   would most improve the sim-to-real and results grades.
+2. **WEAK, new: the results slide hides the design** (slide 10, also 1 and 13). The angled render
+   `ring_search_lotion_h16_B_28_iso.png` shows the top plate; only slivers of the lobes are visible, so the slide
+   that reports the result does not show the lobe set. Fix: use `ring_search_lotion_h16_B_28_top.png` (top plate
+   hidden, all 5 lobes on the 28 mm cap) on slide 10; keep the angled view on the title slide. 5 minutes.
+3. **WEAK, new: the caps picture is small** (slide 2). `caps.png` is drawn for the 7.18 x 5.45 in slot but the
+   caps fill only its middle third; the labels are 18 pt, the caps about 1 cm tall on the screen. Fix: crop the
+   empty space above and below (ylim) or drop the 2-row layout to one row. 10 minutes.
+
+## Confirmed fixed
+| # | Check | Evidence |
+|---|---|---|
+| 2 | planning caps stated | title; abstract "a person's list of caps"; report 5 Setup; 8; slide 2 notes |
+| 3 | law version | design.json `contact_law.fea_runs` 281, `contact_law_note`; report 5 sentence |
+| 4 | motivation visual | slide 2 shows the 11 caps with torques |
+| 5 | design space on slide | slide 6 label "Radius 28-38 mm, 1-3 sets, 3-6 lobes: 23.5 % feasible" |
+| 6 | SOTA number | slide 4 "0 of 11 caps"; report 6 first sentence; notes 0.29 vs 0.14 |
+| 7 | figure labels | Fig. 2 / slide 5 labels outside the lobe with leaders |
+| 8 | objective order | slide 3 and 8 notes |
+
+## Rules and numbers (rerun)
+Deck: 0 FAIL 0 WARN, 580 s planned, notes about 9:22 at 140 wpm, smallest font 18 pt, all 13 items in titles,
+pseudocode on slide 9 (indentation present, 3 levels). Report: 0 FAIL 0 WARN, 148-word abstract, 17 of 17 sources
+local. compare_numbers.py: no quantity differs between talk and report (the 20 "close" pairs are different
+quantities). Traced: FEA verification 1.573 / 1.563 / 1.576 N m, penalty x3 1.458 (-6.8 %), T/N 0.2438
+(`sim/twist_grip/README.md`, checks table); random baseline median 5, max 6 on 4 of 20 seeds, feasible 0.235
+(`data/study/random_baseline.json`).
+
+## Not checked
+The deck was not rendered by PowerPoint or Keynote (both failed to export from a script); slides were drawn from
+the .pptx shapes with text wrapping and no text box overflowed. Open the deck once in PowerPoint before the talk.
+
+## Status after the second check's fixes
+- 2: slide 10 now shows `ring_search_lotion_h16_B_28_top.png` (all 5 lobes of set B on the 28 mm cap).
+- 3: `caps.png` redrawn in 3 rows at 5.4 x 5.45 in; the caps are about twice as large.
+- 1 (friction measurement) is still open. Deck rechecked: 0 FAIL 0 WARN, 580 s.
