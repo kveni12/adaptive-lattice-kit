@@ -63,7 +63,8 @@ class CamRingParams:
     nut_af: float = 5.6         # M3 nut pocket across flats
     nut_h: float = 2.6
     post_r_pos: float = 34.0    # spacer posts: radius and angle offset found clear of every lobe pose
-    post_ang: float = 37.0      #   (deg, from the first pivot at 90 deg, repeated every 120)
+    post_ang: float = 37.0      #   (deg from +x, absolute, repeated every 360/n_posts; opener_designer's
+                                #   place_posts measures from the first pivot at 90 deg, so it passes 90 + its angle)
     post_d: float = 8.0
     spring_cb_d: float = 6.0    # torsion spring counterbore in the lobe hub
     spring_cb_h: float = 3.0

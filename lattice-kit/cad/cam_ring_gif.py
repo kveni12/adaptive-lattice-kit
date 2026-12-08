@@ -81,7 +81,9 @@ def params_from_design(path):
     s = d["lobe_sets"][0]
     p = cr.CamRingParams(n_lobes=d["n_lobes"], lobe_h=d["plate_gap_lobe_h"], body_h=s["lobe_h"],
                          alpha_deg=s["alpha_deg"], cap_min=s["band_mm"][0], cap_max=s["band_mm"][1],
-                         lever_L=d["lever_L_mm"], post_r_pos=d["posts"]["post_r"], post_ang=d["posts"]["post_ang"])
+                         lever_L=d["lever_L_mm"], post_r_pos=d["posts"]["post_r"],
+                         n_posts=d["posts"]["n_posts"], plate_r=d["posts"]["plate_r"],
+                         post_ang=90.0 + d["posts"]["post_ang"])   # designer angle is from the first pivot
     return p, f"camring_designed_{d['profile']}.gif"
 
 

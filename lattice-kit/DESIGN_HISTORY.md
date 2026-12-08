@@ -21,6 +21,7 @@ This is the path from the proposal to the current design. Each change came from 
 | 12 | **Making the lotion search buildable** | `cam_lotion_sets.py` (hybrid: GP on all earlier FEA screens flexible lobe sets), `cam_lotion_cad.py` (below) | Two checks the searches lacked: all sets' pivot holes must fit on one plate, and the 1 mm lead-in chamfer carries no load. Under them BO and the LLM both serve 4. The hybrid serves 7 (FEA-checked), with 0.5–1 mm of spare height per set at 16 mm lobes; CAD built. The lead-in fix also raised the dry ring's lobes from 8 to 9 mm (still 11 of 11). | ...7 of 11 with lotion from one printable ring |
 | 13 | **Search inside the design tool, on a physical surrogate** | Line-contact law f = k(α)·R_eff fitted to all 252 FEA runs; exhaustive search over ring radius, set layout and lobe counts in `opener_designer.py`; new `cam_fea_check.py` (below) | The law fits the FEA to 1.8 % rms. With it, the tool alone finds the S6 lotion layout (7 caps, ≥ 1 mm spare at 16 mm lobes). FEA on every served cap: lotion 7 of 7 at 1.16–1.23×, dry 11 of 11 at 1.15–1.38× design torque; predictions within 6 %. | ...the person-specific tool now does the search |
 | 14 | **Dry end of the law checked across ring sizes** | 11 more FEA runs at 22.6° on a 28 mm ring; all FEA checks of designer rings now feed the fit; one angle × ring-radius term | At 22.6° k falls ~0.6 % per mm of ring radius (none at 7°). With the term, the law fits 281 runs at 1.8 % rms and the dry runs at 1.6 % (was 3.0 %); worst dry prediction −2.4 % in the fit, −4.1 % on the ro 37 check. The ro 28 dry ring passes 11 of 11 at 1.25–1.42×. | ...the law now holds across the rings the search picks |
+| 15 | **3D interference check on the printed parts** | `cad/check_ring_assembly.py`: poses each lobe set's STEP lobes on their pivots at every band end and served cap, and intersects them with each other, the plates, the posts and the cap | Found a bug: the designer measured post angles from the first pivot, the CAD from +x. In the 3-post rings the posts sat 90° off the validated spot; in the 16 mm lotion ring set B's lobes cut 29 mm³ into a post. Fixed and rebuilt 3 rings; all 4 built rings now pass every pose (lobes ≥ 0.6 mm from posts, ≥ 2.6 mm from each other). | ...the ring to print now fits together in 3D, not only in the 2D plan |
 
 ## Why each step followed from the one before
 
@@ -176,7 +177,7 @@ What it showed:
 - Peak stress is still creeping up about 3% per mesh refinement at the gusset fillet.
 
 **Next.**
-- Check the toggle CAD assembly for overlaps at 3 cap sizes.
+- Check the toggle CAD assembly for overlaps at 3 cap sizes. (Still open; the 3D check below is for the cam ring.)
 - Print the frame.
 - Measure clamp force against jaw setting, which checks the ~95 N/mm frame stiffness.
 - Measure TPU-on-PP friction with lotion: the 11/11 lotion result needs μ ≥ 0.08.
@@ -515,3 +516,50 @@ Figure: `figures/contact_law.png` (right panel now colored by ring radius).
 **Next.**
 - Print the 16 mm lotion ring (`design_tool/out/search_lotion_h16/`) and test with lotion.
 - The 13.75° group still has 3 runs, all at ro 32.
+
+## A 3D interference check on the built cam rings (`cad/check_ring_assembly.py`)
+
+**Why.** Every check so far was 2D (`cam_ring.plan()`, the designer's post clearance) or on one lobe (FEA). Nothing
+loaded the STEP files that get printed and put them together.
+
+**What it does.** For each lobe set in a `design.json`, it poses the set's lobes on their pivots touching the cap
+(as `cam_ring.assembly()` does) at both ends of the band and at every served cap. Then, solid against solid:
+lobe vs neighbouring lobe (gap and overlap volume), lobe vs posts and lever rib (gap), lobe vs top and bottom plates
+(overlap), lobe vs cap (overlap). It passes if no overlap exceeds 0.05 mm³ and every gap is at least 0.5 mm.
+
+    PY=../../fenicsx-sim/env/bin/python
+    $PY cad/check_ring_assembly.py design_tool/out/search_lotion_h16
+
+It is slow: about 80 CPU-minutes for a 3-set ring (most of it in OpenCascade distance calls; cropping the plates
+to each lobe saved only 14 %). Run it once per ring before printing, in the background.
+
+**What it found.** On the 16 mm lotion ring, the one marked to print next, set B failed at all 4 cap sizes: the
+lobes touched a spacer post (gap 0) and cut 28.8 mm³ into it. Sets A and C passed.
+
+Cause: `opener_designer.place_posts()` gives the post angle measured from the first pivot (which is at 90°), while
+`cam_ring.posts()` takes it from +x. So the CAD put every post 90° away from where the designer had checked it.
+With 4 posts that is the same pattern (90 is a multiple of 360/4), so the dry rings were fine. With 3 posts (all
+lotion rings) and 5 or 6 it is not.
+
+Fix: `build_cad` and `cam_ring_gif.py` now pass `90 + post_ang`. `cam_ring.py` is unchanged (its default ring
+and the gifs use absolute angles). The three 3-post rings were rebuilt from their existing `design.json` (not
+re-searched, so the FEA-checked lobe heights stand); only top and bottom changed, the lobes are identical.
+
+| ring | posts | poses | before the fix | after: min lobe-lobe / lobe-post gap |
+|---|---|---|---|---|
+| `search_lotion_h16` (to print) | 3 | 12 | 8 of 12 (set B into a post) | 12 of 12; 3.9 / 2.1 mm |
+| `lotion_S6` | 3 | 12 | not run | 12 of 12; 4.0 / 2.4 mm |
+| `test12_lotion` | 3 | 6 | not run | 6 of 6; 4.3 / 0.6 mm |
+| `test12_dry` | 4 | 11 | (not affected) | 11 of 11; 2.6 / 2.8 mm |
+
+The post-lobe gaps after the fix match the designer's 2D `clearance_mm` (2.11 mm for h16), so the 2D check is
+right once the angles agree. `test12_lotion` is the tightest (0.62 mm at a 27.5 mm cap); it is a test ring, not
+one to print. Results: `design_tool/out/*/assembly_check.json`.
+
+Side note: after a reboot, iCloud had offloaded some of the repo's STEP files and the fenicsx environment
+(`ls -lO` shows `dataless`); Python then hangs on import with no output. Reading the files back (`cat`) or
+`git show HEAD:path > path` fixes it.
+
+**Next.**
+- Print the 16 mm lotion ring (`design_tool/out/search_lotion_h16/`, rebuilt) and test with lotion.
+- Have `opener_designer` run this check after `build_cad` (now it is a separate step).

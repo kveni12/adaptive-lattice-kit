@@ -1,0 +1,139 @@
+{
+ "design": "../design_tool/out/search_lotion_h16",
+ "min_gap_required_mm": 0.5,
+ "rows": [
+  {
+   "set": "A",
+   "n_lobes": 4,
+   "cap_d": 17.5,
+   "lobe_lobe_gap": 5.26,
+   "lobe_lobe_overlap_mm3": 0.0,
+   "lobe_post_gap": 2.12,
+   "lobe_plate_overlap_mm3": 0.0,
+   "lobe_cap_overlap_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "set": "A",
+   "n_lobes": 4,
+   "cap_d": 18.0,
+   "lobe_lobe_gap": 3.87,
+   "lobe_lobe_overlap_mm3": 0.0,
+   "lobe_post_gap": 2.12,
+   "lobe_plate_overlap_mm3": 0.0,
+   "lobe_cap_overlap_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "set": "A",
+   "n_lobes": 4,
+   "cap_d": 20.0,
+   "lobe_lobe_gap": 5.32,
+   "lobe_lobe_overlap_mm3": 0.0,
+   "lobe_post_gap": 2.12,
+   "lobe_plate_overlap_mm3": 0.0,
+   "lobe_cap_overlap_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "set": "A",
+   "n_lobes": 4,
+   "cap_d": 20.5,
+   "lobe_lobe_gap": 7.31,
+   "lobe_lobe_overlap_mm3": 0.0,
+   "lobe_post_gap": 2.12,
+   "lobe_plate_overlap_mm3": 0.0,
+   "lobe_cap_overlap_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "set": "B",
+   "n_lobes": 5,
+   "cap_d": 27.5,
+   "lobe_lobe_gap": 7.93,
+   "lobe_lobe_overlap_mm3": 0.0,
+   "lobe_post_gap": 2.12,
+   "lobe_plate_overlap_mm3": 0.0,
+   "lobe_cap_overlap_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "set": "B",
+   "n_lobes": 5,
+   "cap_d": 28.0,
+   "lobe_lobe_gap": 6.39,
+   "lobe_lobe_overlap_mm3": 0.0,
+   "lobe_post_gap": 2.12,
+   "lobe_plate_overlap_mm3": 0.0,
+   "lobe_cap_overlap_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "set": "B",
+   "n_lobes": 5,
+   "cap_d": 30.0,
+   "lobe_lobe_gap": 7.5,
+   "lobe_lobe_overlap_mm3": 0.0,
+   "lobe_post_gap": 2.12,
+   "lobe_plate_overlap_mm3": 0.0,
+   "lobe_cap_overlap_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "set": "B",
+   "n_lobes": 5,
+   "cap_d": 30.5,
+   "lobe_lobe_gap": 9.53,
+   "lobe_lobe_overlap_mm3": 0.0,
+   "lobe_post_gap": 2.12,
+   "lobe_plate_overlap_mm3": 0.0,
+   "lobe_cap_overlap_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "set": "C",
+   "n_lobes": 6,
+   "cap_d": 31.5,
+   "lobe_lobe_gap": 6.88,
+   "lobe_lobe_overlap_mm3": 0.0,
+   "lobe_post_gap": 2.11,
+   "lobe_plate_overlap_mm3": 0.0,
+   "lobe_cap_overlap_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "set": "C",
+   "n_lobes": 6,
+   "cap_d": 32.0,
+   "lobe_lobe_gap": 5.26,
+   "lobe_lobe_overlap_mm3": 0.0,
+   "lobe_post_gap": 2.12,
+   "lobe_plate_overlap_mm3": 0.0,
+   "lobe_cap_overlap_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "set": "C",
+   "n_lobes": 6,
+   "cap_d": 35.0,
+   "lobe_lobe_gap": 6.54,
+   "lobe_lobe_overlap_mm3": 0.0,
+   "lobe_post_gap": 2.12,
+   "lobe_plate_overlap_mm3": 0.0,
+   "lobe_cap_overlap_mm3": 0.0,
+   "ok": true
+  },
+  {
+   "set": "C",
+   "n_lobes": 6,
+   "cap_d": 35.5,
+   "lobe_lobe_gap": 8.12,
+   "lobe_lobe_overlap_mm3": 0.0,
+   "lobe_post_gap": 2.12,
+   "lobe_plate_overlap_mm3": 0.0,
+   "lobe_cap_overlap_mm3": 0.0,
+   "ok": true
+  }
+ ],
+ "all_ok": true
+}

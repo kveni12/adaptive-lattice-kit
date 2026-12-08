@@ -509,7 +509,8 @@ def build_cad(d, outdir):
     base = dict(n_lobes=d["n_lobes"], extra_ns=tuple(sorted(set(d["lobe_counts"]))), n_posts=d["posts"]["n_posts"],
                 plate_r=d["posts"]["plate_r"],
                 lobe_h=gap_h, lead_in=LEAD_IN, lever_L=d["lever_L_mm"],
-                post_r_pos=d["posts"]["post_r"], post_ang=d["posts"]["post_ang"])
+                post_r_pos=d["posts"]["post_r"],
+                post_ang=90.0 + d["posts"]["post_ang"])   # place_posts: from the first pivot (90 deg); cam_ring: absolute
     files = {}
     cwd = os.getcwd()
     os.makedirs(outdir, exist_ok=True)
