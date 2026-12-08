@@ -239,3 +239,13 @@ Not rerun: FEA (stored outputs exist for every FEA claim), the random baseline (
 Found and fixed while building it: the cap torques in containers.csv had no code; `lattice-kit/data/datasets/cap_torques.py` now reproduces all 11 from the closures table (it uses the README's planning sizes; the guide's extra 30 mm row would raise C09 by 1-2 %, inside the ±20 % torque case). The report now says the torques come from one guide's table, not "eight guides".
 
 Final pass: deck 0 FAIL 0 WARN, report 0 FAIL 0 WARN (18 pages), 21/21 sources local, provenance 27/27, cap torques 0 mismatches.
+
+## Sixth check (Dec 8): reviewer notes on slides 2, 10 and 13
+
+| where | issue | fix | status |
+|---|---|---|---|
+| Slide 2 figure and notes | C11 torque shown as 1.2 N m (1.5 x 1.2 / 0.08 = 22.5 N would exceed the 22.2 N limit); the data value is 1.157 | caps figure labels now two decimals (0.40 to 1.16); notes say 0.40 to 1.16 N m; provenance claim `caps` checks the two-decimal text | fixed |
+| Slide 13 | "Needs friction >= 0.13" while the report gives 0.125 (lock rule) and 0.127 to 0.129 (FEA T/N) | bullet "Needs friction >= 0.13 (FEA; 0.125 rule)"; notes give both | fixed |
+| Slides 10 and 13 | picture shows only set B, text reports the 3-set ring | label "Set B ...: 1 of 3 sets" over each picture; slide 10 notes say the picture is set B | fixed |
+
+After the fixes: check_deck 0 FAIL, 0 WARN, notes 9:29; provenance 27 of 27 PASS. The "Next" bullets on slide 13 were merged into one to keep three lines of text; "Dry, the tool serves all 11", "The 3D check passes all 12 poses" and one sentence on slide 11 were cut from the notes for time. Slides were not rendered this time (Keynote did not answer AppleScript); the shapes on slides 2, 10 and 13 were checked in the .pptx instead. The report did not change.

@@ -15,7 +15,7 @@ text:
 - Lotion on the cap: less friction
 - Openers today: squeeze and turn at once
 notes:
-(Krishna) Small twist caps on serums, lotions and jars are hard to open with weak or painful hands. In Giordani's 2019 study, 6 of 14 older women gave up on the hardest package (giordani2019 pp. 68-69). Lotion on the cap lowers friction. Today's aids are rubber pads or fixed jaws: the hand has to squeeze and turn at the same time, and a jaw fits one size. On the right are the 11 caps we design for, to scale: 15 to 35 mm, opening torque 0.4 to 1.2 N m. They are a planning set of typical sizes with torques interpolated from a closures dataset, not one person's measured shelf. Our opener is a ring of lobes: you push a lever, the lobes wedge onto the cap, and the push itself makes the grip.
+(Krishna) Small twist caps on serums, lotions and jars are hard to open with weak or painful hands. In Giordani's 2019 study, 6 of 14 older women gave up on the hardest package (giordani2019 pp. 68-69). Lotion on the cap lowers friction. Today's aids are rubber pads or fixed jaws: the hand has to squeeze and turn at the same time, and a jaw fits one size. On the right are the 11 caps we design for, to scale: 15 to 35 mm, opening torque 0.40 to 1.16 N m. They are a planning set of typical sizes with torques interpolated from a closures dataset, not one person's measured shelf. Our opener is a ring of lobes: you push a lever, the lobes wedge onto the cap, and the push itself makes the grip.
 
 ## Problem statement: input and output
 items: problem, input-output
@@ -103,13 +103,13 @@ notes:
 ## Results: 7 of 11 caps, checked by FEA
 items: results
 seconds: 55
-figure: figures/ring_search_lotion_h16_B_28_top.png
+figure: figures/ring_search_lotion_h16_B_28_top.png | Set B, 5 lobes, 28 mm cap: 1 of 3 sets
 text:
 - 7 of 11 caps, push ≤ 21.7 N
 - FEA: 7 of 7 lock
 - Yield at ≥ 1.16 × torque
 notes:
-(Kathleen) The ring: pivot radius 38 mm; set A, 4 lobes of 15.4 mm for the 18 and 20 mm caps; set B, 5 lobes for 28 to 30 mm; set C, 6 lobes for 32 and 35 mm. It serves 7 of 11 with lotion, 1 mm spare height, push 9 to 21.7 N. The 3D check passes all 12 poses. We re-ran the contact FEA on every served cap: all 7 lock, first yield at 1.16 to 1.23 times design torque, law within 2 %. Dry, the tool serves all 11.
+(Kathleen) The ring: pivot radius 38 mm; set A, 4 lobes of 15.4 mm for the 18 and 20 mm caps; set B, 5 lobes for 28 to 30 mm; set C, 6 lobes for 32 and 35 mm; the picture shows set B on the 28 mm cap. Together the three sets serve 7 of 11 with lotion, 1 mm spare height, push 9 to 21.7 N. We re-ran the contact FEA on every served cap: all 7 lock, first yield at 1.16 to 1.23 times design torque, law within 2 %.
 
 ## Results: random search and robustness
 items: results
@@ -117,7 +117,7 @@ seconds: 40
 figure: figures/convergence.png | Random search, 20 seeds
 figure: figures/sensitivity.png | Margin when inputs change
 notes:
-(Kathleen) Left: random sampling with the same budget, 20 seeds: median 5 caps, 6 at best, never 7. Right: sensitivity of the margin, first-yield over opening torque. Torque plus or minus 20 %, PLA 20 % weaker, 0.3 mm print error: every case still opens all 7 without yield. Friction is the cliff: at 0.13 nothing changes, at 0.12 every lobe slips. So the first thing to measure is lotion friction on printed PLA.
+(Kathleen) Left: random sampling with the same budget, 20 seeds: median 5 caps, 6 at best, never 7. Right: sensitivity of the margin, first-yield over opening torque. Torque plus or minus 20 %, PLA 20 % weaker, 0.3 mm print error: every case still opens all 7 without yield. Friction is the cliff: at 0.13 nothing changes, at 0.12 every lobe slips.
 
 ## Comparison: same caps, same limits
 items: comparison
@@ -134,14 +134,13 @@ notes:
 ## Conclusions and future work
 items: conclusions, future-work
 seconds: 40
-figure: figures/ring_search_lotion_h16_B_28_iso.png
+figure: figures/ring_search_lotion_h16_B_28_iso.png | Set B on a 28 mm cap: 1 of 3 sets
 text:
 - 7 of 11 caps with lotion
-- Needs friction ≥ 0.13
-- Next: measure lotion friction
-- Next: print, torque-test
+- Needs friction ≥ 0.13 (FEA; 0.125 rule)
+- Next: measure friction, print, test
 notes:
-(Kathleen) From a person's caps the tool designs a printable ring in about a minute; with lotion it serves 7 of 11 caps, against 3 for the rules and 5 for random search, and the FEA confirms all 7. Limits: nothing printed yet; friction 0.15 is an estimate, below about 0.13 the lobes slip; C04 and C05 need another opener type. Next: measure lotion friction on printed PLA, print the ring and test C02, C03 and C07 to C11 with a torque gauge, and add a TPU face as a design variable.
+(Kathleen) From a person's caps the tool designs a printable ring in about a minute; with lotion it serves 7 of 11 caps, against 3 for the rules and 5 for random search, and the FEA confirms all 7. Limits: nothing printed yet; friction 0.15 is an estimate, and below 0.13 by the FEA force ratio, 0.125 by the lock rule, the lobes slip; C04 and C05 need another opener type. Next: measure lotion friction on printed PLA, print the ring and test C02, C03 and C07 to C11 with a torque gauge, and add a TPU face as a design variable.
 
 # Backup
 

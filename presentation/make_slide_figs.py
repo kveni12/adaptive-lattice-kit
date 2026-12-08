@@ -98,7 +98,7 @@ def fig_caps():
             d, h = float(r["cap_d_mm"]), float(r["cap_h_mm"])
             ax.add_patch(Rectangle((x, y0), d, h, color=mf.GREY))
             ax.text(x + d / 2, y0 - 1.5, r["id"], ha="center", va="top", fontsize=18)
-            ax.text(x + d / 2, y0 + h + 1, f"{float(r['torque_est_nm']):.1f}", ha="center", va="bottom", fontsize=18)
+            ax.text(x + d / 2, y0 + h + 1, f"{float(r['torque_est_nm']):.2f}", ha="center", va="bottom", fontsize=18)
             x += d + 6
     ax.text(0, 122, "Caps to scale; opening torque (N m)", fontsize=18, va="bottom")
     ax.set_xlim(-2, 126)

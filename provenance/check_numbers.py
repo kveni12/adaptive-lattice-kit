@@ -87,7 +87,7 @@ def _():
     d = [float(x["cap_d_mm"]) for x in r]; h = [float(x["cap_h_mm"]) for x in r]; t = [float(x["torque_est_nm"]) for x in r]
     return [("results", f"C01--C{len(r):02d}, {min(d):.0f}--{max(d):.0f}~mm diameter, {min(h):.0f}--{max(h):.0f}~mm tall"),
             ("results", f"({min(t):.2f}--{max(t):.2f}~N\\,m)"),
-            ("talk", f"{min(d):.0f} to {max(d):.0f} mm, opening torque {min(t):.1f} to {max(t):.1f} N m")]
+            ("talk", f"{min(d):.0f} to {max(d):.0f} mm, opening torque {min(t):.2f} to {max(t):.2f} N m")]
 
 
 @claim("push", "push limit 22.2 N = 5.0 lbf (Arthritis Foundation guide, p. 7)", "INPUT: af2024bottles p. 7",
