@@ -11,6 +11,17 @@ sets, then spare height, then a smaller ring (\cref{sec:optimization}). The chos
 checked in 3D for overlaps at every pose, and every served cap is re-run in the contact FEA
 (\cref{sec:results}).
 
+\paragraph{From sizing rules to a search.} Our first version sized each lobe set in closed form on a fixed 32~mm
+ring and looped only over the lobe count. Here the ring radius, the grouping of caps into sets, the lobe count and
+the body height of each set are all design variables (\cref{tab:space}), and the objective is stated as
+\cref{eq:problem}. We compare the search with the tools of the class run on the same caps: Bayesian optimization
+on a Gaussian-process surrogate of the FEA, an LLM that proposed and critiqued designs from FEA results, and a GP
+screen of lobe layouts (\cref{sec:comparison}).
+
+\paragraph{Tools.} The search, the CAD and the figures are Python; the FEA is DOLFINx. We used Claude Code to
+help write and debug this code, and checked it with the FEA verification of \cref{tab:verification} and an FEA
+re-run of every served cap.
+
 \begin{figure}[!htb]
   \centering
   \includegraphics[width=\linewidth]{figures/pipeline.pdf}

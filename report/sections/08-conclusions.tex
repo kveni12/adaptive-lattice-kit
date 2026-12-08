@@ -9,8 +9,18 @@ buildable, and none for the Makers Making Change opener and a rubber pad in our 
 cap confirmed the lock and first yield at 1.16--1.23 times the design torque, within 2\,\% of the contact law the
 search used. Dry, it serves all 11.
 
-The evidence supports these claims in 2D contact simulation with friction and torques taken from the literature
-and a closures dataset. It does not yet support them for a printed ring: nothing has been printed or measured. The
-sensitivity study says strength margins survive $\pm20\,\%$ errors in torque and material, but the lock fails if
-lotion friction on PLA is below 0.125, and our 0.15 is an estimate. Four of the 11 caps stay out of reach with
-plain PLA lobes and lotion; two of them, pump locks only 10~mm tall, cannot be served by any lobe height that fits.
+The evidence supports these claims in 2D contact simulation, with friction and torques taken from the literature
+and a closures dataset. It does not support the following.
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{That a printed ring opens these caps.} Nothing has been printed or measured; every number here is
+        from the contact law and the 2D FEA.
+  \item \textbf{That the ring locks with real lotion.} The lock needs lotion friction on PLA of at least 0.125
+        (\cref{sec:results}); our 0.15 is an estimate from the literature. The strength margins survive
+        $\pm20\,\%$ errors in torque and material, but not a lower friction.
+  \item \textbf{That it serves one person's shelf.} The 11 caps are typical sizes with torques interpolated by
+        diameter, not measured caps.
+  \item \textbf{That it serves every cap.} Four of the 11 stay out of reach with plain PLA lobes and lotion; two of
+        them, pump locks only 10~mm tall, cannot be served by any lobe height that fits.
+  \item \textbf{That the 2D model holds along the lobe height.} Bending over the height and the printed layers are
+        not modelled.
+\end{itemize}

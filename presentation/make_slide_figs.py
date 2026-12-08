@@ -18,7 +18,7 @@ import slidefig  # noqa: E402
 OUT = os.path.join(HERE, "figures")
 SLOT = {  # figure -> slide slot (w, h) in inches
     "representation": (12.13, 5.0),
-    "gallery": (12.13, 5.0),
+    "gallery": (7.18, 5.45),
     "model_checks": (12.13, 4.25),
     "constraints": (12.13, 5.45),
     "convergence": (5.92, 5.45),
@@ -107,10 +107,67 @@ def fig_caps():
     slidefig.save(fig, os.path.join(OUT, "caps.png"))
 
 
+def fig_comparison_slide():
+    """Horizontal bars of caps served, for the half-width slot next to the bullets."""
+    import json
+    import numpy as np
+    rnd = json.load(open(os.path.join(mf.STUDY, "random_baseline.json")))
+    rows = [("MMC opener", 0, 0, mf.BLACK), ("rubber pad", 0, 0, mf.GREY), ("sizing rules", 3, 0, mf.GREY),
+            ("random search", float(np.median(rnd["final"])), 0, mf.GREY), ("BO on FEA", 4, 141, mf.GREY),
+            ("LLM on FEA", 4, 70, mf.GREY), ("GP screen", 7, 32, mf.LIGHT), ("ours: exhaustive", 7, 0, mf.BLUE)]
+    fig, ax = slidefig.figure((7.18, 5.45))
+    y = np.arange(len(rows))[::-1]
+    ax.barh(y, [r[1] for r in rows], color=[r[3] for r in rows], height=0.62)
+    for yy, r in zip(y, rows):
+        lab = f"{r[1]:g}" + (f" ({r[2]} FEA)" if r[2] else "")
+        ax.text(r[1] + 0.15, yy, lab, va="center", fontsize=18)
+    ax.set_yticks(y, [r[0] for r in rows], fontsize=18)
+    ax.set_xlabel("caps served with lotion (of 11)")
+    ax.set_xlim(0, 11)
+    ax.set_xticks([0, 3, 7, 11])
+    slidefig.save(fig, os.path.join(OUT, "comparison_slide.png"))
+
+
+def fig_constraints_slide():
+    """Needed lobe height against the limit for each cap, horizontal, for the half-width slot."""
+    import json
+    import math
+    import numpy as np
+    od = mf.od
+    d = json.load(open(os.path.join(mf.H16, "design.json")))
+    caps = sorted(od.default_profile("lotion")["containers"], key=lambda c: (c["cap_d_mm"], c["id"]))
+    tan_a = d["tan_alpha"]
+    od.set_ro(d["ro_mm"])
+    f_y = od.contact_limit(math.degrees(math.atan(tan_a)), d["ro_mm"])
+    set_of = {i: s for s in d["lobe_sets"] for i in s["members"]}
+    fig, ax = slidefig.figure((7.18, 5.45))
+    y = np.arange(len(caps))[::-1]
+    for yy, c in zip(y, caps):
+        lim = min(16.0, c["cap_h_mm"] - 1.0)
+        T = od.SF_TORQUE * c["torque_Nm"]
+        n = set_of[c["id"]]["n_lobes"] if c["id"] in set_of else 6
+        need = T * 1000 / (n * c["cap_d_mm"] / 2 * tan_a) / f_y(c["cap_d_mm"] / 2) + od.LEAD_IN
+        ax.barh(yy, need, height=0.55, color=mf.BLUE if c["id"] in set_of else mf.GREY,
+                alpha=1 if c["id"] in set_of else 0.6)
+        ax.plot([lim, lim], [yy - 0.38, yy + 0.38], color=mf.BLACK, lw=3)
+    ax.set_yticks(y, [f"{c['id']}  {c['cap_d_mm']:g} mm" for c in caps], fontsize=18)
+    ax.set_xlabel("lobe height needed (mm)")
+    ax.set_xlim(0, 22)
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=mf.BLUE, label="served"), Patch(color=mf.GREY, alpha=0.6, label="not served"),
+                       Line2D([], [], color=mf.BLACK, lw=3, label="limit")], loc="lower right", fontsize=18)
+    slidefig.save(fig, os.path.join(OUT, "constraints_slide.png"))
+
+
 mf.figure, mf.save = figure, save
 if __name__ == "__main__":
     if sys.argv[1:] == ["caps"]:
         fig_caps()
+        sys.exit()
+    if sys.argv[1:] == ["halves"]:
+        fig_comparison_slide()
+        fig_constraints_slide()
         sys.exit()
     for name in sys.argv[1:] or list(SLOT):
         _current["name"] = name

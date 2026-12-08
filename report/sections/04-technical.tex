@@ -81,15 +81,16 @@ feasible designs drawn at random.
   \caption{Design variables. The spiral angle is not a variable: \cref{eq:lock} fixes it from $\mu$.}
   \label{tab:space}
   \small
-  \begin{tabular}{llp{3.3cm}p{5.0cm}}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llllp{4.6cm}}
     \toprule
-    Symbol & Meaning & Range & Why this range \\
+    Symbol & Meaning & Type & Range & Why this range \\
     \midrule
-    $r_o$ & pivot-circle radius & 28--38~mm, step 0.5 & the range of the FEA runs behind the law \\
-    $S$ & number of lobe sets & 1--3 & each extra set is a part to swap \\
-    $(i_s, j_s)$ & caps of set $s$ & contiguous runs of the sorted caps & one lobe covers a range of radii \\
-    $n_s$ & lobes in set $s$ & 3--6 & 3 is the fewest that centre a cap; 6 the most built so far \\
-    $b_s$ & lobe body height & 6--16~mm & 16~mm is the plate gap \\
+    $r_o$ & pivot-circle radius & discrete, mm & 28--38, step 0.5 & the range of the FEA runs behind the law \\
+    $S$ & number of lobe sets & integer & 1--3 & each extra set is a part to swap \\
+    $(i_s, j_s)$ & caps of set $s$ & index pair & runs of sorted caps & one lobe covers a range of radii \\
+    $n_s$ & lobes in set $s$ & integer & 3--6 & 3 is the fewest that centre a cap; 6 the most built \\
+    $b_s$ & lobe body height & continuous, mm & 6--16 & 16~mm is the plate gap \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -113,11 +114,28 @@ brings the lobe to the cap; the cap torque is then raised in steps. Each run ret
 slips, the ratio $T/N$, and the torque $\tau_y$ at which the von Mises stress first reaches the PLA yield stress of
 40~MPa. One run takes 490--900~s on one core.
 
-\paragraph{Verification.} Halving the mesh size twice (0.08, 0.04, 0.02~mm) moved $\tau_y$ from 1.573 to 1.563 to
-1.576~N\,m (under 1\,\%). Tripling the penalty lowered it by 6.8\,\%, which is why we size with a 1.1 contact
-margin. Meshing all three lobes of a ring gave the same $\tau_y$ as one lobe (1.5731~N\,m), and doubling the
-seating moment changed it by 0.4\,\%. At $13.75^\circ$ the FEA ratio $T/N$ was 0.2438 against
-$\tan\alpha = 0.2447$ in theory. The lock rule held in every test (\cref{fig:model-checks}, right): at
+\paragraph{Verification.} \Cref{tab:verification} lists the checks of the FEA. The mesh changes $\tau_y$ by under
+1\,\%. Tripling the penalty lowered it by 6.8\,\%, which is why we size with a 1.1 contact margin.
+
+\begin{table}[!htb]
+  \centering
+  \caption{Verification of the contact FEA (one lobe at $13.75^\circ$, $r_o = 32$~mm unless stated).}
+  \label{tab:verification}
+  \small
+  \begin{tabular}{lll}
+    \toprule
+    Check & Result & Change \\
+    \midrule
+    mesh size 0.08 / 0.04 / 0.02~mm & $\tau_y$ = 1.573 / 1.563 / 1.576~N\,m & $<1\,\%$ \\
+    contact penalty $\times 3$ & $\tau_y$ lower & $-6.8\,\%$ \\
+    three lobes meshed instead of one & $\tau_y$ = 1.5731~N\,m, same as one lobe & 0\,\% \\
+    seating moment $\times 2$ & $\tau_y$ & 0.4\,\% \\
+    force ratio $T/N$ against $\tan\alpha$ & 0.2438 against 0.2447 & $-0.4\,\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+ The lock rule held in every test (\cref{fig:model-checks}, right): at
 $22.6^\circ$, $\mu = 0.45$ locks and $\mu = 0.40$ slips; at $13.75^\circ$, $\mu = 0.5$ locks and $\mu = 0.15$
 slips; at $8^\circ$, $\mu = 0.15$ locks; at $30^\circ$, $\mu = 0.5$ slips.
 
@@ -216,11 +234,16 @@ cap.
 \subsection{Sim-to-real gap}
 \label{sec:sim2real}
 
-Nothing has been printed or measured yet, so we bound the gap with a sensitivity study on the FEA results of the
-ring we found. The margin of a cap is $m_i = \tau_{y,i}/\tau_i$, the FEA first-yield torque over the opening
+The gap of a ring on cap $i$ is the first-yield torque of the printed ring minus that of the model,
+\begin{equation}
+  \delta_i(\mathbf{x}) = \tau_{y,i}^{\mathrm{real}}(\mathbf{x}) - \tau_{y,i}(\mathbf{x}),
+  \label{eq:gap}
+\end{equation}
+together with whether the printed ring locks at all. Nothing has been printed, so $\delta_i$ was not measured; we
+bound it with a sensitivity study on the FEA results of the ring we found. The margin of a cap is $m_i = \tau_{y,i}/\tau_i$, the FEA first-yield torque over the opening
 torque; it must stay above 1 for the cap to open without yielding the lobe, and the design asks for 1.5 plus the
-1.1 contact margin. We scaled $\tau_y$ or $\tau_i$ by each uncertain input and re-checked the lock rule:
-\begin{itemize}[leftmargin=*,nosep]
+1.1 contact margin. We scaled $\tau_y$ or $\tau_i$ by each uncertain input and re-checked the lock rule. What the study covers:
+\begin{enumerate}[leftmargin=*,nosep]
   \item \emph{Friction.} Our $\mu = 0.15$ with lotion is a proxy from published tests of PLA on steel and polymer
         pairs (range 0.10--0.22); no lotion-on-PLA value was found. Below $\mu = \tan\alpha = 0.125$ the lobes
         slip, whatever their strength.
@@ -229,6 +252,12 @@ torque; it must stay above 1 for the cap to open without yielding the lobe, and 
   \item \emph{Material.} Printed PLA's yield stress varies with print settings; we tried $-10$ and $-20\,\%$.
   \item \emph{Print error.} $\pm0.3$~mm on the lobe body height (the load-bearing height changes by the same).
   \item \emph{Model error.} The law at its worst residual on the lotion runs ($-5.5\,\%$).
-\end{itemize}
-The FEA is 2D, so it leaves out bending of the lobe along its height, a cap wall that deforms, and printed layers.
+\end{enumerate}
+What the model leaves out:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item bending of the lobe along its height (the FEA is 2D plane stress);
+  \item a cap wall that deforms (the cap is rigid);
+  \item printed layers and their weaker bonds (PLA is isotropic in the model);
+  \item wear and creep of the lobe face over repeated use.
+\end{enumerate}
 \Cref{sec:results} gives the margins.

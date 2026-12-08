@@ -1,7 +1,7 @@
 \section{Comparison to the state of the art}
 \label{sec:comparison}
 
-\Cref{fig:comparison} compares, on the same 11 caps with lotion and the same limits, published openers, the
+\Cref{fig:comparison,tab:comparison} compare, on the same 11 caps with lotion and the same limits, published openers, the
 baselines and the searches. Every design is scored by the same rule (\cref{eq:served}); the searches that used the
 FEA directly were re-scored with the plate rule and the 1~mm lead-in, which they had not modelled.
 
@@ -13,6 +13,28 @@ FEA directly were re-scored with the plate rule and the 1~mm lead-in, which they
   spent by each search are given on its bar.}
   \label{fig:comparison}
 \end{figure}
+
+\begin{table}[!htb]
+  \centering
+  \caption{Comparison on one metric: caps served with lotion (of 11), same caps, limits and scoring
+  (\cref{eq:served}). Evaluations: designs scored by a cheap model (the contact law, or the GP for the screen); FEA: contact FEA runs spent in the search.}
+  \label{tab:comparison}
+  \small
+  \begin{tabular}{lrrr}
+    \toprule
+    Method & Caps served & Evaluations & FEA runs \\
+    \midrule
+    Makers Making Change opener \citep{mmc2022bottle} & 0 & -- & -- \\
+    rubber-pad gripper & 0 & -- & -- \\
+    sizing rules (greedy, $r_o$ 32~mm) & 3 & 1 & 0 \\
+    random sampling, median of 20 seeds (best) & 5 (6) & 6,400 & 0 \\
+    Bayesian optimization on a GP of the FEA & 4 & -- & 141 \\
+    LLM proposing and critiquing designs & 4 & -- & 70 \\
+    GP screen of layouts (S6) & 7 & 32,248 & 32 \\
+    exhaustive search on the contact law (ours) & \textbf{7} & 6,397 & 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \paragraph{Published openers.} No published opener reports how many caps of a given set it opens, so we scored
 them in our own model. The Makers Making Change opener \citep{mmc2022bottle} serves none of the caps in our model of
