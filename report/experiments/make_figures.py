@@ -101,7 +101,7 @@ def fig_representation():
     ax.annotate("$r_o$", xy=P * 0.2, xytext=(-34, 4), fontsize=9, ha="left", va="center", arrowprops=arr)
     ax.annotate("contact C\nnormal at $\\alpha$ to PC", xy=C, xytext=(16, C[1] - 6), fontsize=8, ha="left",
                 va="center", arrowprops=arr)
-    ax.text(0, -9, "cap, radius $R$", fontsize=8, ha="center", color="white")
+    ax.text(0, -8, "cap\nradius $R$", fontsize=8, ha="center", va="center", color="white", linespacing=1.0)
     ax.set_title("one lobe (log spiral)", fontsize=9)
     ax.set_xlim(-35, 40)
     ax.set_ylim(-16, 46)

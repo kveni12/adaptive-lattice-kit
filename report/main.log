@@ -619,13 +619,29 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 (mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
-) (sections/00-abstract) (sections/01-introduction
+)
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 3
+6.
+ (t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 36.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 36.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 36.
+ (sections/00-abstract) (sections/01-introduction
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10.95> on input line 22.
- [1
 
-])
-(sections/02-related-work [2]) (sections/03-overview [3]
+[1
+
+]) (sections/02-related-work [2]) (sections/03-overview [3]
 File: figures/pipeline.pdf Graphic file (type pdf)
 <use figures/pipeline.pdf>
 )
@@ -633,12 +649,6 @@ File: figures/pipeline.pdf Graphic file (type pdf)
 File: figures/representation.pdf Graphic file (type pdf)
 <use figures/representation.pdf>
  [5]
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 85.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 85.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 85.
 File: figures/gallery.pdf Graphic file (type pdf)
 <use figures/gallery.pdf>
  [6]
@@ -647,18 +657,7 @@ File: figures/model_checks.pdf Graphic file (type pdf)
  [7]
 Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
 put line 206.
- [8]
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 2
-51.
- (t1lmtt.fd
-File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `lmtt' (encoding: T1).
-(microtype)             For optimal results, create family-specific settings.
-(microtype)             See the microtype manual for details.
-) (sections/05-results
-[9]
+ [8] [9]) (sections/05-results
 File: figures/ring_search_lotion_h16_A_20_iso.png Graphic file (type bmp)
 <figures/ring_search_lotion_h16_A_20_iso.png>
 File: figures/ring_search_lotion_h16_B_28_iso.png Graphic file (type bmp)
@@ -673,23 +672,24 @@ File: figures/ring_search_lotion_h16_C_35_top.png Graphic file (type bmp)
 <figures/ring_search_lotion_h16_C_35_top.png>
 File: figures/constraints.pdf Graphic file (type pdf)
 <use figures/constraints.pdf>
+ [10]
 File: figures/convergence.pdf Graphic file (type pdf)
 <use figures/convergence.pdf>
- [10] [11]
+
+[11]
 File: figures/fea_check.pdf Graphic file (type pdf)
 <use figures/fea_check.pdf>
 File: figures/sensitivity.pdf Graphic file (type pdf)
 <use figures/sensitivity.pdf>
- [12]
 File: figures/friction_robust.pdf Graphic file (type pdf)
 <use figures/friction_robust.pdf>
-) (sections/06-comparison
+) (sections/06-comparison [12]
 File: figures/comparison.pdf Graphic file (type pdf)
 <use figures/comparison.pdf>
- [13] [14]) (sections/07-ablations
-[15]) (sections/08-conclusions) (sections/09-future-work [16]) (main.bbl
-[17]) [18] (main.aux)
+ [13] [14]) (sections/07-ablations [15])
+(sections/08-conclusions) (sections/09-future-work [16]) (main.bbl [17])
+[18] (main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 361218CDD967FADDE840B085747395BF;2576.
  )
-Output written on main.xdv (18 pages, 105456 bytes).
+Output written on main.xdv (18 pages, 106936 bytes).

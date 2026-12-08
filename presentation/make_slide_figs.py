@@ -56,7 +56,7 @@ def save(fig, path):
             continue
         if name == "gallery" and txt.startswith("serves"):
             t.set_text(txt.split("\n")[0])
-        if name == "representation" and txt.startswith("cap, radius"):
+        if name == "representation" and txt.startswith("cap\nradius"):
             t.set_text("cap")
         if name == "sensitivity" and (txt in SHORT or txt.startswith("law at its worst residual")):
             t.set_text(mf.short(txt))

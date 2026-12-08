@@ -215,7 +215,7 @@ cap.
       \For{every run of caps $i..j$ with swing $\phi \le 130^\circ$}
         \For{$n = 3, \dots, 6$}
           \State \textbf{break} if neighbouring lobes come within 1~mm on any cap of the run
-          \State $(\text{served}, b_{lo}, b_{hi}) \gets$ largest group of the run one body height can serve \Comment{\cref{eq:served}}
+          \State $(\text{served}, b_{lo}, b_{hi}) \gets$ largest group one body height serves \Comment{\cref{eq:served}}
           \State add $(i, j, n, \text{served}, b_{lo}, b_{hi})$ to $O$ if caps $i$ and $j$ are served
         \EndFor
       \EndFor
