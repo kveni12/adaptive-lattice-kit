@@ -1,5 +1,5 @@
 ---
-title: A Cam-Ring Cap Opener Designed from a Person's Own Caps
+title: A Cam-Ring Cap Opener Designed from a Person's List of Caps
 members: Krishna Parvataneni, Kathleen Zhang
 course: 6.4420 Computational Design and Fabrication
 date: December 10, 2026
@@ -9,13 +9,13 @@ figure: figures/ring_search_lotion_h16_B_28_iso.png
 ## Motivation
 items: motivation
 seconds: 40
-figure: figures/ring_search_lotion_h16_B_28_top.png
+figure: figures/caps.png
 text:
 - **6 of 14** older women: package not opened
 - Lotion on the cap: less friction
 - Openers today: squeeze and turn at once
 notes:
-Small twist caps on serums, lotions and jars are hard to open with weak or painful hands. In Giordani's 2019 study, 6 of 14 older women could not open the hardest package within 60 seconds (giordani2019 p. 68). Lotion on the cap lowers friction. Today's aids are rubber pads or fixed jaws: the hand has to squeeze and turn at the same time, and a jaw fits one size. Our opener is a ring of lobes: you push a lever, the lobes wedge onto the cap, and the push itself makes the grip.
+Small twist caps on serums, lotions and jars are hard to open with weak or painful hands. In Giordani's 2019 study, 6 of 14 older women could not open the hardest package within 60 seconds (giordani2019 p. 68). Lotion on the cap lowers friction. Today's aids are rubber pads or fixed jaws: the hand has to squeeze and turn at the same time, and a jaw fits one size. On the right are the 11 caps we design for, to scale: 15 to 35 mm, opening torque 0.4 to 1.2 N m. They are a planning set of typical sizes with torques interpolated from a closures dataset, not one person's measured shelf. Our opener is a ring of lobes: you push a lever, the lobes wedge onto the cap, and the push itself makes the grip.
 
 ## Problem statement: input and output
 items: problem, input-output
@@ -28,19 +28,19 @@ flow:
 - out: Ring: radius, lobe sets
 - out: STEP parts, FEA check
 notes:
-Given a person's caps - diameter, height and opening torque - the friction between lobe and cap, and a push limit of 22.2 N at an 80 mm lever (Arthritis Foundation guide, under 5 lbf, af2024bottles p. 4), find the ring that serves the most caps. Served means the lobes lock, they do not yield at 1.5 times the opening torque, the parts fit on one plate pair and the lobes fit under the cap. Output: the ring radius, lobe sets with counts and heights, printable STEP parts and an FEA check of every served cap. Our test case: 11 caps, 15 to 35 mm, with lotion, friction 0.15.
+Given a person's caps - diameter, height and opening torque - the friction between lobe and cap, and a push limit of 22.2 N at an 80 mm lever (Arthritis Foundation guide, under 5 lbf, af2024bottles p. 4), find the ring that serves the most caps. Served means the lobes lock, they do not yield at 1.5 times the opening torque, the parts fit on one plate pair and the lobes fit under the cap. Output: the ring radius, lobe sets with counts and heights, printable STEP parts and an FEA check of every served cap. Our test case: 11 caps, 15 to 35 mm, with lotion, friction 0.15. Ties are broken in order by fewest lobe sets, up to 1 mm spare height, then the smallest ring; the search is exhaustive, so there is no evaluation budget to set.
 
 ## State of the art
 items: sota
 seconds: 55
 table:
 | Prior work | Grip | Ours differs |
-| Makers Making Change 2022 | Squeeze jaw | Push grips |
+| Makers Making Change 2022 | Squeeze jaw | 0 of 11 caps |
 | Wolniakowski, JIRS 2017 | Robot fingers | Friction lock |
 | Park, Front. Bioeng. 2023 | Orthosis | Cap list input |
 | Bonney, SIAM Rev. 1998 | Cam spiral | Around a cap |
 notes:
-The closest open design is the Makers Making Change Bottle Opener (mmc2022bottle): a printed C-shaped jaw you squeeze, five sizes. In our model of it, closing its 1 mm clearance alone takes about 24 N of squeeze, so it serves none of our 11 caps. Wolniakowski et al. 2017 optimize robot gripper fingers for an object with dynamic grasp simulation; Park and Park 2023 personalize a printed hand orthosis for one stroke survivor. Like them we design for one person's objects, but our objects are a list of caps and the failure is contact yield of a printed lobe. The lobe shape comes from climbing cams (Jardine 1980 patent; Bonney et al. 1998 derive the log spiral): it locks when tan alpha is below the friction coefficient.
+The closest open design is the Makers Making Change Bottle Opener (mmc2022bottle): a printed C-shaped jaw you squeeze, five sizes. No published opener reports caps served on a cap set, so we scored it in our model: its design rationale predicts 0.29 mm of jaw closure per mm of squeeze, our 2D FEA gives 0.14, and closing its 1 mm clearance alone takes about 24 N of squeeze, so it serves none of our 11 caps. Wolniakowski et al. 2017 optimize robot gripper fingers for an object with dynamic grasp simulation; Park and Park 2023 personalize a printed hand orthosis for one stroke survivor. Like them we design for one person's objects, but our objects are a list of caps and the failure is contact yield of a printed lobe. The lobe shape comes from climbing cams (Jardine 1980 patent; Bonney et al. 1998 derive the log spiral): it locks when tan alpha is below the friction coefficient.
 
 ## Design representation: a ring of lobe sets
 items: representation
@@ -52,7 +52,7 @@ One lobe is a log spiral about its pivot P on a circle of radius r_o. Its contac
 ## Design space: 1.41 million rings
 items: design-space
 seconds: 45
-figure: figures/gallery.png
+figure: figures/gallery.png | Radius 28-38 mm, 1-3 sets, 3-6 lobes: 23.5 % feasible
 notes:
 Variables: pivot radius 28 to 38 mm in 0.5 mm steps; up to 3 sets, each a run of the caps sorted by size; 3 to 6 lobes per set; body height 6 to 16 mm. That is 1,413,720 raw designs. Constraints: lobe swing at most 130 degrees, lobes at least 1 mm apart on every cap, all sets' pivot holes at least 7.5 mm apart on one plate, posts clear of every set. 23.5 % of uniform samples are feasible. Here are 12 feasible ones drawn at random, with how many caps each serves with lotion: mostly 1 or 2.
 
@@ -73,7 +73,7 @@ items: objectives
 seconds: 40
 figure: figures/constraints.png
 notes:
-Each lobe must carry N = 1.5 tau / (n R tan alpha). The law turns that into a lobe height. A cap is served if that height plus the 1 mm lead-in fits under the cap height minus 1 mm and under 16 mm. Objective, in order: most caps served, then fewest sets, then up to 1 mm spare height, then smallest ring. This plot is the final ring: blue bars are served caps under their black limits. C04 and C05 are 10 mm pump locks: even 6 lobes need more than the 9 mm they leave.
+Each lobe must carry N = 1.5 tau / (n R tan alpha). The law turns that into a lobe height. A cap is served if that height plus the 1 mm lead-in fits under the cap height minus 1 mm and under 16 mm. Same as report Eq. 9: a lexicographic objective, no budget limit needed because the search is exhaustive (6,397 candidates). Objective, in order: most caps served, then fewest sets, then up to 1 mm spare height, then smallest ring. This plot is the final ring: blue bars are served caps under their black limits. C04 and C05 are 10 mm pump locks: even 6 lobes need more than the 9 mm they leave.
 
 ## Inverse design: exhaustive search
 items: inverse-design

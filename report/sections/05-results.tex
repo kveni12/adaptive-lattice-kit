@@ -1,14 +1,18 @@
 \section{Results}
 \label{sec:results}
 
-\paragraph{Setup.} We ran the tool on 11 twist caps from serum, dropper, lotion and jar packages (C01--C11,
-15--35~mm diameter, 10--22~mm tall, opening torque 0.40--1.16~N\,m), with lotion on the cap ($\mu = 0.15$,
+\paragraph{Setup.} We ran the tool on a planning set of 11 twist caps of serum, dropper, lotion and jar packages
+(C01--C11, 15--35~mm diameter, 10--22~mm tall). The caps are typical sizes, not measured from one person's shelf,
+and their opening torques (0.40--1.16~N\,m) are planning values interpolated by diameter from a closures dataset;
+measured caps would only change the input file, and the search reruns in about a minute. We assumed lotion on the cap ($\mu = 0.15$,
 $\alpha = 7.125^\circ$), a 16~mm plate gap, an 80~mm lever and a 22.2~N push limit.
 
 \paragraph{The ring found.} The search returns $r_o = 38$~mm with three lobe sets (\cref{fig:rings}): set A,
 4 lobes of 15.4~mm for C02 and C03 (18 and 20~mm caps); set B, 5 lobes of 12.8~mm for C07--C09 (28--30~mm); set C,
 6 lobes of 10.4~mm for C10 and C11 (32 and 35~mm). It serves 7 of the 11 caps with 0.99~mm of spare height on the
-tightest set, at a push of 9.0 to 21.7~N. The 12 pivot holes are 7.9~mm apart. \Cref{fig:constraints} shows why the
+tightest set, at a push of 9.0 to 21.7~N. The 12 pivot holes are 7.9~mm apart. The parts were built from a run of the search with the 252-run fit of
+\cref{eq:law}; rerun with the 281-run fit it picks the same layout and lobe counts, and the built bodies sit inside
+the new height windows (set A: 15.4~mm in 15.01--16.0~mm). \Cref{fig:constraints} shows why the
 other four are out: C04 and C05 are pump-lock caps only 10~mm tall, and with lotion they would need 10.1 and 10.6~mm
 of lobe body even with 6 lobes, more than the 9~mm the cap leaves; C01 and C06 would each need a set of their own,
 and three sets are already used. The 3D check of the built parts found no overlap in any of the 12 poses (each set

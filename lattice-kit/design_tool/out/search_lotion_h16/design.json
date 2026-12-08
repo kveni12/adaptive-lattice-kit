@@ -7,9 +7,10 @@
  "method": "search (ro, set layout, lobe counts)",
  "ro_mm": 38.0,
  "contact_law": {
-  "k0": 2.1274,
-  "k1": -0.04157,
-  "fea_runs": 252,
+  "k0": 2.125,
+  "k1": -0.04162,
+  "k2": -0.000523,
+  "fea_runs": 281,
   "rms": 0.018,
   "extrapolated": false
  },
@@ -39,8 +40,8 @@
    "n_lobes": 4,
    "lobe_h": 15.4,
    "window_mm": [
-    14.99,
-    16
+    15.01,
+    16.0
    ],
    "served": [
     "C02",
@@ -50,12 +51,12 @@
    "per_cap": {
     "C02": {
      "N_per_lobe": 160.0,
-     "h_needed": 13.99,
+     "h_needed": 14.01,
      "cap_h": 20.0
     },
     "C03": {
      "N_per_lobe": 171.0,
-     "h_needed": 13.93,
+     "h_needed": 13.96,
      "cap_h": 22.0
     }
    }
@@ -76,7 +77,7 @@
    "n_lobes": 5,
    "lobe_h": 12.8,
    "window_mm": [
-    11.82,
+    11.84,
     14.0
    ],
    "served": [
@@ -88,17 +89,17 @@
    "per_cap": {
     "C07": {
      "N_per_lobe": 159.4,
-     "h_needed": 10.82,
+     "h_needed": 10.84,
      "cap_h": 15.0
     },
     "C08": {
      "N_per_lobe": 159.4,
-     "h_needed": 10.82,
+     "h_needed": 10.84,
      "cap_h": 18.0
     },
     "C09": {
      "N_per_lobe": 161.6,
-     "h_needed": 10.68,
+     "h_needed": 10.7,
      "cap_h": 21.0
     }
    }
@@ -118,7 +119,7 @@
    "n_lobes": 6,
    "lobe_h": 10.4,
    "window_mm": [
-    9.82,
+    9.84,
     11.0
    ],
    "served": [
@@ -129,12 +130,12 @@
    "per_cap": {
     "C10": {
      "N_per_lobe": 136.3,
-     "h_needed": 8.82,
+     "h_needed": 8.84,
      "cap_h": 12.0
     },
     "C11": {
      "N_per_lobe": 132.6,
-     "h_needed": 8.42,
+     "h_needed": 8.44,
      "cap_h": 14.0
     }
    }
@@ -203,5 +204,6 @@
    "lobe_C.step",
    "lobe_C.stl"
   ]
- }
+ },
+ "contact_law_note": "refreshed Dec 8 with the 281-run law (r_o term); same layout and lobe counts; the search would now centre set A at 15.5 mm, the built 15.4 mm body is inside its window"
 }

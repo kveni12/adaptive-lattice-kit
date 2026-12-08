@@ -1,0 +1,465 @@
+{
+ "file": "/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/presentation/deck.pptx",
+ "slide_size": [
+  13.333,
+  7.5
+ ],
+ "slides": [
+  {
+   "n": 1,
+   "title": "A Cam-Ring Cap Opener Designed from a Person's Own Caps",
+   "backup": false,
+   "words": 13,
+   "lines": 3,
+   "min_pt": 20.0,
+   "pictures": [
+    {
+     "name": "Picture 3",
+     "ppi": 192,
+     "stretch": 1.0,
+     "size_in": [
+      5.2,
+      4.01
+     ],
+     "off_theme": 0.0
+    }
+   ],
+   "videos": 0,
+   "notes_words": 0,
+   "items": [],
+   "pseudocode": false,
+   "table_words": 0,
+   "years": 1
+  },
+  {
+   "n": 2,
+   "title": "Motivation",
+   "backup": false,
+   "words": 21,
+   "lines": 3,
+   "min_pt": 28.0,
+   "pictures": [
+    {
+     "name": "Picture 4",
+     "ppi": 230,
+     "stretch": 1.0,
+     "size_in": [
+      5.45,
+      5.45
+     ],
+     "off_theme": 0.0
+    }
+   ],
+   "videos": 0,
+   "notes_words": 93,
+   "items": [
+    "motivation"
+   ],
+   "pseudocode": false,
+   "table_words": 0,
+   "years": 0
+  },
+  {
+   "n": 3,
+   "title": "Problem statement: input and output",
+   "backup": false,
+   "words": 19,
+   "lines": 0,
+   "min_pt": 24.0,
+   "pictures": [
+    {
+     "name": "Picture 3",
+     "ppi": 324,
+     "stretch": 1.0,
+     "size_in": [
+      12.13,
+      0.75
+     ],
+     "off_theme": 0.0
+    }
+   ],
+   "videos": 0,
+   "notes_words": 109,
+   "items": [
+    "problem",
+    "input-output"
+   ],
+   "pseudocode": false,
+   "table_words": 0,
+   "years": 0
+  },
+  {
+   "n": 4,
+   "title": "State of the art",
+   "backup": false,
+   "words": 0,
+   "lines": 0,
+   "min_pt": 24.0,
+   "pictures": [],
+   "videos": 0,
+   "notes_words": 127,
+   "items": [
+    "sota"
+   ],
+   "pseudocode": false,
+   "table_words": 37,
+   "years": 4
+  },
+  {
+   "n": 5,
+   "title": "Design representation: a ring of lobe sets",
+   "backup": false,
+   "words": 0,
+   "lines": 0,
+   "min_pt": 36.0,
+   "pictures": [
+    {
+     "name": "Picture 3",
+     "ppi": 200,
+     "stretch": 1.0,
+     "size_in": [
+      12.13,
+      5.0
+     ],
+     "off_theme": 0.0
+    }
+   ],
+   "videos": 0,
+   "notes_words": 106,
+   "items": [
+    "representation"
+   ],
+   "pseudocode": false,
+   "table_words": 0,
+   "years": 0
+  },
+  {
+   "n": 6,
+   "title": "Design space: 1.41 million rings",
+   "backup": false,
+   "words": 0,
+   "lines": 0,
+   "min_pt": 36.0,
+   "pictures": [
+    {
+     "name": "Picture 3",
+     "ppi": 200,
+     "stretch": 1.0,
+     "size_in": [
+      12.13,
+      5.0
+     ],
+     "off_theme": 0.0
+    }
+   ],
+   "videos": 0,
+   "notes_words": 101,
+   "items": [
+    "design-space"
+   ],
+   "pseudocode": false,
+   "table_words": 0,
+   "years": 0
+  },
+  {
+   "n": 7,
+   "title": "Design to performance: FEA and a contact law",
+   "backup": false,
+   "words": 14,
+   "lines": 0,
+   "min_pt": 20.0,
+   "pictures": [
+    {
+     "name": "Picture 10",
+     "ppi": 200,
+     "stretch": 1.0,
+     "size_in": [
+      12.13,
+      4.25
+     ],
+     "off_theme": 0.0
+    }
+   ],
+   "videos": 0,
+   "notes_words": 112,
+   "items": [
+    "mapping"
+   ],
+   "pseudocode": false,
+   "table_words": 0,
+   "years": 0
+  },
+  {
+   "n": 8,
+   "title": "Performance objectives: caps served",
+   "backup": false,
+   "words": 0,
+   "lines": 0,
+   "min_pt": 36.0,
+   "pictures": [
+    {
+     "name": "Picture 3",
+     "ppi": 200,
+     "stretch": 1.0,
+     "size_in": [
+      12.13,
+      5.45
+     ],
+     "off_theme": 0.0
+    }
+   ],
+   "videos": 0,
+   "notes_words": 98,
+   "items": [
+    "objectives"
+   ],
+   "pseudocode": false,
+   "table_words": 0,
+   "years": 0
+  },
+  {
+   "n": 9,
+   "title": "Inverse design: exhaustive search",
+   "backup": false,
+   "words": 0,
+   "lines": 0,
+   "min_pt": 24.0,
+   "pictures": [],
+   "videos": 0,
+   "notes_words": 73,
+   "items": [
+    "inverse-design"
+   ],
+   "pseudocode": true,
+   "table_words": 0,
+   "years": 0
+  },
+  {
+   "n": 10,
+   "title": "Results: 7 of 11 caps with lotion",
+   "backup": false,
+   "words": 13,
+   "lines": 2,
+   "min_pt": 20.0,
+   "pictures": [
+    {
+     "name": "Picture 4",
+     "ppi": 169,
+     "stretch": 1.0,
+     "size_in": [
+      5.92,
+      4.56
+     ],
+     "off_theme": 0.0
+    },
+    {
+     "name": "Picture 6",
+     "ppi": 218,
+     "stretch": 1.0,
+     "size_in": [
+      5.43,
+      5.0
+     ],
+     "off_theme": 0.0
+    }
+   ],
+   "videos": 0,
+   "notes_words": 92,
+   "items": [
+    "results"
+   ],
+   "pseudocode": false,
+   "table_words": 0,
+   "years": 0
+  },
+  {
+   "n": 11,
+   "title": "Results: random search and robustness",
+   "backup": false,
+   "words": 0,
+   "lines": 0,
+   "min_pt": 36.0,
+   "pictures": [
+    {
+     "name": "Picture 3",
+     "ppi": 200,
+     "stretch": 1.0,
+     "size_in": [
+      5.92,
+      5.45
+     ],
+     "off_theme": 0.0
+    },
+    {
+     "name": "Picture 4",
+     "ppi": 200,
+     "stretch": 1.0,
+     "size_in": [
+      5.92,
+      5.0
+     ],
+     "off_theme": 0.0
+    }
+   ],
+   "videos": 0,
+   "notes_words": 73,
+   "items": [
+    "results"
+   ],
+   "pseudocode": false,
+   "table_words": 0,
+   "years": 0
+  },
+  {
+   "n": 12,
+   "title": "Comparison to the state of the art",
+   "backup": false,
+   "words": 0,
+   "lines": 0,
+   "min_pt": 36.0,
+   "pictures": [
+    {
+     "name": "Picture 3",
+     "ppi": 200,
+     "stretch": 1.0,
+     "size_in": [
+      12.13,
+      5.45
+     ],
+     "off_theme": 0.0
+    }
+   ],
+   "videos": 0,
+   "notes_words": 113,
+   "items": [
+    "comparison"
+   ],
+   "pseudocode": false,
+   "table_words": 0,
+   "years": 0
+  },
+  {
+   "n": 13,
+   "title": "Conclusions and future work",
+   "backup": false,
+   "words": 18,
+   "lines": 3,
+   "min_pt": 28.0,
+   "pictures": [
+    {
+     "name": "Picture 4",
+     "ppi": 141,
+     "stretch": 1.0,
+     "size_in": [
+      7.07,
+      5.45
+     ],
+     "off_theme": 0.0
+    }
+   ],
+   "videos": 0,
+   "notes_words": 91,
+   "items": [
+    "conclusions",
+    "future-work"
+   ],
+   "pseudocode": false,
+   "table_words": 0,
+   "years": 0
+  },
+  {
+   "n": 14,
+   "title": "Backup",
+   "backup": true,
+   "words": 0,
+   "lines": 0,
+   "min_pt": 40.0,
+   "pictures": [],
+   "videos": 0,
+   "notes_words": 0,
+   "items": [],
+   "pseudocode": false,
+   "table_words": 0,
+   "years": 0
+  },
+  {
+   "n": 15,
+   "title": "Ablations",
+   "backup": true,
+   "words": 0,
+   "lines": 0,
+   "min_pt": 24.0,
+   "pictures": [],
+   "videos": 0,
+   "notes_words": 43,
+   "items": [],
+   "pseudocode": false,
+   "table_words": 36,
+   "years": 0
+  },
+  {
+   "n": 16,
+   "title": "FEA verification",
+   "backup": true,
+   "words": 19,
+   "lines": 3,
+   "min_pt": 28.0,
+   "pictures": [],
+   "videos": 0,
+   "notes_words": 32,
+   "items": [],
+   "pseudocode": false,
+   "table_words": 0,
+   "years": 0
+  }
+ ],
+ "coverage": {
+  "motivation": [
+   2
+  ],
+  "problem": [
+   3
+  ],
+  "input-output": [
+   3
+  ],
+  "sota": [
+   4
+  ],
+  "representation": [
+   5
+  ],
+  "design-space": [
+   6
+  ],
+  "mapping": [
+   7
+  ],
+  "objectives": [
+   8
+  ],
+  "inverse-design": [
+   9
+  ],
+  "results": [
+   10,
+   11
+  ],
+  "comparison": [
+   12
+  ],
+  "conclusions": [
+   13
+  ],
+  "future-work": [
+   13
+  ]
+ },
+ "problems": [],
+ "notes_seconds": 509,
+ "main_slides": 13,
+ "backup_slides": 3,
+ "pseudocode_slides": [
+  9
+ ]
+}

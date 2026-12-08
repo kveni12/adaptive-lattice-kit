@@ -1,0 +1,95 @@
+{
+ "folder": "/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/report",
+ "sections": [
+  {
+   "tag": "introduction",
+   "label": "Introduction",
+   "title": "Introduction",
+   "file": "sections/01-introduction.tex"
+  },
+  {
+   "tag": "related",
+   "label": "Related work",
+   "title": "Related work",
+   "file": "sections/02-related-work.tex"
+  },
+  {
+   "tag": "overview",
+   "label": "Method overview",
+   "title": "Method overview",
+   "file": "sections/03-overview.tex"
+  },
+  {
+   "tag": "technical",
+   "label": "Technical details",
+   "title": "Technical details",
+   "file": "sections/04-technical.tex"
+  },
+  {
+   "tag": "results",
+   "label": "Results",
+   "title": "Results",
+   "file": "sections/05-results.tex"
+  },
+  {
+   "tag": "comparison",
+   "label": "Comparison to the state of the art",
+   "title": "Comparison to the state of the art",
+   "file": "sections/06-comparison.tex"
+  },
+  {
+   "tag": "ablations",
+   "label": "Ablations",
+   "title": "Ablations",
+   "file": "sections/07-ablations.tex"
+  },
+  {
+   "tag": "conclusions",
+   "label": "Conclusions",
+   "title": "Conclusions",
+   "file": "sections/08-conclusions.tex"
+  },
+  {
+   "tag": "future",
+   "label": "Future work",
+   "title": "Future work",
+   "file": "sections/09-future-work.tex"
+  }
+ ],
+ "technical": {
+  "representation": "Design and representation",
+  "design-space": "Design space",
+  "mapping": "Mapping to performance: simulation",
+  "metrics": "Performance metrics",
+  "optimization": "Optimization and inverse design",
+  "sim2real": "Sim-to-real gap"
+ },
+ "problems": [],
+ "abstract_words": 146,
+ "equations_in_technical": 9,
+ "algorithms": 1,
+ "bib": "/Users/krishnaveniparvataneni/Desktop/everything/mit/snrfall/compdesignandfab/accessible-cosmetic-packaging/related-work/references.bib",
+ "cited": [
+  "af2024bottles",
+  "aptar2024inclusive",
+  "baratta2023dolfinx",
+  "bonney1998friend",
+  "carse2009wrist",
+  "chen2014anm",
+  "fullmer2024beauty",
+  "giordani2019",
+  "jardine1980cams",
+  "langley2004inclusive",
+  "makatura2023llm",
+  "mmc2022bottle",
+  "park2023orthosis",
+  "rasmussen2006gpml",
+  "srinivas2010gpucb",
+  "wolniakowski2017gripper",
+  "yang2024opro"
+ ],
+ "related_cited": 17,
+ "figures": 15,
+ "missing_marks": 0,
+ "pages": 15
+}

@@ -81,7 +81,7 @@ def fig_pipeline():
 def fig_representation():
     from matplotlib.patches import Circle, Arc
     d = json.load(open(os.path.join(H16, "design.json")))
-    fig, axs = figure((6.5, 2.45), ncols=4, gridspec_kw=dict(width_ratios=[1.25, 1, 1, 1]))
+    fig, axs = figure((6.5, 2.45), ncols=4, gridspec_kw=dict(width_ratios=[1.45, 1, 1, 1]))
     # left: one lobe with its geometry
     ax = axs[0]
     ro, a = d["ro_mm"], d["lobe_sets"][1]["alpha_deg"]
@@ -94,14 +94,17 @@ def fig_representation():
     ax.plot([0, C[0] * 1.35], [0, C[1] * 1.35], color=GREY, lw=0.6)
     ax.plot(*P, "o", color=BLACK, ms=3)
     ax.plot(*C, "o", color=BLACK, ms=3)
-    ax.text(-3.5, P[1] * 0.35, "$r_o$", fontsize=8, ha="right")
-    ax.text(*(C + (P - C) * 0.55 + np.array([2.0, 0])), "$D$", fontsize=8)
+    arr = dict(arrowstyle="-", color=BLACK, lw=0.5)
+    ax.annotate("$r_o$", xy=P * 0.45, xytext=(-30, P[1] * 0.55), fontsize=8, ha="left", va="center", arrowprops=arr)
+    ax.annotate("$D$", xy=C + (P - C) * 0.55, xytext=(-30, P[1] * 0.85), fontsize=8, ha="left", va="center",
+                arrowprops=arr)
+    ax.annotate("pivot P", xy=P, xytext=(-30, P[1] * 1.12), fontsize=6.5, ha="left", va="center", arrowprops=arr)
+    ax.annotate("contact C\n(normal at $\\alpha$\nto PC)", xy=C, xytext=(-30, C[1] - 1), fontsize=6.5, ha="left",
+                va="center", arrowprops=arr)
     ax.text(0, -6, "cap, radius $R$", fontsize=6.5, ha="center", color="white")
-    ax.text(P[0] + 3, P[1] + 1.5, "pivot P", fontsize=6.5)
-    ax.text(C[0] + 2.5, C[1] - 3.5, "contact C,\nangle $\\alpha$ to\nthe normal", fontsize=6)
     ax.set_title("one lobe (log spiral)", fontsize=7.5)
-    ax.set_xlim(-22, 22)
-    ax.set_ylim(-16, 44)
+    ax.set_xlim(-31, 22)
+    ax.set_ylim(-16, 46)
     # right: the three sets of the 16 mm lotion ring, each on its middle served cap
     caps = {c["id"]: c["cap_d_mm"] for c in od.default_profile("lotion")["containers"]}
     for ax, s in zip(axs[1:], d["lobe_sets"]):

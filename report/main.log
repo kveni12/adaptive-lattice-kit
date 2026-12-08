@@ -673,7 +673,7 @@ File: figures/fea_check.pdf Graphic file (type pdf)
 <use figures/fea_check.pdf>
 File: figures/sensitivity.pdf Graphic file (type pdf)
 <use figures/sensitivity.pdf>
-) (sections/06-comparison [9] [10]
+ [9]) (sections/06-comparison [10]
 File: figures/comparison.pdf Graphic file (type pdf)
 <use figures/comparison.pdf>
 
@@ -692,4 +692,4 @@ Package microtype Info: Loading generic protrusion settings for font family
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 361218CDD967FADDE840B085747395BF;2576.
  )
-Output written on main.xdv (15 pages, 84892 bytes).
+Output written on main.xdv (15 pages, 86044 bytes).
