@@ -247,8 +247,8 @@ torque; it must stay above 1 for the cap to open without yielding the lobe, and 
   \item \emph{Friction.} Our $\mu = 0.15$ with lotion is a proxy from published tests of printed PLA on steel, dry and oiled \citep{stoimenov2024pla}, and of
         polymer pairs, dry and lubricated \citep{ptak2023polymer} (range 0.10--0.22); no lotion-on-PLA value was found. Below $\mu = \tan\alpha = 0.125$ (lock rule; about 0.13 by
         the FEA force ratio of \cref{sec:results}) the lobes slip, whatever their strength.
-  \item \emph{Opening torque.} The caps' torques are planning values interpolated by diameter from a closures
-        dataset we compiled from eight supplier capping guides (one is \citealp{pbc2024torque}; all are listed with links in the dataset), with a high estimate about 1.5 times the mid one. We tried $\pm20\,\%$ and the high estimate.
+  \item \emph{Opening torque.} The caps' torques are planning values from a closures
+        dataset: half the midpoint of the SPI/PBI application torque in a supplier capping guide \citep{pbc2024torque}, interpolated by diameter (\texttt{cap\_torques.py}), with a high estimate about 1.5 times the mid one. We tried $\pm20\,\%$ and the high estimate.
   \item \emph{Material.} Printed PLA's yield stress varies with print settings; we tried $-10$ and $-20\,\%$.
   \item \emph{Print error.} $\pm0.3$~mm on the lobe body height (the load-bearing height changes by the same).
   \item \emph{Model error.} The law at its worst residual on the runs at the ring's angle ($-9.3\,\%$).

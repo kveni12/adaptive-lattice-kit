@@ -231,3 +231,11 @@ Loop: update -> rerun final-project-check -> fix -> rebuild, until clean. Final 
 - facts.md claimed an FEA result for the dry rules ring that no file holds; removed.
 
 Not rerun: FEA (stored outputs exist for every FEA claim), the random baseline (checked from its JSON and code).
+
+## Fifth check (Dec 8): every number traced to code
+
+`provenance/check_numbers.py` lists 27 claims covering every result number in the report and talk. For each it reads the data file, formats the number as the text prints it, and fails if the text differs; `provenance/NUMBERS.md` is the generated table, with links to the line of the script that writes each data file. Result: 27 of 27 PASS (a tampered copy of the text fails as it should). Every script and data file it names is tracked in the repo.
+
+Found and fixed while building it: the cap torques in containers.csv had no code; `lattice-kit/data/datasets/cap_torques.py` now reproduces all 11 from the closures table (it uses the README's planning sizes; the guide's extra 30 mm row would raise C09 by 1-2 %, inside the ±20 % torque case). The report now says the torques come from one guide's table, not "eight guides".
+
+Final pass: deck 0 FAIL 0 WARN, report 0 FAIL 0 WARN (18 pages), 21/21 sources local, provenance 27/27, cap torques 0 mismatches.
