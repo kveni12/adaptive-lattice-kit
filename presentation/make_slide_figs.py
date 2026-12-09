@@ -85,28 +85,47 @@ def save(fig, path):
 
 
 def fig_caps():
-    """The 11 caps to scale (side view), from lattice-kit/data/containers.csv: the problem the talk opens with."""
+    """The 11 caps to scale (side view, each on its bottle neck), from lattice-kit/data/containers.csv: the
+    problem the talk opens with. Fill darkens with opening torque (grey: inputs, not our design); the value is
+    printed above each cap, so colour is never the only cue."""
     import csv
-    from matplotlib.patches import Rectangle
+    from matplotlib.colors import LinearSegmentedColormap
+    import numpy as np
+    from matplotlib.patches import FancyBboxPatch, Rectangle
     rows = [r for r in csv.DictReader(open(os.path.join(mf.KIT, "data", "containers.csv"))) if r["torque_est_nm"]]
+    t = [float(r["torque_est_nm"]) for r in rows]
+    cmap = LinearSegmentedColormap.from_list("torque", ["#C9CDD2", "#41464D"])
+    lo, hi = min(t), max(t)
     fig, ax = slidefig.figure((5.4, 5.45))
     fig.set_constrained_layout(False)
     fig.subplots_adjust(0.01, 0.01, 0.99, 0.99)
-    for row, (y0, sel) in enumerate(((88, rows[:4]), (44, rows[4:8]), (0, rows[8:]))):
+    NECK, GAP = 3.5, 7.0
+    for y0, sel in ((92, rows[:4]), (46, rows[4:8]), (0, rows[8:])):
         x = 0.0
         for r in sel:
-            d, h = float(r["cap_d_mm"]), float(r["cap_h_mm"])
-            ax.add_patch(Rectangle((x, y0), d, h, color=mf.GREY))
-            ax.text(x + d / 2, y0 - 1.5, r["id"], ha="center", va="top", fontsize=18)
-            ax.text(x + d / 2, y0 + h + 1, f"{float(r['torque_est_nm']):.2f}", ha="center", va="bottom", fontsize=18)
-            x += d + 6
-    ax.text(0, 122, "Caps to scale; opening torque (N m)", fontsize=18, va="bottom")
-    ax.set_xlim(-2, 126)
-    ax.set_ylim(-9, 130)
+            d, h, tq = float(r["cap_d_mm"]), float(r["cap_h_mm"]), float(r["torque_est_nm"])
+            c = cmap((tq - lo) / (hi - lo))
+            # bottle neck and shoulder under the cap
+            ax.add_patch(Rectangle((x + 0.12 * d, y0), 0.76 * d, NECK, color="#E4E6E9", lw=0))
+            ax.add_patch(Rectangle((x - 1.5, y0 - 0.6), d + 3, 0.6, color="#B8BCC1", lw=0))
+            # the cap, rounded at the top, with grip ribs
+            ax.add_patch(FancyBboxPatch((x, y0 + NECK), d, h, boxstyle="round,pad=0,rounding_size=1.4",
+                                        fc=c, ec="none"))
+            ribs = np.arange(x + 1.4, x + d - 0.9, 1.7)
+            ax.vlines(ribs, y0 + NECK + 0.8, y0 + NECK + h - 2.2, colors="white", lw=0.7, alpha=0.28)
+            ax.text(x + d / 2, y0 + NECK + h + 1.2, f"{tq:.2f}", ha="center", va="bottom", fontsize=18,
+                    color="#1F2328")
+            ax.text(x + d / 2, y0 - 1.8, r["id"], ha="center", va="top", fontsize=18, color="#6B7078")
+            x += d + GAP
+    ax.text(-1.5, 133, "Opening torque (N m)", fontsize=18, va="bottom", color="#1F2328")
+    # scale bar, in the space right of the first row
+    ax.plot([107, 117], [96, 96], color="#1F2328", lw=2, solid_capstyle="butt")
+    ax.text(112, 98.5, "10 mm", ha="center", va="bottom", fontsize=18, color="#1F2328")
+    ax.set_xlim(-3, 126)
+    ax.set_ylim(-9, 141)
     ax.set_aspect("equal")
     ax.set_axis_off()
     slidefig.save(fig, os.path.join(OUT, "caps.png"))
-
 
 def fig_comparison_slide():
     """Horizontal bars of caps served, for the half-width slot next to the bullets."""
