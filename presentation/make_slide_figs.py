@@ -56,6 +56,9 @@ def save(fig, path):
             continue
         if name == "gallery" and txt.startswith("serves"):
             t.set_text(txt.split("\n")[0])
+        if name == "gallery" and txt.startswith("$r_o$"):
+            t.set_text("")   # the slide keeps only "serves N caps"
+            continue
         if name == "representation" and txt.startswith("cap\nradius"):
             t.set_text("cap")
         if name == "sensitivity" and (txt in SHORT or txt.startswith("law at its worst residual")):

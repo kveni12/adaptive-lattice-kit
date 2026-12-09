@@ -21,11 +21,33 @@ KIT = os.path.join(PROJ, "lattice-kit")
 FIG = os.path.join(PROJ, "report", "figures")
 sys.path.insert(0, os.path.join(PROJ, "..", ".claude", "skills", "final-report", "scripts"))
 sys.path.insert(0, os.path.join(KIT, "design_tool"))
-from reportfig import figure, save, COLORS, GREYS  # noqa: E402
+import reportfig  # noqa: E402
+from reportfig import save, COLORS, GREYS  # noqa: E402
 import opener_designer as od  # noqa: E402
 import cam_geom as cg  # noqa: E402
 
-BLUE, GREY, BLACK, LIGHT = COLORS["ours"], COLORS["baseline"], COLORS["sota"], COLORS["ours2"]
+BLUE, BLACK, LIGHT = COLORS["ours"], COLORS["sota"], COLORS["ours2"]
+GREY = "#8C9198"          # baselines: a slightly cool grey, softer than the template's #7F7F7F
+INK, INK2 = "#202124", "#5F6368"   # text and secondary text
+CAPGREY = "#C4C8CD"       # caps in the geometry drawings
+TINT = "#E4EEF7"          # light blue fill for our pipeline stages and the lock region
+
+
+def figure(slot="full", **kw):
+    """reportfig.figure with a lighter frame: pale axes and grid, grey tick labels, dark text."""
+    import matplotlib
+    if not os.environ.get("MPLBACKEND"):
+        matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    reportfig.style()
+    matplotlib.rcParams.update({
+        "axes.edgecolor": "#B0B5BB", "axes.linewidth": 0.6, "axes.labelcolor": INK, "text.color": INK,
+        "xtick.color": "#B0B5BB", "ytick.color": "#B0B5BB", "xtick.labelcolor": INK2, "ytick.labelcolor": INK2,
+        "xtick.major.size": 2.5, "ytick.major.size": 2.5, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
+        "grid.color": "#E3E5E8", "grid.alpha": 1.0, "grid.linewidth": 0.5, "axes.axisbelow": True,
+        "axes.titleweight": "bold", "axes.titlecolor": INK, "legend.labelcolor": INK2,
+    })
+    return plt.subplots(figsize=reportfig.size(slot), **kw)
 STUDY = os.path.join(KIT, "data", "study")
 H16 = os.path.join(KIT, "design_tool", "out", "search_lotion_h16")
 
@@ -40,8 +62,8 @@ def draw_set(ax, alpha_deg, band, n, ro, cap_d, color=BLUE, pivots=True):
     from matplotlib.patches import Circle
     od.set_ro(ro)
     L = cg.Lobe(math.radians(alpha_deg), R_lo=band[0] / 2, R_hi=band[1] / 2, ro=ro)
-    ax.add_patch(Circle((0, 0), cap_d / 2, color="#B8BBBF", lw=0))
-    ax.add_patch(Circle((0, 0), ro, fill=False, ls=(0, (2, 2)), lw=0.6, color=GREY))
+    ax.add_patch(Circle((0, 0), cap_d / 2, color=CAPGREY, lw=0))
+    ax.add_patch(Circle((0, 0), ro, fill=False, ls=(0, (1.5, 2)), lw=0.6, color="#A9AEB4"))
     for i in range(n):
         pose = L.pose(cap_d / 2, math.pi / 2 + 2 * math.pi * i / n)
         lobe_patch(ax, L, pose, facecolor=color, edgecolor="white", lw=0.4)
@@ -55,25 +77,30 @@ def fig_pipeline():
     from matplotlib.patches import FancyBboxPatch
     fig, ax = figure((6.5, 1.75))
     ax.set_axis_off()
-    boxes = [("Inputs\ncaps $(d_i, h_i, \\tau_i)$\nfriction $\\mu$\npush limit", "io", "1"),
-             ("Design $\\mathbf{x}$\nring radius $r_o$\nlobe sets, lobes\nbody heights", "m", "4.1, 4.2"),
-             ("Contact law\n$f = k\\,R_{\\mathrm{eff}}$\nfitted to\n281 FEA runs", "m", "4.3"),
-             ("Exhaustive\nsearch\nmost caps,\nthen spare", "m", "4.5"),
-             ("CAD + checks\nSTEP parts\nFEA per cap\n3D overlaps", "m", "4.3, 5"),
-             ("Output\nprintable ring\ncaps served\npush per cap", "io", "")]
+    boxes = [("Inputs", "caps $(d_i, h_i, \\tau_i)$\nfriction $\\mu$\npush limit", "io", "1"),
+             ("Design $\\mathbf{x}$", "ring radius $r_o$\nlobe sets, lobes\nbody heights", "m", "4.1, 4.2"),
+             ("Contact law", "$f = k\\,R_{\\mathrm{eff}}$\nfitted to\n281 FEA runs", "m", "4.3"),
+             ("Search", "exhaustive:\nmost caps,\nthen spare", "m", "4.5"),
+             ("CAD + checks", "STEP parts\nFEA per cap\n3D overlaps", "m", "4.3, 5"),
+             ("Output", "printable ring\ncaps served\npush per cap", "io", "")]
     w, gap = 0.148, 0.022
-    for k, (txt, kind, sec) in enumerate(boxes):
+    for k, (head, txt, kind, sec) in enumerate(boxes):
         x = k * (w + gap)
-        ax.add_patch(FancyBboxPatch((x, 0.12), w, 0.76, boxstyle="round,pad=0.005,rounding_size=0.02",
-                                    fc=("#E6E7E8" if kind == "io" else "#D6E6F2"),
-                                    ec=(GREY if kind == "io" else BLUE), lw=0.9, transform=ax.transAxes))
-        ax.text(x + w / 2, 0.52, txt, ha="center", va="center", fontsize=8, linespacing=1.15, transform=ax.transAxes)
+        ax.add_patch(FancyBboxPatch((x, 0.14), w, 0.74, boxstyle="round,pad=0.004,rounding_size=0.025",
+                                    fc=("#F1F3F4" if kind == "io" else TINT), ec="none", transform=ax.transAxes))
+        if kind != "io":   # a blue rule across the top marks our method's stages
+            ax.plot([x + 0.012, x + w - 0.012], [0.86, 0.86], color=BLUE, lw=1.6, transform=ax.transAxes,
+                    solid_capstyle="round")
+        ax.text(x + w / 2, 0.75, head, ha="center", va="center", fontsize=8.5, weight="bold",
+                color=(INK if kind == "io" else BLUE), transform=ax.transAxes)
+        ax.text(x + w / 2, 0.42, txt, ha="center", va="center", fontsize=8, linespacing=1.25, color=INK2,
+                transform=ax.transAxes)
         if sec:
-            ax.text(x + w / 2, 0.02, f"Sec. {sec}", ha="center", va="bottom", fontsize=8, color=GREY,
+            ax.text(x + w / 2, 0.02, f"Sec. {sec}", ha="center", va="bottom", fontsize=7.5, color=GREY,
                     transform=ax.transAxes)
         if k < len(boxes) - 1:
-            ax.annotate("", xy=(x + w + gap, 0.5), xytext=(x + w, 0.5), xycoords="axes fraction",
-                        arrowprops=dict(arrowstyle="-|>", color=BLACK, lw=0.8))
+            ax.annotate("", xy=(x + w + gap - 0.002, 0.51), xytext=(x + w + 0.002, 0.51), xycoords="axes fraction",
+                        arrowprops=dict(arrowstyle="-|>,head_length=0.35,head_width=0.2", color=INK2, lw=0.9))
     save(fig, os.path.join(FIG, "pipeline.pdf"))
 
 
@@ -94,7 +121,7 @@ def fig_representation():
     ax.plot([0, C[0] * 1.35], [0, C[1] * 1.35], color=GREY, lw=0.6)
     ax.plot(*P, "o", color=BLACK, ms=3)
     ax.plot(*C, "o", color=BLACK, ms=3)
-    arr = dict(arrowstyle="-", color=BLACK, lw=0.5)
+    arr = dict(arrowstyle="-", color=INK2, lw=0.5)
     ax.annotate("pivot P", xy=P, xytext=(-34, P[1] + 4), fontsize=8, ha="left", va="center", arrowprops=arr)
     ax.annotate("$D$", xy=C + (P - C) * 0.55, xytext=(-34, P[1] * 0.68), fontsize=9, ha="left", va="center",
                 arrowprops=arr)
@@ -102,7 +129,7 @@ def fig_representation():
     ax.annotate("contact C\nnormal at $\\alpha$ to PC", xy=C, xytext=(16, C[1] - 6), fontsize=8, ha="left",
                 va="center", arrowprops=arr)
     ax.text(0, -8, "cap\nradius $R$", fontsize=8, ha="center", va="center", color="white", linespacing=1.0)
-    ax.set_title("one lobe (log spiral)", fontsize=9)
+    ax.set_title("One lobe (log spiral)", fontsize=9)
     ax.set_xlim(-35, 40)
     ax.set_ylim(-16, 46)
     # right: the three sets of the 16 mm lotion ring, each on its middle served cap
@@ -111,10 +138,11 @@ def fig_representation():
         cap = caps[s["served"][len(s["served"]) // 2]]
         draw_set(ax, s["alpha_deg"], s["band_mm"], s["n_lobes"], ro, cap)
         ax.add_patch(Circle((0, 0), d["posts"]["plate_r"], fill=False, lw=0.6, color=GREY))
-        ax.set_title(f"set {s['set']}: {s['n_lobes']} lobes\n{s['lobe_h']} mm tall\n"
-                     f"{cap:g} mm cap", fontsize=8)
+        ax.set_title(f"Set {s['set']}: {s['n_lobes']} lobes", fontsize=9)
+        ax.text(0, -60, f"{s['lobe_h']} mm tall\n{cap:g} mm cap", ha="center", va="top", fontsize=8,
+                color=INK2, linespacing=1.2)
         ax.set_xlim(-53, 53)
-        ax.set_ylim(-53, 53)
+        ax.set_ylim(-80, 53)
     for ax in axs:
         ax.set_aspect("equal")
         ax.set_axis_off()
@@ -134,6 +162,7 @@ def fig_gallery():
         srv = sc.score(ro, runs)
         if srv > 0:
             picks.append((ro, runs, srv))
+    picks.sort(key=lambda p: -p[2])   # most caps first
     fig, axs = figure((6.5, 5.2), ncols=4, nrows=3)
     for ax, (ro, runs, srv) in zip(axs.ravel(), picks):
         i, j, n = runs[0]
@@ -143,7 +172,10 @@ def fig_gallery():
         ax.set_ylim(-46, 46)
         ax.set_aspect("equal")
         ax.set_axis_off()
-        ax.set_title(f"serves {srv} cap{'s' if srv > 1 else ''}\n$r_o$ {ro:g} mm, {len(runs)} set{'s' if len(runs) > 1 else ''}", fontsize=9)
+        ax.set_title(f"serves {srv} cap{'s' if srv > 1 else ''}", fontsize=9, pad=1)
+        ax.text(0, -49, f"$r_o$ {ro:g} mm, {len(runs)} set{'s' if len(runs) > 1 else ''}", ha="center", va="top",
+                fontsize=8, color=INK2)
+        ax.set_ylim(-58, 46)
     save(fig, os.path.join(FIG, "gallery.pdf"))
 
 
@@ -179,6 +211,9 @@ def fig_model_checks():
             rows.append((math.tan(math.radians(c["alpha"])), c["mu"], c["outcome"]))
     rows = sorted(set((round(a, 4), round(m, 3), o) for a, m, o in rows))
     x = np.linspace(0, 0.62, 10)
+    ax.fill_between(x, x, 0.6, color=TINT, lw=0, zorder=0)
+    ax.text(0.03, 0.47, "locks", fontsize=8.5, color=BLUE, weight="bold")
+    ax.text(0.45, 0.06, "slips", fontsize=8.5, color=GREY, weight="bold")
     ax.plot(x, x, color=BLACK, lw=0.8, ls="--", label="$\\tan\\alpha = \\mu$")
     for o, mk, c in (("lock", "o", BLUE), ("slip", "x", GREY)):
         sel = [(a, m) for a, m, oo in rows if oo == o]
@@ -189,7 +224,7 @@ def fig_model_checks():
     ax.set_title("lock rule: locks if $\\tan\\alpha \\leq \\mu$", fontsize=8)
     ax.set_xlim(0, 0.62)
     ax.set_ylim(0, 0.55)
-    ax.legend(loc="lower right")
+    ax.legend(loc="center right", bbox_to_anchor=(1.0, 0.4))
     save(fig, os.path.join(FIG, "model_checks.pdf"))
     return fit
 
@@ -219,14 +254,16 @@ def fig_constraints():
             ax.bar(k, need, width=0.5, color=GREY, alpha=0.6)
     ax.set_xticks(xs, [f"{c['id']}\n{c['cap_d_mm']:g} mm" for c in caps], fontsize=8)
     ax.set_ylabel("lobe body height (mm)")
-    ax.set_ylim(0, 30)
+    ax.set_ylim(0, 18.5)
+    ax.set_yticks([0, 4, 8, 12, 16])
+    ax.grid(axis="x", visible=False)
     from matplotlib.lines import Line2D
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(color=BLUE, label="needed, served cap (its set's lobe count)"),
                        Patch(color=GREY, alpha=0.6, label="cap in no set (height it would need with 6 lobes)"),
                        Line2D([], [], color=LIGHT, lw=2.2, label="body built"),
                        Line2D([], [], color=BLACK, lw=1.4, label="limit: cap height $-$ 1 mm, at most 16 mm")],
-              loc="upper left", ncol=2, fontsize=8)
+              loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, fontsize=8, handlelength=1.4)
     save(fig, os.path.join(FIG, "constraints.pdf"))
 
 
@@ -244,13 +281,12 @@ def fig_convergence():
     ax.axhline(len(rules["served"]), color=GREY, ls=":", lw=1.2, label="sizing rules (greedy)")
     ax.plot([full["candidates"]], [full["served_full_law"]], "o", color=BLUE, ms=6,
             label=f"exhaustive search ({full['candidates']} candidates)")
-    ax.axhline(full["served_full_law"], color=BLUE, lw=0.8, ls="--")
     ax.set_xscale("log")
     ax.set_xlabel("designs evaluated (contact law)")
     ax.set_ylabel("caps served with lotion (of 11)")
-    ax.set_ylim(0, 12.5)
+    ax.set_ylim(0, 9.6)
     ax.set_yticks(range(0, 9))
-    ax.legend(loc="upper left", ncol=2, fontsize=8)
+    ax.legend(loc="upper left", ncol=2, fontsize=8, handlelength=1.6, columnspacing=1.2)
     save(fig, os.path.join(FIG, "convergence.pdf"))
     return r
 
@@ -289,8 +325,10 @@ def fig_comparison():
         lab = f"{r[1]:g}" if not r[0].startswith("random") else f"{r[1]:g} (max {max(rnd['final'])})"
         if r[2]:
             lab += f",  {r[2]} FEA runs"
-        ax.text(r[1] + 0.1, yy, lab, va="center", fontsize=9)
+        ax.text(r[1] + 0.1, yy, lab, va="center", fontsize=9, weight="bold" if r[3] == "ours" else "normal")
     ax.set_yticks(y, [r[0].replace("\n", " ") for r in rows], fontsize=9)
+    ax.tick_params(axis="y", length=0)
+    ax.get_yticklabels()[-1].set_weight("bold")
     ax.set_xlabel("caps served with lotion (of 11)")
     ax.set_xlim(0, 11)
     ax.grid(axis="y", visible=False)
@@ -304,15 +342,15 @@ def fig_fea_check():
                              ("search_dry", "dry ring, $r_o$ 37", GREY, "s"),
                              ("dry_ro28", "dry ring, $r_o$ 28", GREY, "^")):
         cs = json.load(open(os.path.join(KIT, "design_tool", "out", name, "fea_check.json")))["cases"]
-        ax.plot([2 * k["R"] for k in cs], [k["yield_over_design"] for k in cs], mk, color=c, ms=4, label=lab,
-                mfc=c if c == BLUE else "none")
+        ax.plot([2 * k["R"] for k in cs], [k["yield_over_design"] for k in cs], mk, color=c,
+                ms=5 if c == BLUE else 4, label=lab, mfc=c if c == BLUE else "none", mew=0.9, zorder=3)
     ax.axhline(1.0, color=BLACK, ls="--", lw=0.8)
     ax.text(14.5, 1.02, "design torque (1.5 x opening)", fontsize=8)
     ax.set_xlabel("cap diameter (mm)")
     ax.set_ylabel("FEA first yield / design torque")
-    ax.set_ylim(0.9, 1.8)
-    ax.set_yticks([1.0, 1.1, 1.2, 1.3, 1.4, 1.5])
-    ax.legend(loc="upper center", fontsize=8)
+    ax.set_ylim(0.95, 1.72)
+    ax.set_yticks([1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6])
+    ax.legend(loc="upper right", fontsize=8, handletextpad=0.3)
     save(fig, os.path.join(FIG, "fea_check.pdf"))
 
 
@@ -343,9 +381,12 @@ def fig_sensitivity():
             ax.plot([r["min_margin"], r["max_margin"]], [yy, yy], color=BLUE if r["case"] == "nominal" else GREY,
                     lw=4, solid_capstyle="butt")
         else:
-            ax.text(0.05, yy, "slips: no grip", va="center", fontsize=8, color=BLACK)
+            ax.text(1.06, yy, "slips: no grip", va="center", fontsize=8, color=INK2, style="italic")
+    ax.axvspan(0, 1.0, color="#F1F3F4", lw=0, zorder=0)
+    ax.text(0.5, y[0] + 0.9, "yields", ha="center", va="center", fontsize=8, color=GREY)
     ax.axvline(1.0, color=BLACK, ls="--", lw=0.8)
     ax.axvline(1.5, color=BLACK, ls=":", lw=0.8)
+    ax.set_ylim(y[-1] - 0.7, y[0] + 1.5)
     ax.set_yticks(y, [short(r["case"]) for r in s], fontsize=8)
     ax.set_xlabel("first-yield torque / opening torque")
     ax.set_xlim(0, 2.55)

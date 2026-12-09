@@ -249,3 +249,12 @@ Final pass: deck 0 FAIL 0 WARN, report 0 FAIL 0 WARN (18 pages), 21/21 sources l
 | Slides 10 and 13 | picture shows only set B, text reports the 3-set ring | label "Set B ...: 1 of 3 sets" over each picture; slide 10 notes say the picture is set B | fixed |
 
 After the fixes: check_deck 0 FAIL, 0 WARN, notes 9:29; provenance 27 of 27 PASS. The "Next" bullets on slide 13 were merged into one to keep three lines of text; "Dry, the tool serves all 11", "The 3D check passes all 12 poses" and one sentence on slide 11 were cut from the notes for time. Slides were not rendered this time (Keynote did not answer AppleScript); the shapes on slides 2, 10 and 13 were checked in the .pptx instead. The report did not change.
+
+## Seventh check (Dec 8): figure restyle
+
+All ten report figures were restyled (lighter axes and grid, softer baseline grey, bold short titles; data, colours
+by role and values unchanged). Layout fixes: convergence and constraints y-axes trimmed to the data, legends moved
+off the data, FEA-check axis trimmed, lock and slip regions shaded in the lock-rule plot, the yield zone shaded in
+the sensitivity plot, the gallery ordered by caps served. Two captions updated (gallery order, shaded lock region).
+The slide versions were redrawn from the same code. After the change: report 18 pages, check_report 0 FAIL 0 WARN,
+21 of 21 sources local, 0 overfull or undefined; deck 0 FAIL 0 WARN, notes 9:29; provenance 27 of 27 PASS.
