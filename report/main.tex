@@ -17,7 +17,8 @@
 \usepackage{siunitx}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
-\usepackage[section]{placeins}
+\usepackage{placeins}
+\usepackage{float}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{xcolor}
 \definecolor{ours}{HTML}{0072B2}
@@ -44,7 +45,11 @@
 \input{sections/07-ablations}
 \input{sections/08-conclusions}
 \input{sections/09-future-work}
+\FloatBarrier
 
 \bibliographystyle{plainnat}
 \bibliography{references}
+
+\clearpage
+\input{sections/10-appendix}
 \end{document}

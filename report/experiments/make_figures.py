@@ -272,21 +272,21 @@ def fig_convergence():
     r = json.load(open(os.path.join(STUDY, "random_baseline.json")))
     ab = json.load(open(os.path.join(STUDY, "ablations.json")))["rows"]
     full = next(x for x in ab if x["variant"] == "full search")
-    fig, ax = figure("full")
+    fig, ax = figure((3.15, 2.4))
     b = np.array(r["budgets"])
     ax.fill_between(b, r["min"], r["max"], color=GREY, alpha=0.12, lw=0, step="post", label="random: min to max")
     ax.fill_between(b, r["p25"], r["p75"], color=GREY, alpha=0.3, lw=0, step="post", label="random: 25th-75th pct.")
-    ax.step(b, r["median"], where="post", color=GREY, lw=1.6, label=f"random sampling, median of {r['seeds']} seeds")
+    ax.step(b, r["median"], where="post", color=GREY, lw=1.6, label=f"random: median, {r['seeds']} seeds")
     rules = next(x for x in ab if x["variant"].startswith("sizing rules"))
-    ax.axhline(len(rules["served"]), color=GREY, ls=":", lw=1.2, label="sizing rules (greedy)")
+    ax.axhline(len(rules["served"]), color=GREY, ls=":", lw=1.2, label="sizing rules")
     ax.plot([full["candidates"]], [full["served_full_law"]], "o", color=BLUE, ms=6,
-            label=f"exhaustive search ({full['candidates']} candidates)")
+            label="exhaustive search")
     ax.set_xscale("log")
     ax.set_xlabel("designs evaluated (contact law)")
-    ax.set_ylabel("caps served with lotion (of 11)")
-    ax.set_ylim(0, 9.6)
-    ax.set_yticks(range(0, 9))
-    ax.legend(loc="upper left", ncol=2, fontsize=8, handlelength=1.6, columnspacing=1.2)
+    ax.set_ylabel("caps served (of 11)")
+    ax.set_ylim(0, 12.2)
+    ax.set_yticks(range(0, 9, 2))
+    ax.legend(loc="upper left", ncol=2, fontsize=6.5, handlelength=1.4, columnspacing=0.8, labelspacing=0.3)
     save(fig, os.path.join(FIG, "convergence.pdf"))
     return r
 
@@ -318,7 +318,7 @@ def fig_comparison():
         ("exhaustive\nsearch on\ncontact law", c["ours: exhaustive"], 0, "ours"),
     ]
     col = dict(sota=BLACK, base=GREY, ours=BLUE, ours2=LIGHT)
-    fig, ax = figure((6.5, 3.0))
+    fig, ax = figure((6.5, 2.5))
     y = np.arange(len(rows))[::-1]
     ax.barh(y, [r[1] for r in rows], color=[col[r[3]] for r in rows], height=0.62)
     for yy, r in zip(y, rows):

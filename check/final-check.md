@@ -301,3 +301,15 @@ candidates vs 6,400 draws; mesh values 1.573 / 1.563 / 1.576), and the unmatched
 - Deck vs outline: same numbers, including the tables on slides 4 and 15.
 - Fixed: REPRODUCE.md gave the random baseline as "about 2 min"; it takes about 5 min (297 s).
 - After: report 18 pages 0 FAIL / 0 WARN; deck 0 FAIL / 0 WARN; provenance 27/27 PASS.
+
+## Eleventh check (Dec 9): report trimmed toward the 6-10 page guidance
+
+- The final-report skill suggests 6-10 pages plus references (no limit was announced). The main text went from
+  16 pages to about 13; no content was deleted. Moved, with a summary left in the main text: the FEA verification
+  table and lock tests (A.1), the friction-regime model (A.2), the gallery of feasible designs (A.3), the angled
+  renders (A.4), the lobe-height-per-cap chart (A.5), the comparison chart (A.6, same numbers as Table 2) and the
+  other opener types (A.7). Also: renders in one row, convergence and friction plots side by side, sim-to-real
+  lists as prose, duplicated MMC detail cut from related work, per-section float barriers removed.
+- Provenance now also reads the appendix; the main-text summaries (6.8 %, 0.4 %, 432 cases, 0.46 s) are checked too.
+- After: report 20 pages (main text and references to p. 16, appendix pp. 17-20), 0 FAIL / 0 WARN, abstract 143
+  words, 21/21 sources local, no overfull boxes or undefined references; deck 0 FAIL / 0 WARN; provenance 27/27.

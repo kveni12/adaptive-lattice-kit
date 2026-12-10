@@ -1,18 +1,10 @@
 \section{Comparison to the state of the art}
 \label{sec:comparison}
 
-\Cref{fig:comparison,tab:comparison} compare, on the same 11 caps with lotion and the same limits, published openers, the
+\Cref{tab:comparison} (and \cref{fig:comparison} in \cref{app:comparison-chart}) compares, on the same 11 caps with lotion and the same limits, published openers, the
 baselines and the searches. Every design is scored by the same rule (\cref{eq:served}); the searches that used the
 FEA directly were re-scored with the plate rule and the 1~mm lead-in, which they had not modelled.
 
-\begin{figure}[!htb]
-  \centering
-  \includegraphics[width=\linewidth]{figures/comparison.pdf}
-  \caption{Caps served with lotion (of 11) by each opener or method. Black: published opener; grey: baselines and
-  earlier searches; light blue: our GP-screened ring; blue: the exhaustive search on the contact law. Random sampling is the median of 20
-  seeds of 6,400 draws. FEA runs spent by each search are given on its bar.}
-  \label{fig:comparison}
-\end{figure}
 
 \begin{table}[!htb]
   \centering
@@ -64,8 +56,4 @@ without running any FEA at search time; it needs $r_o = 38$ instead of 37.5 beca
 gain over BO and the LLM came from the design space and constraint model, not from the optimizer: once the space
 was right, enumeration on a physical law was enough, and it transfers to a new person's caps without new FEA.
 
-\paragraph{Other opener types.} In closed-form models with the same limits, a toggle-lock clamp that closes two
-V-jaws with an over-centre link serves all 11 caps with lotion and down to $\mu = 0.08$, and its frame passes 2D
-FEA at 24.8~MPa. It does better than the cam ring with lotion because its grip force does not depend on friction
-through the lock rule. It needs the jaw opening set per container with a thumbwheel, a fine-motor step the cam ring
-avoids, and it has not been checked in 3D.
+Other opener types we modelled are compared in \cref{app:other}.

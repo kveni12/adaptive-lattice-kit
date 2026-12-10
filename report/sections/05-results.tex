@@ -21,26 +21,15 @@ of 8.7~mm on a 37~mm ring.
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=0.32\linewidth]{figures/ring_search_lotion_h16_A_20_iso.png}\hfill
-  \includegraphics[width=0.32\linewidth]{figures/ring_search_lotion_h16_B_28_iso.png}\hfill
-  \includegraphics[width=0.32\linewidth]{figures/ring_search_lotion_h16_C_35_iso.png}\\[2pt]
-  \includegraphics[width=0.32\linewidth]{figures/ring_search_lotion_h16_A_20_top.png}\hfill
-  \includegraphics[width=0.32\linewidth]{figures/ring_search_lotion_h16_B_28_top.png}\hfill
-  \includegraphics[width=0.32\linewidth]{figures/ring_search_lotion_h16_C_35_top.png}
-  \caption{The ring found, rendered from its STEP parts with the top plate hidden: lobe set A on the 20~mm cap,
-  B on the 28~mm cap and C on the 35~mm cap (lobes blue, plate light grey, cap dark grey). Top row: view from
-  above at an angle; bottom row: from above.}
+  \includegraphics[width=0.27\linewidth]{figures/ring_search_lotion_h16_A_20_top.png}\hfill
+  \includegraphics[width=0.27\linewidth]{figures/ring_search_lotion_h16_B_28_top.png}\hfill
+  \includegraphics[width=0.27\linewidth]{figures/ring_search_lotion_h16_C_35_top.png}
+  \caption{The ring found, rendered from its STEP parts with the top plate hidden and seen from above: lobe set A
+  on the 20~mm cap, B on the 28~mm cap and C on the 35~mm cap (lobes blue, plate light grey, cap dark grey).
+  \Cref{fig:rings-iso} shows the same from an angle.}
   \label{fig:rings}
 \end{figure}
 
-\begin{figure}[!htb]
-  \centering
-  \includegraphics[width=\linewidth]{figures/constraints.pdf}
-  \caption{Lobe body height each cap needs with lotion (load-bearing height plus the 1~mm lead-in) against its
-  limit, the cap height minus 1~mm and at most 16~mm. Served caps use their set's lobe count; the grey bars are
-  caps in no set, at 6 lobes.}
-  \label{fig:constraints}
-\end{figure}
 
 \paragraph{Convergence.} \Cref{fig:convergence} compares the search with random sampling, which draws designs
 uniformly from the raw space (infeasible draws count against the budget) and keeps the best, scored with the same
@@ -50,11 +39,22 @@ after 220 and 6 after about 2,605.
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=\linewidth]{figures/convergence.pdf}
-  \caption{Best caps served against designs evaluated with the contact law. Grey: random sampling, median of 20
-  seeds with the 25th--75th percentile band and the min-to-max band. Blue: the exhaustive search, placed at the
-  number of candidates it ranks. Dotted: the sizing rules.}
-  \label{fig:convergence}
+  \begin{subfigure}[t]{0.49\linewidth}
+    \includegraphics[width=\linewidth]{figures/convergence.pdf}
+    \caption{Search against random sampling.}
+    \label{fig:convergence}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.49\linewidth}
+    \includegraphics[width=\linewidth]{figures/friction_robust.pdf}
+    \caption{Rings that grip at lower friction.}
+    \label{fig:friction-robust}
+  \end{subfigure}
+  \caption{(a) Best caps served against designs evaluated with the contact law. Grey: random sampling, median of
+  20 seeds with the 25th--75th percentile band and the min-to-max band; blue: the exhaustive search, placed at the
+  number of candidates it ranks; dotted: the sizing rules. (b) Caps served by the best ring that grips down to a
+  given friction (lock with the 1.2 margin). Grey band: the range of published boundary-lubricated polymer
+  friction, 0.10--0.22. Friction is the lock-rule value $\tan\alpha$; by the FEA force ratio each ring needs about
+  0.005 more (our ring: 0.125 by the rule, about 0.13 by FEA; the 5-cap ring: 0.10 and about 0.105).}
 \end{figure}
 
 \paragraph{Verification of the final design.} We ran the contact FEA on every served cap with the ring's own
@@ -100,11 +100,3 @@ checked all 5 of its caps in the contact FEA: all lock, with $T/N$ of 0.103--0.1
 for. Its lobes have only 0.09~mm of spare height, so unlike our ring it would not absorb a 0.3~mm print error. Choosing between the 7-cap ring and the 5-cap ring is choosing between more caps and certainty that it
 grips; a measurement of friction would decide it.
 
-\begin{figure}[!htb]
-  \centering
-  \includegraphics[width=0.48\linewidth]{figures/friction_robust.pdf}
-  \caption{Caps served by the best ring that grips down to a given friction (lock with the 1.2 margin). Grey
-  band: the range of published boundary-lubricated polymer friction, 0.10--0.22. Friction is the lock-rule value $\tan\alpha$; by the FEA force ratio each ring needs about
-  0.005 more (our ring: 0.125 by the rule, about 0.13 by FEA; the 5-cap ring: 0.10 and about 0.105).}
-  \label{fig:friction-robust}
-\end{figure}

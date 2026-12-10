@@ -31,6 +31,7 @@ TEXT = {k: os.path.join(ROOT, p) for k, p in dict(
     related="report/sections/02-related-work.tex", technical="report/sections/04-technical.tex",
     results="report/sections/05-results.tex", comparison="report/sections/06-comparison.tex",
     ablations="report/sections/07-ablations.tex", conclusions="report/sections/08-conclusions.tex",
+    appendix="report/sections/10-appendix.tex",
     talk="presentation/outline.md").items()}
 _cache = {}
 
@@ -138,11 +139,13 @@ def _():
     seat = 100 * (ck["seat_M0x2"]["torque_at_first_yield_Nm"] / base - 1)
     tn, ta = ck["mesh_h0.08"]["ratio_at_0p5deg"], J("sim/twist_grip/cam_fea_results.json")["cases"][0]["tan_alpha"]
     assert max(m) / min(m) - 1 < 0.01
-    return [("technical", f"$\\tau_y$ = {m[0]:.3f} / {m[1]:.3f} / {m[2]:.3f}~N\\,m"),
-            ("technical", f"lowered it by {-pen:.1f}\\,\\%"),
-            ("technical", f"$\\tau_y$ = {ck['all3lobes_h0.08']['torque_at_first_yield_Nm']:.4f}~N\\,m, same as one lobe"),
-            ("technical", f"$\\tau_y$ & ${seat:.1f}$\\,\\%"),
-            ("technical", f"{tn:.4f} against {ta:.4f}"),
+    return [("appendix", f"$\\tau_y$ = {m[0]:.3f} / {m[1]:.3f} / {m[2]:.3f}~N\\,m"),
+            ("appendix", f"lowered it by {-pen:.1f}\\,\\%"),
+            ("technical", f"lowered $\\tau_y$ by {-pen:.1f}\\,\\%"),
+            ("technical", f"matches $\\tan\\alpha$ to {abs(100 * (tn / ta - 1)):.1f}\\,\\%"),
+            ("appendix", f"$\\tau_y$ = {ck['all3lobes_h0.08']['torque_at_first_yield_Nm']:.4f}~N\\,m, same as one lobe"),
+            ("appendix", f"$\\tau_y$ & ${seat:.1f}$\\,\\%"),
+            ("appendix", f"{tn:.4f} against {ta:.4f}"),
             ("talk", f"penalty x3 gives {pen:.1f} %"), ("talk", f"T/N {tn:.4f} against tan alpha {ta:.4f}")]
 
 
@@ -154,7 +157,7 @@ def _():
     assert out[(22.62, 0.45)] == "lock" and out[(22.62, 0.4)] == "slip"
     assert out[(13.75, 0.5)] == "lock" and out[(13.75, 0.15)] == "slip"
     assert out[(8.0, 0.15)] == "lock" and out[(30.0, 0.5)] == "slip"
-    return [("technical", "$22.6^\\circ$, $\\mu = 0.45$ locks and $\\mu = 0.40$ slips; at $13.75^\\circ$, $\\mu = 0.5$ locks and $\\mu = 0.15$ slips; at $8^\\circ$, $\\mu = 0.15$ locks; at $30^\\circ$, $\\mu = 0.5$ slips")]
+    return [("appendix", "$22.6^\\circ$, $\\mu = 0.45$ locks and $\\mu = 0.40$ slips; at $13.75^\\circ$, $\\mu = 0.5$ locks and $\\mu = 0.15$ slips; at $8^\\circ$, $\\mu = 0.15$ locks; at $30^\\circ$, $\\mu = 0.5$ slips")]
 
 
 @claim("runtime", "one FEA run: 443-898 s for the final ring's checks", "lattice-kit/data/study/derived_numbers.json",
@@ -332,10 +335,11 @@ def _():
     s = J("data/study/lubrication_regime.json")["summary"]
     b, p = s["contact_halfwidth_mm_range"], s["pmax_MPa_range"]
     assert s["cases_static_lambda_below_1"] == s["cases"]
-    return [("technical", f"$E^* = {s['E_star_GPa']:.2f}$~GPa; half-width {b[0]:.2f}--{b[1]:.2f}~mm, peak pressure {p[0]:.0f}--{p[1]:.0f}~MPa"),
-            ("technical", f"Over {s['cases']} combinations"),
-            ("technical", f"within {s['time_to_lambda1_s_max']:.2f}~s in every case, and after 1~s $\\lambda \\le {s['static_lambda_after_1s_max']:.2f}$"),
-            ("technical", f"in {s['cases'] - s['cases_sliding_lambda_below_1']} of the {s['cases']} cases ($\\lambda$ up to {s['sliding_lambda_max']:.1f})"),
+    return [("appendix", f"$E^* = {s['E_star_GPa']:.2f}$~GPa; half-width {b[0]:.2f}--{b[1]:.2f}~mm, peak pressure {p[0]:.0f}--{p[1]:.0f}~MPa"),
+            ("appendix", f"Over {s['cases']} combinations"),
+            ("technical", f"over {s['cases']} combinations"), ("technical", f"within {s['time_to_lambda1_s_max']:.2f}~s in every case"),
+            ("appendix", f"within {s['time_to_lambda1_s_max']:.2f}~s in every case, and after 1~s $\\lambda \\le {s['static_lambda_after_1s_max']:.2f}$"),
+            ("appendix", f"in {s['cases'] - s['cases_sliding_lambda_below_1']} of the {s['cases']} cases ($\\lambda$ up to {s['sliding_lambda_max']:.1f})"),
             ("talk", f"over {s['cases']} combinations"), ("talk", f"within {s['time_to_lambda1_s_max']:.2f} s")]
 
 
@@ -419,8 +423,8 @@ def _():
     f = {x["design"]: x for x in C("data/family_options.csv")}
     t = C("data/toggle_fea.csv")
     return [("comparison", f"would need $\\mu = {float(f['rubber_pad']['mu_needed_all_caps']):.1f}$"),
-            ("comparison", f"serves all {f['toggle_v30_p10_r5_L80']['lotion_served']} caps with lotion and down to $\\mu = {float(f['toggle_v30_p10_r5_L80']['mu_needed_all_caps']):.2f}$"),
-            ("comparison", f"FEA at {max(float(x['vm_peak_MPa']) for x in t):.1f}~MPa")]
+            ("appendix", f"serves all {f['toggle_v30_p10_r5_L80']['lotion_served']} caps with lotion and down to $\\mu = {float(f['toggle_v30_p10_r5_L80']['mu_needed_all_caps']):.2f}$"),
+            ("appendix", f"FEA at {max(float(x['vm_peak_MPa']) for x in t):.1f}~MPa")]
 
 
 # ------------------------------------------------------------------------------------------------ ablations

@@ -14,12 +14,11 @@ package; our setting is the opposite one, where the caps are given and the tool 
 
 \paragraph{Assistive openers.} The Makers Making Change Bottle Opener \citep{mmc2022bottle} is the closest open
 design: a flat printed part whose C-shaped body closes a toothed jaw when the hand squeezes it, offered in five
-sizes from 30 to 50~mm. Its design rationale sizes it with a rigid-hinge calculation. We rebuilt it in our own
-model (2D FEA of the part with the same 11 caps and limits) and it serves none of our caps: closing its 1~mm
-clearance alone takes about 23~N of squeeze. Rubber-pad grippers, the common commercial aid, need the pinch to
-supply all the friction force and serve none either (\cref{sec:comparison}). Both ask the hand to squeeze and
-turn at once; the cam ring takes the grip force from the turning push, which is what lets it work with lotion.
-What these openers can do that ours cannot is open caps of any size without a design step.
+sizes from 30 to 50~mm and sized by a rigid-hinge calculation. In our model of it (2D FEA of the part with the same
+11 caps and limits) closing its 1~mm clearance alone takes about 23~N of squeeze, and it serves none of our caps;
+rubber-pad grippers, the common commercial aid, serve none either (\cref{sec:comparison}). Both ask the hand to
+squeeze and turn at once; the cam ring takes the grip force from the turning push. What these openers can do that
+ours cannot is open caps of any size without a design step.
 
 \paragraph{Computationally designed grippers and assistive devices.} \citet{wolniakowski2017gripper} optimize the
 finger geometry and mechanism parameters of a parallel robot gripper for a given object and task with dynamic grasp
@@ -40,9 +39,8 @@ of a printed lobe on a cap with lotion on it, and no study measures it. \citet{s
 kinetic friction of printed PLA and PETG on steel, dry and with engine oil, and find the oil lowers static friction;
 \citet{ptak2023polymer} test polymer-on-polymer pairs on an inclined plane and find that a lubricant can raise
 static friction instead. We take our range of 0.10--0.22 from their oiled and lubricated data (dry printed PLA reaches 0.30) and design for its low end rather than a
-single value. To decide which of their regimes applies to a lotion-covered cap, we use the squeeze-film and
-elastohydrodynamic film formulas collected by \citet{hamrock1991lubrication}; they show the lotion is squeezed to
-below the surface roughness within a second, so the lock runs in boundary friction (\cref{sec:sim2real}).
+single value. The squeeze-film and elastohydrodynamic film formulas collected by \citet{hamrock1991lubrication}
+tell us which of their regimes applies to a lotion-covered cap (\cref{sec:sim2real}).
 
 \paragraph{Simulation.} We solve 2D plane-stress contact between a printed lobe and a cap with DOLFINx
 \citep{baratta2023dolfinx}. Earlier in the project we also used the asymptotic numerical method for inverse elastic

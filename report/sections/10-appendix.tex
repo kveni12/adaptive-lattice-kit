@@ -1,0 +1,106 @@
+\appendix
+\section{Supplementary material}
+\label{sec:appendix}
+
+\subsection{Verification of the contact FEA}
+\label{app:verification}
+\Cref{tab:verification} lists the checks of the FEA. The mesh changes $\tau_y$ by under
+1\,\%. Tripling the penalty lowered it by 6.8\,\%, which is why we size with a 1.1 contact margin.
+
+\begin{table}[!htb]
+  \centering
+  \caption{Verification of the contact FEA (one lobe at $13.75^\circ$, $r_o = 32$~mm unless stated).}
+  \label{tab:verification}
+  \small
+  \begin{tabular}{lll}
+    \toprule
+    Check & Result & Change \\
+    \midrule
+    mesh size 0.08 / 0.04 / 0.02~mm & $\tau_y$ = 1.573 / 1.563 / 1.576~N\,m & $<1\,\%$ \\
+    contact penalty $\times 3$ & $\tau_y$ lower & $-6.8\,\%$ \\
+    three lobes meshed instead of one & $\tau_y$ = 1.5731~N\,m, same as one lobe & 0\,\% \\
+    seating moment $\times 2$ & $\tau_y$ & $-0.4$\,\% \\
+    force ratio $T/N$ against $\tan\alpha$ & 0.2438 against 0.2447 & $-0.4\,\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+ The lock rule held in every test (\cref{fig:model-checks}, right): at
+$22.6^\circ$, $\mu = 0.45$ locks and $\mu = 0.40$ slips; at $13.75^\circ$, $\mu = 0.5$ locks and $\mu = 0.15$
+slips; at $8^\circ$, $\mu = 0.15$ locks; at $30^\circ$, $\mu = 0.5$ slips.
+
+\subsection{The friction regime under lotion}
+\label{app:friction}
+A friction coefficient is a property of two surfaces and whatever
+sits between them; no model we know predicts it for an unknown lotion on printed PLA without a measurement to
+calibrate it. What a simulation can settle is which regime the lock is in, and so which data apply. The lock is
+static, so there is no sliding to drag lotion into the contact; the only film is the lotion that the lobe's
+normal force squeezes out. We modelled the PLA lobe on a polypropylene cap as a Hertz line contact \citep{hamrock1991lubrication}
+($E^* = 1.17$~GPa; half-width 0.11--0.44~mm, peak pressure 8--31~MPa at 2--15~N/mm), the squeeze film by the
+Reynolds equation on the flattened strip, $t = (4\eta b^3/w)(h^{-2} - h_0^{-2})$ \citep[ch.~13]{hamrock1991lubrication}, and the film a lobe drags in
+while it slides into place by an isoviscous-elastic (soft-EHL) film estimate of the form collected by \citet[chs.~21 and 23]{hamrock1991lubrication}, whose constant we take as uncertain by $\pm50\,\%$. Over 432 combinations of load,
+contact radius, lotion viscosity (0.05--20~Pa\,s), engagement speed (1--20~mm/s) and composite roughness
+(1--10~\textmu m), the squeeze film is thinner than the roughness ($\lambda = h/\sigma < 1$) within 0.46~s in
+every case, and after 1~s $\lambda \le 0.68$. The film dragged in while the lobe slides into place is thicker than the roughness in 37 of the 432 cases ($\lambda$ up to 4.4), but once the lobe stops that film is squeezed out the same way. The lock is therefore held by boundary friction between touching
+asperities coated with the lotion's adsorbed oils and fatty compounds; the lotion's viscosity does not help. This
+is the regime of the boundary-lubricated polymer data behind our range of 0.10--0.22 \citep{stoimenov2024pla,ptak2023polymer}, so the simulation supports
+that range but cannot narrow it. We therefore also designed rings that do not depend on where in the range the
+real value lies (\cref{sec:results}).
+
+\subsection{Feasible designs}
+\label{app:gallery}
+Twelve feasible rings drawn uniformly from the design space of \cref{sec:design-space}, with the caps each
+serves with lotion: most serve one or two, which is why random sampling rarely finds a 7-cap ring.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/gallery.pdf}
+  \caption{Twelve feasible rings drawn uniformly from $\mathcal{X}$ (first lobe set shown on its smallest cap),
+  with the caps each serves with lotion, most caps first.}
+  \label{fig:gallery}
+\end{figure}
+
+\subsection{The ring from an angle}
+\label{app:rings-iso}
+The ring of \cref{sec:results} seen from above at an angle, showing the two plates and the lobe bodies under them.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.32\linewidth]{figures/ring_search_lotion_h16_A_20_iso.png}\hfill
+  \includegraphics[width=0.32\linewidth]{figures/ring_search_lotion_h16_B_28_iso.png}\hfill
+  \includegraphics[width=0.32\linewidth]{figures/ring_search_lotion_h16_C_35_iso.png}
+  \caption{The ring of \cref{fig:rings} seen from above at an angle: set A on the 20~mm cap, B on the 28~mm cap
+  and C on the 35~mm cap.}
+  \label{fig:rings-iso}
+\end{figure}
+
+\subsection{Lobe height each cap needs}
+\label{app:constraints}
+For each cap, the lobe body height it needs with lotion against the height the cap allows; this is why C01 and
+C04--C06 are not served (\cref{sec:results}).
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/constraints.pdf}
+  \caption{Lobe body height each cap needs with lotion (load-bearing height plus the 1~mm lead-in) against its
+  limit, the cap height minus 1~mm and at most 16~mm. Served caps use their set's lobe count; the grey bars are
+  caps in no set, at 6 lobes.}
+  \label{fig:constraints}
+\end{figure}
+
+\subsection{Comparison chart}
+\label{app:comparison-chart}
+The numbers of \cref{tab:comparison} as a chart.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{figures/comparison.pdf}
+  \caption{Caps served with lotion (of 11) by each opener or method. Black: published opener; grey: baselines and
+  earlier searches; light blue: our GP-screened ring; blue: the exhaustive search on the contact law. Random sampling is the median of 20
+  seeds of 6,400 draws. FEA runs spent by each search are given on its bar.}
+  \label{fig:comparison}
+\end{figure}
+
+\subsection{Other opener types}
+\label{app:other}
+In closed-form models with the same limits, a toggle-lock clamp that closes two
+V-jaws with an over-centre link serves all 11 caps with lotion and down to $\mu = 0.08$, and its frame passes 2D
+FEA at 24.8~MPa. It does better than the cam ring with lotion because its grip force does not depend on friction
+through the lock rule. It needs the jaw opening set per container with a thumbwheel, a fine-motor step the cam ring
+avoids, and it has not been checked in 3D.

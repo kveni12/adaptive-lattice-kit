@@ -95,13 +95,6 @@ feasible designs drawn at random.
   \end{tabular}
 \end{table}
 
-\begin{figure}[!htb]
-  \centering
-  \includegraphics[width=\linewidth]{figures/gallery.pdf}
-  \caption{Twelve feasible rings drawn uniformly from $\mathcal{X}$ (first lobe set shown on its smallest cap),
-  with the caps each serves with lotion, most caps first.}
-  \label{fig:gallery}
-\end{figure}
 
 \subsection{Mapping to performance: simulation}
 \label{sec:simulation}
@@ -114,30 +107,10 @@ brings the lobe to the cap; the cap torque is then raised in steps. Each run ret
 slips, the ratio $T/N$, and the torque $\tau_y$ at which the von Mises stress first reaches the PLA yield stress of
 40~MPa. One run takes about 5--15~min on one core (443--898~s for the checks of the final ring).
 
-\paragraph{Verification.} \Cref{tab:verification} lists the checks of the FEA. The mesh changes $\tau_y$ by under
-1\,\%. Tripling the penalty lowered it by 6.8\,\%, which is why we size with a 1.1 contact margin.
-
-\begin{table}[!htb]
-  \centering
-  \caption{Verification of the contact FEA (one lobe at $13.75^\circ$, $r_o = 32$~mm unless stated).}
-  \label{tab:verification}
-  \small
-  \begin{tabular}{lll}
-    \toprule
-    Check & Result & Change \\
-    \midrule
-    mesh size 0.08 / 0.04 / 0.02~mm & $\tau_y$ = 1.573 / 1.563 / 1.576~N\,m & $<1\,\%$ \\
-    contact penalty $\times 3$ & $\tau_y$ lower & $-6.8\,\%$ \\
-    three lobes meshed instead of one & $\tau_y$ = 1.5731~N\,m, same as one lobe & 0\,\% \\
-    seating moment $\times 2$ & $\tau_y$ & $-0.4$\,\% \\
-    force ratio $T/N$ against $\tan\alpha$ & 0.2438 against 0.2447 & $-0.4\,\%$ \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
- The lock rule held in every test (\cref{fig:model-checks}, right): at
-$22.6^\circ$, $\mu = 0.45$ locks and $\mu = 0.40$ slips; at $13.75^\circ$, $\mu = 0.5$ locks and $\mu = 0.15$
-slips; at $8^\circ$, $\mu = 0.15$ locks; at $30^\circ$, $\mu = 0.5$ slips.
+\paragraph{Verification.} Refining the mesh from 0.08 to 0.02~mm changes $\tau_y$ by under 1\,\%, three lobes
+meshed together give the same $\tau_y$ as one, and the computed $T/N$ matches $\tan\alpha$ to 0.4\,\%. Tripling the
+contact penalty lowered $\tau_y$ by 6.8\,\%, which is why we size with a 1.1 contact margin. The lock rule held in
+every lock test (\cref{fig:model-checks}, right). \Cref{app:verification} gives the full table and the tests.
 
 \paragraph{Contact law.} The FEA is too slow to search with, so we fit a law to it. At the contact, a log
 spiral's radius of curvature is close to $D$, so the lobe and the cap form a line contact of effective radius
@@ -242,38 +215,24 @@ The gap of a ring on cap $i$ is the first-yield torque of the printed ring minus
 together with whether the printed ring locks at all. Nothing has been printed, so $\delta_i$ was not measured; we
 bound it with a sensitivity study on the FEA results of the ring we found. The margin of a cap is $m_i = \tau_{y,i}/\tau_i$, the FEA first-yield torque over the opening
 torque; it must stay above 1 for the cap to open without yielding the lobe, and the design asks for 1.5 plus the
-1.1 contact margin. We scaled $\tau_y$ or $\tau_i$ by each uncertain input and re-checked the lock rule. What the study covers:
-\begin{enumerate}[leftmargin=*,nosep]
-  \item \emph{Friction.} Our $\mu = 0.15$ with lotion is a proxy from published tests of printed PLA on steel, dry and oiled \citep{stoimenov2024pla}, and of
-        polymer pairs, dry and lubricated \citep{ptak2023polymer} (range 0.10--0.22); no lotion-on-PLA value was found. Below $\mu = \tan\alpha = 0.125$ (lock rule; about 0.13 by
-        the FEA force ratio of \cref{sec:results}) the lobes slip, whatever their strength.
-  \item \emph{Opening torque.} The caps' torques are planning values from a closures
-        dataset: half the midpoint of the SPI/PBI application torque in a supplier capping guide \citep{pbc2024torque}, interpolated by diameter (\texttt{cap\_torques.py}), with a high estimate about 1.5 times the mid one. We tried $\pm20\,\%$ and the high estimate.
-  \item \emph{Material.} Printed PLA's yield stress varies with print settings; we tried $-10$ and $-20\,\%$.
-  \item \emph{Print error.} $\pm0.3$~mm on the lobe body height (the load-bearing height changes by the same).
-  \item \emph{Model error.} The law at its worst residual on the runs at the ring's angle ($-9.3\,\%$).
-\end{enumerate}
-What the model leaves out:
-\begin{enumerate}[leftmargin=*,nosep]
-  \item bending of the lobe along its height (the FEA is 2D plane stress);
-  \item a cap wall that deforms (the cap is rigid);
-  \item printed layers and their weaker bonds (PLA is isotropic in the model);
-  \item wear and creep of the lobe face over repeated use.
-\end{enumerate}
-\Cref{sec:results} gives the margins.
+1.1 contact margin. We scaled $\tau_y$ or $\tau_i$ by each uncertain input and re-checked the lock rule. The study covers five inputs. \emph{Friction}: our $\mu = 0.15$ with lotion is a proxy from published tests of
+printed PLA on steel, dry and oiled \citep{stoimenov2024pla}, and of polymer pairs, dry and lubricated
+\citep{ptak2023polymer} (range 0.10--0.22); no lotion-on-PLA value was found, and below $\mu = \tan\alpha = 0.125$
+(lock rule; about 0.13 by the FEA force ratio of \cref{sec:results}) the lobes slip, whatever their strength.
+\emph{Opening torque}: the caps' torques are planning values from a closures dataset, half the midpoint of the
+SPI/PBI application torque in a supplier capping guide \citep{pbc2024torque}, interpolated by diameter
+(\texttt{cap\_torques.py}), with a high estimate about 1.5 times the mid one; we tried $\pm20\,\%$ and the high
+estimate. \emph{Material}: printed PLA's yield stress varies with print settings; we tried $-10$ and $-20\,\%$.
+\emph{Print error}: $\pm0.3$~mm on the lobe body height (the load-bearing height changes by the same).
+\emph{Model error}: the law at its worst residual on the runs at the ring's angle ($-9.3\,\%$). The model leaves
+out bending of the lobe along its height (the FEA is 2D plane stress), a cap wall that deforms (the cap is
+rigid), printed layers and their weaker bonds (PLA is isotropic in the model), and wear and creep of the lobe face
+over repeated use. \Cref{sec:results} gives the margins.
 
-\paragraph{Can the friction be simulated?} A friction coefficient is a property of two surfaces and whatever
-sits between them; no model we know predicts it for an unknown lotion on printed PLA without a measurement to
-calibrate it. What a simulation can settle is which regime the lock is in, and so which data apply. The lock is
-static, so there is no sliding to drag lotion into the contact; the only film is the lotion that the lobe's
-normal force squeezes out. We modelled the PLA lobe on a polypropylene cap as a Hertz line contact \citep{hamrock1991lubrication}
-($E^* = 1.17$~GPa; half-width 0.11--0.44~mm, peak pressure 8--31~MPa at 2--15~N/mm), the squeeze film by the
-Reynolds equation on the flattened strip, $t = (4\eta b^3/w)(h^{-2} - h_0^{-2})$ \citep[ch.~13]{hamrock1991lubrication}, and the film a lobe drags in
-while it slides into place by an isoviscous-elastic (soft-EHL) film estimate of the form collected by \citet[chs.~21 and 23]{hamrock1991lubrication}, whose constant we take as uncertain by $\pm50\,\%$. Over 432 combinations of load,
-contact radius, lotion viscosity (0.05--20~Pa\,s), engagement speed (1--20~mm/s) and composite roughness
-(1--10~\textmu m), the squeeze film is thinner than the roughness ($\lambda = h/\sigma < 1$) within 0.46~s in
-every case, and after 1~s $\lambda \le 0.68$. The film dragged in while the lobe slides into place is thicker than the roughness in 37 of the 432 cases ($\lambda$ up to 4.4), but once the lobe stops that film is squeezed out the same way. The lock is therefore held by boundary friction between touching
-asperities coated with the lotion's adsorbed oils and fatty compounds; the lotion's viscosity does not help. This
-is the regime of the boundary-lubricated polymer data behind our range of 0.10--0.22 \citep{stoimenov2024pla,ptak2023polymer}, so the simulation supports
-that range but cannot narrow it. We therefore also designed rings that do not depend on where in the range the
-real value lies (\cref{sec:results}).
+\paragraph{Can the friction be simulated?} No model predicts the friction of an unknown lotion on printed PLA
+without a measurement, but a simulation can settle which regime the static lock is in. A Hertz line-contact and
+squeeze-film model \citep{hamrock1991lubrication} over 432 combinations of load, lotion viscosity, engagement speed
+and roughness thins the lotion film below the surface roughness within 0.46~s in every case, so the lock is held by
+boundary friction: the regime of the polymer data behind our range of 0.10--0.22 \citep{stoimenov2024pla,ptak2023polymer}.
+The simulation supports that range but cannot narrow it, so we also designed rings that grip at its low end
+(\cref{sec:results}). \Cref{app:friction} gives the model.
