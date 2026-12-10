@@ -271,19 +271,21 @@ def _():
     return [("results", f"within ${lo}$ to $+{hi}\\,\\%$ of the FEA"), ("talk", f"within {lo} to +{hi} %")]
 
 
-@claim("dry", "dry rings: r_o 37 at 1.15-1.38x, r_o 28 at 1.25-1.42x, 11 of 11 lock; 4 lobes of 8.7 mm",
-       "lattice-kit/design_tool/out/{search_dry,dry_ro28}/", "lattice-kit/sim/twist_grip/cam_fea_check.py", "\"fea_check.json\")")
+@claim("dry", "dry ring at mu 0.30: r_o 31.5, 4 lobes of 11.9 mm for C01-C03 and 5 of 8.7 mm for C04-C11; FEA 11 of 11 lock, T/N 0.252-0.257, first yield 1.10-1.41x",
+       "lattice-kit/design_tool/out/search_dry/", "lattice-kit/sim/twist_grip/cam_fea_check.py", "\"fea_check.json\")")
 def _():
-    out = []
-    for d in ("search_dry", "dry_ro28"):
-        c = J(f"design_tool/out/{d}/fea_check.json")["cases"]
-        assert all(x["outcome"] == "lock" for x in c) and len(c) == 11
-        y = [x["yield_over_design"] for x in c]
-        out.append(("results", f"{min(y):.2f}--{max(y):.2f} times"))
     g = J("design_tool/out/search_dry/design.json")
-    s = g["lobe_sets"][0]
-    out.append(("results", f"one set of {s['n_lobes']} lobes of {s['lobe_h']:.1f}~mm on a {g['ro_mm']:.0f}~mm ring"))
-    return out
+    c = J("design_tool/out/search_dry/fea_check.json")["cases"]
+    assert g["mu"] == 0.30 and len(g["served"]) == 11 and len(c) == 11 and all(x["outcome"] == "lock" for x in c)
+    y = [x["yield_over_design"] for x in c]; r = [x["final_ratio"] for x in c]
+    A, B = g["lobe_sets"]
+    rng = lambda m: f"{m[0]}--{m[-1]}"  # noqa: E731
+    return [("intro", f"dry it is {g['mu']:.2f}"),
+            ("technical", f"dry ($\\mu = {g['mu']:.2f}$) $\\alpha = {math.degrees(math.atan(g['tan_alpha'])):.1f}^\\circ$"),
+            ("results", f"Dry ($\\mu = {g['mu']:.2f}$), the same search serves all {len(g['served'])} caps with two lobe sets on a {g['ro_mm']:.1f}~mm ring: "
+                        f"{A['n_lobes']} lobes of {A['lobe_h']:.1f}~mm for {rng(A['members'])} and {B['n_lobes']} lobes of {B['lobe_h']:.1f}~mm for {rng(B['members'])}"),
+            ("results", f"$T/N$ of {min(r):.3f}--{max(r):.3f} against $\\tan\\alpha = {g['tan_alpha']:.2f}$, and first yield at {min(y):.2f}--{max(y):.2f} times"),
+            ("conclusions", f"Dry ($\\mu = {g['mu']:.2f}$), it serves all {len(g['served'])}")]
 
 
 @claim("sens", "sensitivity margins (first-yield / opening torque)", "lattice-kit/data/study/sensitivity_h16.json",

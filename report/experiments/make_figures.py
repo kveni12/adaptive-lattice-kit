@@ -341,8 +341,7 @@ def fig_comparison():
 def fig_fea_check():
     fig, ax = figure((3.15, 2.9))
     for name, lab, c, mk in (("search_lotion_h16", "lotion ring (ours, 16 mm)", BLUE, "o"),
-                             ("search_dry", "dry ring, $r_o$ 37", GREY, "s"),
-                             ("dry_ro28", "dry ring, $r_o$ 28", GREY, "^")):
+                             ("search_dry", "dry ring ($\\mu$ 0.30, $r_o$ 31.5)", GREY, "s")):
         cs = json.load(open(os.path.join(KIT, "design_tool", "out", name, "fea_check.json")))["cases"]
         ax.plot([2 * k["R"] for k in cs], [k["yield_over_design"] for k in cs], mk, color=c,
                 ms=5 if c == BLUE else 4, label=lab, mfc=c if c == BLUE else "none", mew=0.9, zorder=3)

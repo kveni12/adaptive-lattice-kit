@@ -313,3 +313,16 @@ candidates vs 6,400 draws; mesh values 1.573 / 1.563 / 1.576), and the unmatched
 - Provenance now also reads the appendix; the main-text summaries (6.8 %, 0.4 %, 432 cases, 0.46 s) are checked too.
 - After: report 20 pages (main text and references to p. 16, appendix pp. 17-20), 0 FAIL / 0 WARN, abstract 143
   words, 21/21 sources local, no overfull boxes or undefined references; deck 0 FAIL / 0 WARN; provenance 27/27.
+
+## Twelfth check (Dec 9): dry friction from a published value
+
+- The dry friction 0.5 had no published source for PLA (data/friction_literature.csv: dry smooth PLA 0.15-0.35,
+  printed PLA on steel 0.20-0.30, Stoimenov et al. 2024). Now 0.30, the top of that range (MU in opener_designer.py).
+- Reran the dry search (profiles/search_dry.json, 16 mm plate gap as for the lotion ring): r_o 31.5 mm, set A 4 lobes
+  of 11.9 mm for C01-C03, set B 5 lobes of 8.7 mm for C04-C11; serves 11 of 11; 101,757 candidates.
+- Contact FEA of all 11 caps: all lock, T/N 0.252-0.257 against tan alpha 0.25, first yield 1.10-1.41x design torque.
+- The contact law is unchanged: the old mu 0.5 dry-ring runs are valid lobe-strength data and stay in the fit
+  (moved to out/dry_mu050/); the new dry check is held out like the friction-robust ring. Coefficients and the
+  1.8 % rms reproduce. The second old dry ring (r_o 28, mu 0.5) is dropped from the report and Fig. 6a.
+- Report text (intro, 4.1, 5, 8), Fig. 6a, the slide FEA figure, provenance claim and REPRODUCE.md updated.
+- After: report 20 pages 0 FAIL / 0 WARN; deck 0 FAIL / 0 WARN, notes 9:30; provenance 27/27 PASS.

@@ -29,8 +29,8 @@ and height $h_i$ (10--22~mm). The other quantities the tool needs are not estima
 by a formula or a published source. Each cap's opening torque $\tau_i$ is estimated from its diameter by
 interpolating a supplier capping guide's torque table \citep{pbc2024torque} (0.40--1.16~N\,m here; a measured
 torque can replace it). The lobe-on-cap friction $\mu$ is 0.15 with lotion, taken from published friction data for
-printed and lubricated polymers \citep{stoimenov2024pla,ptak2023polymer}; the dry case, a secondary check, assumes
-0.5. The push limit $F_{\max} = 22.2$~N is the Arthritis Foundation's 5.0~lbf guideline \citep[p.~7]{af2024bottles}.
+printed and lubricated polymers \citep{stoimenov2024pla,ptak2023polymer}; dry it is 0.30, the top of the
+range measured for printed PLA \citep{stoimenov2024pla}. The push limit $F_{\max} = 22.2$~N is the Arthritis Foundation's 5.0~lbf guideline \citep[p.~7]{af2024bottles}.
 So a cap is $c_i = (d_i, h_i, \tau_i(d_i))$. The output is a ring design (pivot-circle radius, lobe sets with
 their caps, lobe counts and heights), the list of caps served with the push each needs, STEP and STL files of the
 plates and lobes, and a contact-FEA check of every served cap.

@@ -44,7 +44,8 @@ ROOT = os.path.normpath(os.path.join(HERE, ".."))
 sys.path.insert(0, os.path.join(ROOT, "sim", "twist_grip"))
 import cam_geom as cg  # noqa: E402
 
-MU = {"dry": 0.5, "lotion": 0.15}
+MU = {"dry": 0.30, "lotion": 0.15}   # dry: top of printed PLA on steel, static 0.20-0.30 (Stoimenov et al. 2024);
+                                    # lotion: 0.10-0.22 oiled/lubricated polymers (Stoimenov 2024; Ptak 2023), data/friction_literature.csv
 LOCK_MARGIN = 1.2           # tan(alpha) = mu / 1.2 (FEA case 4 locked at 94 % of mu, so keep some margin)
 MAX_ROT_DEG = 130.0         # largest lobe swing cam_geom builds cleanly (default ring: 121 deg)
 SF_TORQUE = 1.5
@@ -108,8 +109,8 @@ def contact_data():
             if r["outcome"] == "lock" and r["f"]:
                 pts.append((float(r["alpha"]), float(r["R"]), float(r["ro"]), float(r["f"])))
     for fn in sorted(glob.glob(os.path.join(HERE, "out", "*", "fea_check.json"))):   # checks of designer rings
-        if os.path.basename(os.path.dirname(fn)).startswith("robust_mu_"):
-            continue   # held-out checks of the friction-robust rings, made after the law was fixed
+        if os.path.basename(os.path.dirname(fn)).startswith(("robust_mu_", "search_dry")):
+            continue   # held-out checks (friction-robust rings, dry ring at mu 0.30), made after the law was fixed
         for c in json.load(open(fn))["cases"]:
             if c.get("outcome") != "lock" or not c.get("torque_at_first_yield_Nm"):
                 continue

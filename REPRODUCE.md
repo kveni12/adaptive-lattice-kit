@@ -50,6 +50,7 @@ Run from `lattice-kit/`, with `PY=../../fenicsx-sim/env/bin/python`:
 | command | result | time |
 |---|---|---|
 | `$PY design_tool/opener_designer.py design_tool/profiles/search_lotion_h16.json` | the final ring: exhaustive search over 6,397 candidates, `design_tool/out/search_lotion_h16/design.json` | about 70 s |
+| `$PY design_tool/opener_designer.py design_tool/profiles/search_dry.json` | the dry ring (friction 0.30, top of the published dry-PLA range), `design_tool/out/search_dry/design.json` | about 4 min |
 | `$PY design_tool/study_search.py random` | random-sampling baseline, 20 seeds, `data/study/random_baseline.json` | about 5 min |
 | `$PY design_tool/study_search.py ablate` | ablations, `data/study/ablations.json` | about 10 min |
 | `$PY design_tool/study_search.py sensitivity` | sim-to-real sensitivity of the built ring, `data/study/sensitivity_h16.json` | about 1 min |
@@ -74,6 +75,7 @@ $PY cam_fea_check.py ../../design_tool/out/search_lotion_h16/design.json 4
 
 ```bash
 $PY cam_fea_check.py ../../design_tool/out/robust_mu_0.100/design.json 4
+$PY cam_fea_check.py ../../design_tool/out/search_dry/design.json 11      # dry ring, 11 caps, about 10 min
 ```
 
 Each writes `fea_check.json` next to the design (lock, T/N and torque at first yield for every served cap). One
