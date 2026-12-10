@@ -326,3 +326,29 @@ candidates vs 6,400 draws; mesh values 1.573 / 1.563 / 1.576), and the unmatched
   1.8 % rms reproduce. The second old dry ring (r_o 28, mu 0.5) is dropped from the report and Fig. 6a.
 - Report text (intro, 4.1, 5, 8), Fig. 6a, the slide FEA figure, provenance claim and REPRODUCE.md updated.
 - After: report 20 pages 0 FAIL / 0 WARN; deck 0 FAIL / 0 WARN, notes 9:30; provenance 27/27 PASS.
+
+## Thirteenth check (Dec 10): after the input/output wording and the dry rerun
+
+**Verdict: ready.** No FAIL or WARN in the deck, report or sources; nothing open from earlier checks.
+
+| Check | Result |
+|---|---|
+| Deck (check_deck, 10 min) | 22 slides (13 main, 9 backup); notes 9:30; 0 FAIL, 0 WARN |
+| Report (check_report) | 20 pages; 9 sections in order; abstract 143 words; 10 equations, 1 algorithm, 16 figures; 0 FAIL, 0 WARN; no overfull boxes or undefined refs |
+| Sources | 21 cited keys, all with BibTeX entries, all downloaded locally |
+| Provenance | 27 of 27 claims match their data files (incl. the new dry claim) |
+| Talk vs report numbers | 4 on slides not in report: Giordani pp. 68-69 and two reference IDs (patent, NASA RP number); expected |
+| Numbers not in data | ranges' upper bounds read as negatives, paper/page IDs, PLA E 2900 MPa, DOLFINx 0.9: all false alarms, as before |
+
+New since the twelfth check:
+- Dry friction 0.30 traced to the source: Stoimenov et al. 2024, conclusion p. 104: dry PLA on steel 9 N static
+  friction at 30 N load (mu 0.30), falling about to 0.20 at 70 N. Intro now cites p. 104.
+- Dry text read on the rendered pages: intro (p. 2), alpha 14.0 deg (p. 5), dry ring 31.5 mm with sets A/B (p. 9),
+  dry FEA 11/11 lock, T/N 0.252-0.257, yield 1.10-1.41x (p. 10), conclusions (p. 13). No leftover mu 0.5, r_o 37 or
+  22.6 deg dry text outside the appendix lock-rule tests (which are angle/friction tests, still valid).
+- Input/output: caps (d, h) are the only user input; torque from diameter (PBC table), friction from published data,
+  push limit from the Arthritis Foundation, in the report intro and slide 3 notes.
+
+Not checked: the deck could not be rendered to images here (no Keynote/LibreOffice); slide 3's flow-box text
+("Fixed: torque from diameter, friction, push limit", 20 pt in a 3.68 x 1.2 in box with wrap) fits two lines by size,
+but flip through slide 3 once in PowerPoint.

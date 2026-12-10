@@ -63,9 +63,9 @@
    "n": 3,
    "title": "Problem statement: input and output",
    "backup": false,
-   "words": 19,
+   "words": 22,
    "lines": 0,
-   "min_pt": 24.0,
+   "min_pt": 20.0,
    "pictures": [
     {
      "name": "Picture 3",
@@ -79,7 +79,7 @@
     }
    ],
    "videos": 0,
-   "notes_words": 110,
+   "notes_words": 114,
    "items": [
     "problem",
     "input-output"
@@ -558,7 +558,7 @@
   ]
  },
  "problems": [],
- "notes_seconds": 568,
+ "notes_seconds": 570,
  "main_slides": 13,
  "backup_slides": 9,
  "pseudocode_slides": [
