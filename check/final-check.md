@@ -349,6 +349,8 @@ New since the twelfth check:
 - Input/output: caps (d, h) are the only user input; torque from diameter (PBC table), friction from published data,
   push limit from the Arthritis Foundation, in the report intro and slide 3 notes.
 
-Not checked: the deck could not be rendered to images here (no Keynote/LibreOffice); slide 3's flow-box text
-("Fixed: torque from diameter, friction, push limit", 20 pt in a 3.68 x 1.2 in box with wrap) fits two lines by size,
-but flip through slide 3 once in PowerPoint.
+Slide text fit (closes the item left open above): Keynote and PowerPoint are installed but did not answer
+scripting (AppleEvent timeouts), so the deck still cannot be rendered to images here. Instead check/text_fit.py lays
+out every text box on all 22 slides with Arial metrics: 0 overflow. Slide 3's "Fixed: torque from diameter, friction,
+push limit" wraps to 2 lines, 48 pt of the box's 81 pt. Figures and layout were looked at in earlier checks and the
+only slide content changed since is text on slide 3 and the backup FEA-check figure (rendered and read as PNG).
