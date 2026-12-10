@@ -4,6 +4,7 @@ members: Krishna Parvataneni, Kathleen Zhang
 course: 6.4420 / 6.8420 Computational Design and Fabrication
 date: December 10, 2026
 figure: figures/ring_search_lotion_h16_B_28_iso.png
+title_notes: (Krishna) Hi everyone, I'm Krishna. Kathleen and I built a computational design tool that takes a person's cosmetic caps and automatically designs a custom opener: a ring of pivoting cam lobes.
 ---
 
 ## Motivation: lotion makes small caps hard to open
@@ -15,7 +16,7 @@ text:
 - Lotion on the cap: less friction
 - Openers today: squeeze and turn at once
 notes:
-(Krishna) Small twist caps on serums, lotions and jars are hard to open with weak or painful hands. In Giordani's 2019 study, 6 of 14 older women gave up on the hardest package (giordani2019 pp. 68-69). Lotion on the cap lowers friction. Today's aids are rubber pads or fixed jaws: the hand has to squeeze and turn at the same time, and a jaw fits one size. On the right are the 11 caps we design for, to scale: 15 to 35 mm, opening torque 0.40 to 1.16 N m. They are a planning set of typical sizes with torques interpolated from a closures dataset, not one person's measured shelf. Our opener is a ring of lobes: you push a lever, the lobes wedge onto the cap, and the push itself makes the grip.
+(Krishna) Small twist caps on serums, lotions and jars can be difficult to open, especially for people with weak or painful hands. In a 2019 study by Giordani, 6 out of 14 older women gave up opening the most difficult package. Lotion makes this even harder because it reduces friction. Most existing openers are rubber pads or fixed jaws, which still require you to squeeze and twist at the same time. On the right are our 11 representative caps, 15 to 35 millimeters in diameter, with estimated opening torques from 0.40 to 1.16 newton-meters. Our design works differently: you push a lever, which makes the lobes wedge against the cap. The harder you push, the tighter they grip.
 
 ## Problem statement: input and output
 items: problem, input-output
@@ -28,7 +29,7 @@ flow:
 - out: Ring: radius, lobe sets
 - out: STEP parts, FEA check
 notes:
-(Krishna) The input is a person's caps: diameter and height. The rest is fixed, not guessed by the user: opening torque is estimated from diameter with a supplier's torque table; friction is 0.15 with lotion, from published polymer data; and a push limit of 22.2 N at an 80 mm lever is the Arthritis Foundation's under 5 lbf (af2024bottles p. 7). We find the ring that serves the most caps: the lobes lock, do not yield at 1.5 times the opening torque, and the parts fit. Output: ring radius, lobe sets, STEP parts and an FEA check of every served cap. Our test case: 11 caps, 15 to 35 mm, with lotion, friction 0.15.
+(Krishna) The input is just the person's caps: each cap's diameter and height. Everything else is fixed, not guessed by the user. Each cap's opening torque is estimated from its diameter with a supplier's capping torque table. The friction between lobe and cap is 0.15 with lotion, from published data on printed and lubricated polymers. The push limit is 22.2 newtons at an 80-millimeter lever, the Arthritis Foundation's guideline of under 5 pounds. Our goal is one ring that serves as many caps as possible. A cap is served if the lobes lock without slipping, do not yield at 1.5 times its opening torque, stay within the push limit, and physically fit. The output is a printable CAD model and a simulation check of every served cap. We test on all 11 caps with lotion, at a friction of 0.15.
 
 ## State of the art: no opener grips by itself
 items: sota
@@ -40,14 +41,14 @@ table:
 | Park, Front. Bioeng. 2023 | Orthosis | Not a cap tool |
 | Bonney, SIAM Rev. 1998 | Cam spiral | Gives lock rule |
 notes:
-(Krishna) The closest open design is the Makers Making Change Bottle Opener (mmc2022bottle): a printed C-shaped jaw you squeeze, five sizes. No published opener reports caps served, so we scored it in our model: closing its 1 mm clearance alone takes about 23 N of squeeze, so it serves none of our 11 caps. Wolniakowski et al. 2017 optimize robot gripper fingers for an object with dynamic grasp simulation; Park and Park 2023 personalize a printed hand orthosis to each user, tested with ten stroke survivors. Like them we design for one person's objects, but our objects are a list of caps and the failure is contact yield of a printed lobe. The lobe shape comes from climbing cams (Jardine 1980 patent: constant contact angle; Bonney et al. 1998 derive the log spiral): it locks when tan alpha is below the friction coefficient.
+(Krishna) We couldn't find a published opener that does this. The closest open-source design is the Makers Making Change bottle opener, which uses a C-shaped jaw you squeeze. In our model, just closing its 1-millimeter gap takes about 23 newtons, already above our limit, so it serves none of our caps. Instead, we take inspiration from rock-climbing cams, which use a logarithmic spiral to wedge into cracks and create a self-locking grip.
 
 ## Design representation: a ring of lobe sets
 items: representation
 seconds: 50
 figure: figures/representation.png
 notes:
-(Krishna) One lobe is a log spiral about its pivot P on a circle of radius r_o. Its contact normal makes the same angle alpha with PC at every cap size, so the tangential-to-normal force ratio is tan alpha everywhere, and it locks if tan alpha is at most mu. We design at tan alpha = mu / 1.2: 7.1 degrees with lotion. So the angle is fixed by friction. A ring is then the pivot radius plus up to three lobe sets; each set serves a run of neighbouring caps with its own lobe count and height. Right: the three sets of the ring we found.
+(Krishna) Each lobe pivots around a point P and has a logarithmic spiral surface. This curve keeps the same contact angle, alpha, across different cap sizes. That angle decides whether the lobe locks or slips: it locks if the tangent of alpha is at most the friction coefficient. With a 1.2 safety factor and the lotion friction of 0.15, the contact angle is about 7.1 degrees. That leaves two main design choices: the pivot radius, and up to three lobe sets, each with its own lobe count and height. Our final design uses 4, 5 and 6 lobes.
 
 ## Design space: 4.28 million rings
 items: design-space
@@ -59,7 +60,7 @@ text:
 - Body height 6 to 16 mm
 - 4.28 M rings, 24.4 % feasible
 notes:
-(Krishna) Variables: pivot radius 28 to 38 mm in 0.5 mm steps; up to 3 sets, each a run of the caps sorted by size; 3 to 6 lobes per set; body height 6 to 16 mm. That is 4,281,816 raw designs. Constraints: lobe swing at most 130 degrees, lobes at least 1 mm apart on every cap, all sets' pivot holes at least 7.5 mm apart on one plate, posts clear of every set. 24.4 % of uniform samples are feasible. Here are 12 feasible ones drawn at random, with how many caps each serves with lotion: mostly 1 or 2.
+(Krishna) We explore pivot radii from 28 to 38 millimeters in half-millimeter steps, one to three lobe sets, 3 to 6 lobes per set, and body heights from 6 to 16 millimeters. That gives about 4.28 million possible designs. We enforce physical constraints on lobe rotation, spacing, pivot holes and spacer posts. Only 24.4 percent of randomly sampled designs pass these checks.
 
 ## Design to performance: FEA and a contact law
 items: mapping
@@ -71,7 +72,7 @@ flow:
 - out: Lobe height needed
 figure: figures/model_checks.png
 notes:
-(Krishna) The forward model is 2D plane-stress contact FEA in DOLFINx: a PLA lobe pinned at its pivot, a rigid cap, penalty contact with Coulomb friction. It gives lock or slip and the torque at first yield (40 MPa). Verified: mesh refinement within 1 %, three lobes meshed equal one lobe, T/N matches tan alpha to 0.4 %. One run takes 5 to 15 minutes, too slow to search. So we fit a line-contact law: force per mm at first yield = k times the effective radius of cap and lobe. Left: 281 FEA runs, 1.8 % rms error. Right: every lock test falls on the right side of tan alpha = mu.
+(Krishna) To evaluate a design, we need to know whether each lobe locks and how much load it carries before it permanently deforms. We use finite element analysis, or FEA, to simulate a PLA lobe pressing on a rigid cap, with friction. But each run takes 5 to 15 minutes, too slow for searching thousands of designs. So we used 281 FEA runs to fit a faster contact law based on Hertz line contact: it predicts how much load a lobe can carry from the curvature of the lobe and the cap. It matches the FEA with a 1.8 percent error, and takes microseconds instead of minutes.
 
 ## Performance objectives: caps served
 items: objectives
@@ -83,7 +84,7 @@ text:
 - No yield at 1.5 × torque
 - Push ≤ 22.2 N
 notes:
-(Krishna) Each lobe must carry N = 1.5 tau / (n R tan alpha). The law turns that into a lobe height. A cap is served if that height plus the 1 mm lead-in fits under the cap height minus 1 mm and under 16 mm. Objective, in order: most caps served, then fewest sets, then up to 1 mm spare height, then smallest ring. This plot is the final ring: blue bars are served caps, each under its black limit. C04 and C05 are 10 mm pump locks: even 6 lobes need more than the 9 mm they leave. C01 and C06 fit by height but would each need a set of their own, and a ring holds at most three sets on one plate.
+(Krishna) We use this contact law to compute how tall each lobe must be to withstand 1.5 times the cap's opening torque. We also add a 1-millimeter chamfer to guide the cap into place, and a 10 percent safety margin. A cap is served if the lobe height fits under the cap and within our 16-millimeter limit. On the right, blue caps are served and grey caps are not. Some caps don't have enough height, and others would need more lobe sets than one plate can hold.
 
 ## Inverse design: exhaustive search
 items: inverse-design
@@ -98,7 +99,7 @@ pseudocode:
   rank by caps, sets, spare height, ring size
   Output: best ring, STEP parts, 3D overlap check
 notes:
-(Kathleen) Most variables are discrete, there are no gradients and the law takes microseconds, so we enumerate. Two prunings keep it exact: stop adding lobes at the first count that collides, and keep a run only if its end caps are served. For lotion it ranks 6,397 candidates in 66 seconds on a laptop. Why search beats the sizing rules: the rules size each cap's lobes on their own and then group them greedily, giving 3 caps; the search chooses the ring radius, the grouping and the lobe counts together, so a larger ring lets more caps share a set: 7 caps. Then it builds the CAD and checks every lobe pose in 3D for overlaps with lobes, plates, posts and cap.
+(Kathleen) Now that we can evaluate designs quickly, we need the best combination. Since most variables are discrete, we use exhaustive search rather than a complicated optimizer. We try cap groupings and lobe counts, then combine up to three groups, making sure everything fits on one plate, and we skip combinations that cannot work. The search evaluates 6,397 candidates in 66 seconds on a laptop. The winning design is then turned into 3D CAD and checked for collisions.
 
 ## Results: 7 of 11 caps, checked by FEA
 items: results
@@ -109,7 +110,7 @@ text:
 - FEA: 7 of 7 lock
 - Yield at ≥ 1.16 × design torque
 notes:
-(Kathleen) The ring: pivot radius 38 mm; set A, 4 lobes of 15.4 mm for the 18 and 20 mm caps; set B, 5 lobes for 28 to 30 mm; set C, 6 lobes for 32 and 35 mm; the picture shows set B on the 28 mm cap. Together the three sets serve 7 of 11 with lotion, 0.99 mm spare height, push 9 to 21.7 N. We re-ran the contact FEA on every served cap: all 7 lock, first yield at 1.16 to 1.23 times design torque, law within 2 %.
+(Kathleen) Our final design has a 38-millimeter pivot radius and three lobe sets with 4, 5 and 6 lobes, for the smaller, middle and larger caps. With lotion, it serves 7 of our 11 caps, with 0.99 millimeters of spare height. The push ranges from 9 to 21.7 newtons, below our 22.2-newton limit. All 12 lobe poses pass the 3D collision checks. We also ran the full FEA on all 7 served caps: every one locks, the lobes first yield at 1.16 to 1.23 times the design torque, and the contact law is within 2 percent of the FEA.
 
 ## Results: random search and robustness
 items: results
@@ -117,7 +118,7 @@ seconds: 40
 figure: figures/convergence.png | Random search, 20 seeds
 figure: figures/sensitivity.png | Margin when inputs change
 notes:
-(Kathleen) Left: random sampling with the same budget, 20 seeds: median 6 caps, never 7. Right: sensitivity of the margin, first-yield over opening torque. Torque plus or minus 20 %, PLA 20 % weaker, 0.3 mm print error: every case still opens all 7 without yield. Friction is the cliff: at 0.13 nothing changes, at 0.12 every lobe slips.
+(Kathleen) We compared our method against random search over 20 random seeds. Random search reaches a median of 6 caps and never finds a 7-cap design. We also tested our assumptions: with opening torques 20 percent higher, PLA 20 percent weaker, or lobes 0.3 millimeters short from printing, all 7 caps still pass. Friction is our biggest limitation. At 0.13 the design still works, but at 0.12 the lobes slip. So measuring the friction between lotion and printed PLA is an important next step.
 
 ## Comparison: same caps, same limits
 items: comparison
@@ -129,7 +130,7 @@ text:
 - GP screen: 7, 32 FEA runs
 - Ours: 7, no FEA in search
 notes:
-(Kathleen) Same caps, same limits, same scoring. The MMC opener and a rubber pad serve none: the hand must squeeze hard enough for friction to carry the torque, and lotion cuts friction. Our earlier sizing rules serve 3. Bayesian optimization and an LLM proposer on the FEA reached 6 and 7 in their own models but 4 once the parts had to fit one plate and the lead-in was not load-bearing. A GP screen with those rules found a 7-cap ring with 32 FEA runs. The exhaustive search finds the same layout with no FEA at search time: the gain came from the right design space and a physical law, not a cleverer optimizer.
+(Kathleen) Here's how our approach compares with other methods, using the same caps and limits. The existing opener and a rubber pad serve zero caps. Our original sizing rules serve 3, and random search serves 6. Bayesian optimization and an LLM-based approach each serve 4. A Gaussian process screening method reaches 7, but needs 32 FEA runs. Our exhaustive search finds the same 7-cap result without running FEA during the search. This shows the value of a well-defined design space with a fast, physics-based model.
 
 ## Conclusions and future work
 items: conclusions, future-work
@@ -140,7 +141,7 @@ text:
 - Needs friction ≥ 0.13 (FEA; 0.125 rule)
 - Next: measure friction, print, test
 notes:
-(Kathleen) From a person's caps the tool designs a printable ring in about a minute; with lotion it serves 7 of 11 caps, against 3 for the rules and 6 for random search, and the FEA confirms all 7. Limits: nothing printed yet; friction 0.15 is an estimate, and below 0.13 by the FEA force ratio, 0.125 by the lock rule, the lobes slip; C04 and C05 need another opener type. Next: measure lotion friction on printed PLA, print the ring and test C02, C03 and C07 to C11 with a torque gauge, and add a TPU face as a design variable.
+(Kathleen) To wrap up, we built a tool that designs a printable cap opener in about a minute. With lotion, it serves 7 of 11 caps, compared with 3 for our original sizing rules and 6 for random search, and all 7 are confirmed by full FEA. Our biggest limitations: we haven't printed or tested the design yet, and our friction value comes from published data, not a measurement. Next we will measure lotion friction on printed PLA, print and test the opener with a torque gauge, and explore a flexible TPU gripping surface. Thank you! We're happy to take questions.
 
 # Backup
 

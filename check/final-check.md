@@ -366,3 +366,18 @@ only slide content changed since is text on slide 3 and the backup FEA-check fig
 3. Slide 10 notes said "1 mm spare height"; the value is 0.99 mm (ablations.json; the objective caps credit at 1 mm).
    Fixed. Slide 17 said "< roughness in 0.5 s"; report and notes say 0.46 s. Slide now says 0.46 s.
 After: report 20 pages 0 FAIL / 0 WARN; deck 0 FAIL / 0 WARN, notes 9:30; text fit 0 overflow; provenance 27/27.
+
+## Fifteenth check (Dec 10): speaker notes rewritten from the team's draft
+
+The team's spoken draft was put into the deck with every number corrected to the data:
+- slide 2 torques 0.40-1.16 N m (draft 0.4-1.2); slide 3 inputs are diameter and height only, torque from diameter,
+  friction 0.15 and push limit 22.2 N from published sources (draft listed torque and friction as user estimates);
+- slide 6 raw space about 4.28 million (4,281,816) and 24.4 % feasible (draft 1.41 million, 23.5 %, from before the
+  touching-runs fix);
+- slides 11-13 random search median 6 (draft 5);
+- slide 10 adds 0.99 mm spare and first yield 1.16-1.23 x design torque.
+Kept as checked: 23 N (MMC), 7.1 deg, 281 runs, 1.8 %, 6,397 in 66 s, 9-21.7 N, 12 collision-free poses, 0.13 / 0.12,
+BO 4, LLM 4, GP screen 7 with 32 FEA runs.
+Title slide notes added by presentation/add_title_notes.py (build_deck.py has no title notes).
+After: deck 0 FAIL / 0 WARN, notes 8:18; text fit 0 overflow; provenance 27/27 (talk fragments retargeted to the new
+wording); compare_numbers: no talk number missing from the report other than two reference IDs.

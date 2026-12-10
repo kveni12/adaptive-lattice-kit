@@ -122,6 +122,7 @@ cd report && tectonic main.tex
 
 ```bash
 $DOCS tools/build_deck.py presentation/outline.md presentation/deck.pptx
+$DOCS presentation/add_title_notes.py presentation/outline.md presentation/deck.pptx   # title-slide speaker notes
 ```
 
 `make_figures.py` writes `report/figures/*.pdf` and `make_slide_figs.py` writes `presentation/figures/*.png`,

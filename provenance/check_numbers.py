@@ -88,13 +88,13 @@ def _():
     d = [float(x["cap_d_mm"]) for x in r]; h = [float(x["cap_h_mm"]) for x in r]; t = [float(x["torque_est_nm"]) for x in r]
     return [("results", f"C01--C{len(r):02d}, {min(d):.0f}--{max(d):.0f}~mm diameter, {min(h):.0f}--{max(h):.0f}~mm tall"),
             ("results", f"({min(t):.2f}--{max(t):.2f}~N\\,m)"),
-            ("talk", f"{min(d):.0f} to {max(d):.0f} mm, opening torque {min(t):.2f} to {max(t):.2f} N m")]
+            ("talk", f"{min(d):.0f} to {max(d):.0f} millimeters in diameter, with estimated opening torques from {min(t):.2f} to {max(t):.2f} newton-meters")]
 
 
 @claim("push", "push limit 22.2 N = 5.0 lbf (Arthritis Foundation guide, p. 7)", "INPUT: af2024bottles p. 7",
        "lattice-kit/design_tool/opener_designer.py", "push_limit_N=22.2")
 def _():
-    return [("intro", f"5.0~lbf ({5.0 * 4.44822:.1f}~N)"), ("talk", f"push limit of {5.0 * 4.44822:.1f} N")]
+    return [("intro", f"5.0~lbf ({5.0 * 4.44822:.1f}~N)"), ("talk", f"push limit is {5.0 * 4.44822:.1f} newtons")]
 
 
 @claim("mu", "lotion friction 0.15 (range 0.10-0.22); tan(alpha) = mu / 1.2", "INPUT: lattice-kit/data/friction_literature.csv",
@@ -118,7 +118,7 @@ def _():
             ("technical", f"all {f['n']} FEA first-yield results"),
             ("technical", f"$\\alpha$ {f['alpha_range'][0]:.1f}--{f['alpha_range'][1]:.1f}$^\\circ$, $r_o$ {f['ro_range'][0]:.0f}--{f['ro_range'][1]:.0f}~mm"),
             ("technical", f"The rms error is {100 * f['rms']:.1f}\\,\\%"),
-            ("talk", f"{f['n']} FEA runs, {100 * f['rms']:.1f} % rms error")]
+            ("talk", f"{f['n']} FEA runs to fit"), ("talk", f"with a {100 * f['rms']:.1f} percent error")]
 
 
 @claim("ronly", "a fit in R alone: 8.2 % rms on 227 runs at the lotion angle, law 1.9 %", "lattice-kit/data/study/derived_numbers.json",
@@ -176,7 +176,7 @@ def _():
     assert ss.raw_space_size(nc) == r["raw_space_size"]
     return [("technical", f"{r['raw_space_size']:,} designs; of designs drawn uniformly from it, {100 * r['feasible_fraction']:.1f}\\,\\%"),
             ("talk", f"{r['raw_space_size'] / 1e6:.2f} million"),
-            ("talk", f"{r['raw_space_size']:,} raw designs"), ("talk", f"{100 * r['feasible_fraction']:.1f} % feasible"),
+            ("talk", f"about {r['raw_space_size'] / 1e6:.2f} million possible designs"), ("talk", f"{100 * r['feasible_fraction']:.1f} % feasible"),
             ("intro", f"{r['raw_space_size'] / 1e6:.2f} million raw designs")]
 
 
@@ -246,7 +246,7 @@ def _():
             ("conclusions", f"{np.median(fin):.0f} (median of {r['seeds']} seeds) for random"),
             ("comparison", f"& {np.median(fin):.0f} ({max(fin)}) & {r['budget']:,} &"),
             ("comparison", f"serves {np.median(fin):.0f} (median of {r['seeds']} seeds; {max(fin)} at best)"),
-            ("talk", f"median {np.median(fin):.0f} caps, never {max(fin) + 1}"),
+            ("talk", f"median of {np.median(fin):.0f} caps and never finds a {max(fin) + 1}-cap design"),
             ("talk", f"random {np.median(fin):.0f}")]
 
 
@@ -419,7 +419,7 @@ def _():
             ("comparison", f"about {round(lo, -1):.0f}--{round(hi, -1):.0f}~N"),
             ("comparison", mmc_gap_text()),
             ("comparison", f"jaw closing {v['closure_ratio_jaw_per_handle']:.2f}~mm per mm"),
-            ("talk", f"about {m['close_1mm_N']:.0f} N of squeeze")]
+            ("talk", f"takes about {m['close_1mm_N']:.0f} newtons")]
 
 
 @claim("families", "rubber pad needs mu 2.3; toggle clamp 11 of 11 down to mu 0.08, frame 24.8 MPa", "lattice-kit/data/family_options.csv, toggle_fea.csv",
