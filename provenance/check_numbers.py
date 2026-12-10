@@ -258,7 +258,10 @@ def _():
     tn = [x["final_ratio"] for x in c]; y = [x["yield_over_design"] for x in c]
     nl = sum(x["outcome"] == "lock" for x in c)
     return [("results", f"All {nl} lock, with $T/N$ of {min(tn):.3f}--{max(tn):.3f}"),
-            ("results", f"first yield at {min(y):.2f} to {max(y):.2f} times the design torque"),
+            ("results", f"first yield at {min(y):.3f} to {max(y):.3f} times the design torque"),
+            ("results", "that is {:.3f} to {:.3f} times the opening torque".format(
+                *(1.5 * f(x["torque_at_first_yield_Nm"] / x["design_torque_Nm"] for x in c) for f in (min, max)))),
+            ("talk", "1.16 × design torque"),
             ("abstract", f"FEA confirms all {nl} lock and yield only above {min(y):.2f} times"),
             ("talk", f"{nl} of {len(c)} lock"), ("talk", f"first yield 1.16 to {max(y):.2f} times")]
 

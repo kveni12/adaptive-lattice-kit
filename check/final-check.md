@@ -354,3 +354,15 @@ scripting (AppleEvent timeouts), so the deck still cannot be rendered to images 
 out every text box on all 22 slides with Arial metrics: 0 overflow. Slide 3's "Fixed: torque from diameter, friction,
 push limit" wraps to 2 lines, 48 pt of the box's 81 pt. Figures and layout were looked at in earlier checks and the
 only slide content changed since is text on slide 3 and the backup FEA-check figure (rendered and read as PNG).
+
+## Fourteenth check (Dec 10): reviewer's three rounding points
+
+1. Results 5 said "1.16 to 1.23 times the design torque, so at 1.73 to 1.85 times the opening torque": the two-decimal
+   ends do not multiply through (1.16 x 1.5 = 1.74). Raw ratios (first-yield torque / design torque, fea_check.json):
+   1.1546-1.2304, x1.5 = 1.732-1.846. Now printed as "1.155 to 1.230 times the design torque (1.5 tau), that is 1.732
+   to 1.846 times the opening torque"; provenance computes both from the raw torques.
+2. Results slide (10) said "Yield at >= 1.16 x torque" next to the 1.5 x opening-torque rule. Now "x design torque",
+   as on backup slide 16.
+3. Slide 10 notes said "1 mm spare height"; the value is 0.99 mm (ablations.json; the objective caps credit at 1 mm).
+   Fixed. Slide 17 said "< roughness in 0.5 s"; report and notes say 0.46 s. Slide now says 0.46 s.
+After: report 20 pages 0 FAIL / 0 WARN; deck 0 FAIL / 0 WARN, notes 9:30; text fit 0 overflow; provenance 27/27.
