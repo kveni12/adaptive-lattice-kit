@@ -135,7 +135,7 @@
   },
   {
    "n": 6,
-   "title": "Design space: 1.41 million rings",
+   "title": "Design space: 4.28 million rings",
    "backup": false,
    "words": 26,
    "lines": 4,
@@ -292,7 +292,7 @@
     }
    ],
    "videos": 0,
-   "notes_words": 62,
+   "notes_words": 59,
    "items": [
     "results"
    ],
@@ -558,7 +558,7 @@
   ]
  },
  "problems": [],
- "notes_seconds": 569,
+ "notes_seconds": 568,
  "main_slides": 13,
  "backup_slides": 9,
  "pseudocode_slides": [

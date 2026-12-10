@@ -265,3 +265,25 @@ The slide versions were redrawn from the same code. After the change: report 18 
 - **INCORRECT, fixed:** `raw_space_size` and `random_design` (study_search.py) required at least one left-out cap between two lobe sets, so the space excluded rings whose sets serve neighbouring caps, including the built ring (B = C07--C09, C = C10--C11). Count is now C(11+k, 2k) x 4^k summed over k = 1..3, x 21 radii = **4,281,816** (checked by brute force), and the sampler draws uniformly from it (k weighted by its share, then a uniform run layout).
 - Random baseline rerun (20 seeds x 6,400): feasible fraction 23.5 % -> **24.4 %**; final caps median 5 -> **6** (5 on 4 seeds, 6 on 16), still never 7; median reaches 4 at 46 draws, 5 at 220, 6 at about 2,605. Abstract, intro, technical, results, comparison table and text, conclusions, slides 5, 11, 12, 13 notes, convergence/comparison/gallery figures updated; derived_numbers.json regenerated (unchanged; it does not hold the random result).
 - After: report 0 FAIL / 0 WARN (18 pages), deck 0 FAIL / 0 WARN, provenance 27/27 PASS.
+
+## Ninth check (Dec 9): final check after the eighth-check fixes
+
+**Verdict:** ready to submit. Both eighth-check fixes are confirmed, and no new FAIL, WARN or INCORRECT turned up.
+Open: one nit (below). Not checked: slide images (Keynote not running, no LibreOffice).
+
+**Fixes confirmed**
+- Report p. 14: "our caps, 6--26~mm smaller than its 41~mm jaw, need about 140--630~N" (41 - 35 = 6, 41 - 15 = 26).
+- Raw space 4,281,816 (p. 6, slide 6 notes) and "4.28 million" (p. 2, slide 6 title); 24.4 % feasible (p. 6, slide 6).
+- Random baseline: median 6, best 6, 5 on 4 seeds and 6 on 16, never 7; the median reaches 4 / 5 / 6 at 46 / 220 / 2,605
+  draws (p. 11). Recomputed from random_baseline.json by `check/recompute_random.py`: all match.
+- Abstract, Table 3 ("6 (6)"), comparison text, conclusions, slide 12 bullet "random 6", slide 13 notes "6 for random
+  search": all consistent. The convergence, comparison and gallery figures are regenerated from the new data.
+- The gallery note "mostly 1 or 2" still holds (8 of 12 serve 1 cap, 2 serve 2, 2 serve 3).
+
+**Nit (minutes):** Fig. 10 labels the random bar "6 (max 6)", which is redundant now that the median equals the best;
+"6" alone, or "6 (20 seeds)", reads better. Optional.
+
+**Rules:** report 18 pages, abstract 143 words, 0 FAIL / 0 WARN, 21/21 sources local; deck 0 FAIL / 0 WARN, notes
+about 9:28; provenance 27/27 PASS. compare_numbers: every remaining pair is two distinct quantities (e.g. 6,397
+candidates vs 6,400 draws; mesh values 1.573 / 1.563 / 1.576), and the unmatched values are derived or cited
+(4.28 = 4,281,816 / 1e6; patent and report numbers).
