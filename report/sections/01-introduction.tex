@@ -18,17 +18,22 @@ on the spiral angle, the ring size, how the caps are split between interchangeab
 each set has; with lotion the angle must be shallow and the lobes are close to yielding, so these choices decide
 the outcome. Computation lets us check every choice against a contact model of the lobe instead of a hand rule.
 
-\paragraph{Problem.} Given a set of twist caps (diameter, height and opening torque), the friction coefficient
-$\mu$ between the lobe and the cap, and a push limit of 22.2~N at an 80~mm lever, find the cam ring (pivot-circle
-radius, up to three lobe sets, lobes per set and lobe heights) that serves the most caps, where a cap is served if
-the lobes lock on it and do not yield at 1.5 times its opening torque, the parts fit together on one plate pair,
-and the lobes fit under the cap height. The formal statement is \cref{eq:problem}.
+\paragraph{Problem.} Given a person's twist caps (diameter and height), find the cam ring (pivot-circle radius, up
+to three lobe sets, lobes per set and lobe heights) that serves the most caps, where a cap is served if the lobes
+lock on it and do not yield at 1.5 times its opening torque, the push on an 80~mm lever stays under 22.2~N, the
+parts fit together on one plate pair, and the lobes fit under the cap height. The formal statement is
+\cref{eq:problem}.
 
-\paragraph{Input and output.} The input is a list of caps $c_i = (d_i, h_i, \tau_i)$ with diameter
-$d_i$ (15--35~mm here), height $h_i$ (10--22~mm) and opening torque $\tau_i$ (0.40--1.16~N\,m; in this report a planning set, see \cref{sec:results}), the friction
-$\mu$ (0.15 with lotion, 0.5 dry) and the push limit $F_{\max} = 22.2$~N. The output is a ring design (pivot-circle
-radius, lobe sets with their caps, lobe counts and heights), the list of caps served with the push each needs,
-STEP and STL files of the plates and lobes, and a contact-FEA check of every served cap.
+\paragraph{Input and output.} The input is the person's list of caps, each with diameter $d_i$ (15--35~mm here)
+and height $h_i$ (10--22~mm). The other quantities the tool needs are not estimated by the user; they are fixed
+by a formula or a published source. Each cap's opening torque $\tau_i$ is estimated from its diameter by
+interpolating a supplier capping guide's torque table \citep{pbc2024torque} (0.40--1.16~N\,m here; a measured
+torque can replace it). The lobe-on-cap friction $\mu$ is 0.15 with lotion, taken from published friction data for
+printed and lubricated polymers \citep{stoimenov2024pla,ptak2023polymer}; the dry case, a secondary check, assumes
+0.5. The push limit $F_{\max} = 22.2$~N is the Arthritis Foundation's 5.0~lbf guideline \citep[p.~7]{af2024bottles}.
+So a cap is $c_i = (d_i, h_i, \tau_i(d_i))$. The output is a ring design (pivot-circle radius, lobe sets with
+their caps, lobe counts and heights), the list of caps served with the push each needs, STEP and STL files of the
+plates and lobes, and a contact-FEA check of every served cap.
 
 \paragraph{Contributions.}
 \begin{itemize}[leftmargin=*,nosep]

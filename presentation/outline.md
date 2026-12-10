@@ -22,13 +22,13 @@ items: problem, input-output
 seconds: 50
 math: \max_{x \in X}\; \#\{\mathrm{caps\ served}\} \quad \mathrm{s.t.}\quad \mathrm{lock},\ \mathrm{no\ yield\ at}\ 1.5\,\tau,\ F_{push} \leq 22.2\,\mathrm{N},\ \mathrm{parts\ fit}
 flow:
-- in: Caps: diameter, height, torque
-- in: Friction, push limit
+- in: Caps: diameter, height
+- in: Fixed: torque from diameter, friction, push limit
 - box: Contact law + exhaustive search
 - out: Ring: radius, lobe sets
 - out: STEP parts, FEA check
 notes:
-(Krishna) Given a person's caps - diameter, height and opening torque - the friction between lobe and cap, and a push limit of 22.2 N at an 80 mm lever (Arthritis Foundation guide, under 5 lbf, af2024bottles p. 7), find the ring that serves the most caps. Served means the lobes lock, they do not yield at 1.5 times the opening torque, the parts fit on one plate pair and the lobes fit under the cap. Output: the ring radius, lobe sets with counts and heights, printable STEP parts and an FEA check of every served cap. Our test case: 11 caps, 15 to 35 mm, with lotion, friction 0.15.
+(Krishna) The input is a person's caps: diameter and height. The rest is fixed, not guessed by the user: opening torque is estimated from diameter with a supplier's torque table; friction is 0.15 with lotion, from published polymer data; and a push limit of 22.2 N at an 80 mm lever is the Arthritis Foundation's under 5 lbf (af2024bottles p. 7). We find the ring that serves the most caps: the lobes lock, do not yield at 1.5 times the opening torque, and the parts fit. Output: ring radius, lobe sets, STEP parts and an FEA check of every served cap. Our test case: 11 caps, 15 to 35 mm, with lotion, friction 0.15.
 
 ## State of the art: no opener grips by itself
 items: sota
