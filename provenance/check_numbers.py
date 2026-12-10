@@ -164,7 +164,7 @@ def _():
     return [("technical", f"({r[0]}--{r[1]}~s for the checks of the final ring)")]
 
 
-@claim("space", "raw design space 1,413,720; 23.5 % feasible", "lattice-kit/data/study/random_baseline.json",
+@claim("space", "raw design space 4,281,816; 24.4 % feasible", "lattice-kit/data/study/random_baseline.json",
        "lattice-kit/design_tool/study_search.py", "def raw_space_size")
 def _():
     import study_search as ss
@@ -172,7 +172,9 @@ def _():
     nc = len([x for x in C("data/containers.csv") if x["torque_est_nm"]])
     assert ss.raw_space_size(nc) == r["raw_space_size"]
     return [("technical", f"{r['raw_space_size']:,} designs; of designs drawn uniformly from it, {100 * r['feasible_fraction']:.1f}\\,\\%"),
-            ("talk", f"{r['raw_space_size'] / 1e6:.2f} million")]
+            ("talk", f"{r['raw_space_size'] / 1e6:.2f} million"),
+            ("talk", f"{r['raw_space_size']:,} raw designs"), ("talk", f"{100 * r['feasible_fraction']:.1f} % feasible"),
+            ("intro", f"{r['raw_space_size'] / 1e6:.2f} million raw designs")]
 
 
 # ------------------------------------------------------------------------------------------------ search and ring
@@ -226,7 +228,7 @@ def _():
     return [("results", f"no overlap in any of the {len(a['rows'])} poses")]
 
 
-@claim("random", "random sampling: 20 seeds x 6,400; median 5, best 6, never 7; median 4 at 57, 5 at 1,060",
+@claim("random", "random sampling: 20 seeds x 6,400; median 6, best 6, never 7; median 4 at 46, 5 at 220, 6 at 2,605",
        "lattice-kit/data/study/random_baseline.json", "lattice-kit/design_tool/study_search.py", "def run_random")
 def _():
     r = J("data/study/random_baseline.json")
@@ -236,9 +238,13 @@ def _():
     assert all(e is None for e in r["evals_to_7"])
     return [("results", f"Over {r['seeds']} seeds and {r['budget']:,} draws each"),
             ("results", f"ends at 5 caps on {fin.count(5)} seeds and 6 on {fin.count(6)}, and never reaches 7"),
-            ("results", f"median reaches 4 caps after {at(4)} draws and 5 after about {at(5):,}"),
-            ("abstract", f"random sampling serves {np.median(fin):.0f} ({max(fin)} at best)"),
-            ("comparison", f"& {np.median(fin):.0f} ({max(fin)}) & {r['budget']:,} &")]
+            ("results", f"median reaches 4 caps after {at(4)} draws, 5 after {at(5)} and 6 after about {at(6):,}"),
+            ("abstract", f"random sampling serves {np.median(fin):.0f} (median of {r['seeds']} seeds)"),
+            ("conclusions", f"{np.median(fin):.0f} (median of {r['seeds']} seeds) for random"),
+            ("comparison", f"& {np.median(fin):.0f} ({max(fin)}) & {r['budget']:,} &"),
+            ("comparison", f"serves {np.median(fin):.0f} (median of {r['seeds']} seeds; {max(fin)} at best)"),
+            ("talk", f"median {np.median(fin):.0f} caps, never {max(fin) + 1}"),
+            ("talk", f"random {np.median(fin):.0f}")]
 
 
 # ------------------------------------------------------------------------------------------------ verification
@@ -385,7 +391,14 @@ def _():
     return [("comparison", f"(S6, $r_o = {d['ro_mm']:.1f}$~mm)")]
 
 
-@claim("mmc", "MMC opener: 3.2 N/mm, jaw 0.14 mm/mm, 23 N to close 1 mm, 140-630 N on our caps", "lattice-kit/design_tool/out/squeeze/validate.json, data/squeeze_poc_caps.csv",
+def mmc_gap_text():
+    import squeeze_opener as so
+    jaw = so.MMC40["cap_d"] + 2 * so.MMC40["clear"]             # jaw back diameter, mm
+    d = [float(r["d"]) for r in C("data/squeeze_poc_caps.csv") if r["design"] == "mmc40"]
+    return f"our caps, {jaw - max(d):.0f}--{jaw - min(d):.0f}~mm smaller than its {jaw:.0f}~mm jaw"
+
+
+@claim("mmc", "MMC opener: 3.2 N/mm, jaw 0.14 mm/mm, 23 N to close 1 mm, 140-630 N on our caps 6-26 mm smaller than its 41 mm jaw", "lattice-kit/design_tool/out/squeeze/validate.json, data/squeeze_poc_caps.csv",
        "lattice-kit/design_tool/squeeze_opener.py", "validate.json")
 def _():
     v = {x["size"]: x for x in J("design_tool/out/squeeze/validate.json")}[40]
@@ -395,6 +408,7 @@ def _():
             ("comparison", f"takes about {m['close_1mm_N']:.0f}~N of squeeze"),
             ("related", f"about {m['close_1mm_N']:.0f}~N of squeeze"),
             ("comparison", f"about {round(lo, -1):.0f}--{round(hi, -1):.0f}~N"),
+            ("comparison", mmc_gap_text()),
             ("comparison", f"jaw closing {v['closure_ratio_jaw_per_handle']:.2f}~mm per mm"),
             ("talk", f"about {m['close_1mm_N']:.0f} N of squeeze")]
 

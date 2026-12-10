@@ -27,7 +27,7 @@ FEA directly were re-scored with the plate rule and the 1~mm lead-in, which they
     Makers Making Change opener \citep{mmc2022bottle} & 0 & -- & -- \\
     rubber-pad gripper & 0 & -- & -- \\
     sizing rules (greedy, $r_o$ 32~mm) & 3 & 1 & 0 \\
-    random sampling, median of 20 seeds (best) & 5 (6) & 6,400 & 0 \\
+    random sampling, median of 20 seeds (best) & 6 (6) & 6,400 & 0 \\
     Bayesian optimization on a GP of the FEA & 4 & -- & 141 \\
     LLM proposing and critiquing designs & 4 & -- & 70 \\
     GP screen of layouts (S6) & 7 & 32,248 & 32 \\
@@ -39,8 +39,8 @@ FEA directly were re-scored with the plate rule and the 1~mm lead-in, which they
 \paragraph{Published openers.} No published opener reports how many caps of a given set it opens, so we scored
 them in our own model. The Makers Making Change opener \citep{mmc2022bottle} serves none of the caps in our model of
 it. Its C-shaped body is stiff (3.2~N per mm of handle travel), so closing the 1~mm clearance between
-jaw and cap takes about 23~N of squeeze, more than the limit, before any grip force is made; a cap 3--6~mm smaller
-than the jaw needs about 140--630~N. Our 2D FEA of the part also shows the jaw closing 0.14~mm per mm of squeeze, half the
+jaw and cap takes about 23~N of squeeze, more than the limit, before any grip force is made; our caps, 6--26~mm
+smaller than its 41~mm jaw, need about 140--630~N. Our 2D FEA of the part also shows the jaw closing 0.14~mm per mm of squeeze, half the
 0.29 of its rigid-hinge design calculation. A rubber-pad gripper, where the pinch must make all the friction
 force, would need $\mu = 2.3$ to serve all caps and serves none. The cause is the same for both: the hand must
 squeeze hard enough for friction to carry the torque, and lotion cuts friction. The cam ring turns the push into
@@ -49,7 +49,7 @@ one way: these openers need no design step and handle any cap in their size rang
 drink bottles, whose ribbed caps its teeth can bite.
 
 \paragraph{Same-budget baselines.} The sizing rules, our earlier greedy design (fixed $r_o = 32$~mm, caps split
-into bands, at most 5 lobes), serve 3. Random sampling with the same number of evaluations as the search serves 5
+into bands, at most 5 lobes), serve 3. Random sampling with the same number of evaluations as the search serves 6
 (median of 20 seeds; 6 at best). The search serves 7 because it is exhaustive over a space in which good designs
 are rare: 7-cap rings need the right ring radius, three cap runs that skip C01 and C04--C06, and the right lobe
 count on each, together.

@@ -49,7 +49,7 @@ figure: figures/representation.png
 notes:
 (Krishna) One lobe is a log spiral about its pivot P on a circle of radius r_o. Its contact normal makes the same angle alpha with PC at every cap size, so the tangential-to-normal force ratio is tan alpha everywhere, and it locks if tan alpha is at most mu. We design at tan alpha = mu / 1.2: 7.1 degrees with lotion. So the angle is fixed by friction. A ring is then the pivot radius plus up to three lobe sets; each set serves a run of neighbouring caps with its own lobe count and height. Right: the three sets of the ring we found.
 
-## Design space: 1.41 million rings
+## Design space: 4.28 million rings
 items: design-space
 seconds: 45
 figure: figures/gallery.png
@@ -57,9 +57,9 @@ text:
 - Radius 28 to 38 mm
 - 1 to 3 sets, 3 to 6 lobes
 - Body height 6 to 16 mm
-- 1.41 M rings, 23.5 % feasible
+- 4.28 M rings, 24.4 % feasible
 notes:
-(Krishna) Variables: pivot radius 28 to 38 mm in 0.5 mm steps; up to 3 sets, each a run of the caps sorted by size; 3 to 6 lobes per set; body height 6 to 16 mm. That is 1,413,720 raw designs. Constraints: lobe swing at most 130 degrees, lobes at least 1 mm apart on every cap, all sets' pivot holes at least 7.5 mm apart on one plate, posts clear of every set. 23.5 % of uniform samples are feasible. Here are 12 feasible ones drawn at random, with how many caps each serves with lotion: mostly 1 or 2.
+(Krishna) Variables: pivot radius 28 to 38 mm in 0.5 mm steps; up to 3 sets, each a run of the caps sorted by size; 3 to 6 lobes per set; body height 6 to 16 mm. That is 4,281,816 raw designs. Constraints: lobe swing at most 130 degrees, lobes at least 1 mm apart on every cap, all sets' pivot holes at least 7.5 mm apart on one plate, posts clear of every set. 24.4 % of uniform samples are feasible. Here are 12 feasible ones drawn at random, with how many caps each serves with lotion: mostly 1 or 2.
 
 ## Design to performance: FEA and a contact law
 items: mapping
@@ -117,14 +117,14 @@ seconds: 40
 figure: figures/convergence.png | Random search, 20 seeds
 figure: figures/sensitivity.png | Margin when inputs change
 notes:
-(Kathleen) Left: random sampling with the same budget, 20 seeds: median 5 caps, 6 at best, never 7. Right: sensitivity of the margin, first-yield over opening torque. Torque plus or minus 20 %, PLA 20 % weaker, 0.3 mm print error: every case still opens all 7 without yield. Friction is the cliff: at 0.13 nothing changes, at 0.12 every lobe slips.
+(Kathleen) Left: random sampling with the same budget, 20 seeds: median 6 caps, never 7. Right: sensitivity of the margin, first-yield over opening torque. Torque plus or minus 20 %, PLA 20 % weaker, 0.3 mm print error: every case still opens all 7 without yield. Friction is the cliff: at 0.13 nothing changes, at 0.12 every lobe slips.
 
 ## Comparison: same caps, same limits
 items: comparison
 seconds: 55
 figure: figures/comparison_slide.png
 text:
-- Sizing rules 3, random 5
+- Sizing rules 3, random 6
 - BO, LLM on FEA: 4
 - GP screen: 7, 32 FEA runs
 - Ours: 7, no FEA in search
@@ -140,7 +140,7 @@ text:
 - Needs friction ≥ 0.13 (FEA; 0.125 rule)
 - Next: measure friction, print, test
 notes:
-(Kathleen) From a person's caps the tool designs a printable ring in about a minute; with lotion it serves 7 of 11 caps, against 3 for the rules and 5 for random search, and the FEA confirms all 7. Limits: nothing printed yet; friction 0.15 is an estimate, and below 0.13 by the FEA force ratio, 0.125 by the lock rule, the lobes slip; C04 and C05 need another opener type. Next: measure lotion friction on printed PLA, print the ring and test C02, C03 and C07 to C11 with a torque gauge, and add a TPU face as a design variable.
+(Kathleen) From a person's caps the tool designs a printable ring in about a minute; with lotion it serves 7 of 11 caps, against 3 for the rules and 6 for random search, and the FEA confirms all 7. Limits: nothing printed yet; friction 0.15 is an estimate, and below 0.13 by the FEA force ratio, 0.125 by the lock rule, the lobes slip; C04 and C05 need another opener type. Next: measure lotion friction on printed PLA, print the ring and test C02, C03 and C07 to C11 with a torque gauge, and add a TPU face as a design variable.
 
 # Backup
 

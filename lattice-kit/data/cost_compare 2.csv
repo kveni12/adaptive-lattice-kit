@@ -1,0 +1,8 @@
+device,prints,mass_g,print_h,print_h_at_mmc_rate,material_usd,retail_usd,source
+"Designed ring, PLA lobes",1,58.8,2.34,6.1,1.8,,"our CAD volumes; time and cost estimated, not sliced"
+"Designed ring, TPU-tread lobes",1,60.4,2.68,6.2,1.88,,"as above + 1.6 g TPU tread (1 mm skin, upper-bound face length); 2nd plate"
+"Makers Making Change opener, 30 mm",1,37,3.78,3.8,1.14,,"MMC BOM (mass, time); our PLA price"
+"Makers Making Change opener, 35 mm",1,36,3.73,3.7,1.1,,"MMC BOM (mass, time); our PLA price"
+"Makers Making Change opener, 40 mm",1,36,3.77,3.8,1.1,,"MMC BOM (mass, time); our PLA price"
+"Makers Making Change opener, 45 mm",1,38,3.85,3.9,1.17,,"MMC BOM (mass, time); our PLA price"
+"Makers Making Change opener, 50 mm",1,39,4.02,4.0,1.2,,"MMC BOM (mass, time); our PLA price"

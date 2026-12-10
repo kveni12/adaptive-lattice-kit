@@ -102,19 +102,22 @@ class Scorer:
         return tot
 
 
+def runs_count(nc, k):
+    """Ways to pick k disjoint contiguous runs of nc sorted caps; runs may touch and caps may be left out."""
+    return math.comb(nc + k, 2 * k)
+
+
 def raw_space_size(nc, k_max=3, n_choices=4, n_ro=len(od.RO_GRID)):
     """Number of raw designs: ro values x (k disjoint contiguous runs of nc caps) x lobe counts."""
-    tot = 0
-    for k in range(1, k_max + 1):
-        runs = math.comb(nc + 1, 2 * k)          # choose 2k cut points among nc + 1 gaps (runs may be single caps)
-        tot += runs * n_choices ** k
-    return tot * n_ro
+    return n_ro * sum(runs_count(nc, k) * n_choices ** k for k in range(1, k_max + 1))
 
 
 def random_design(rng, nc):
-    k = int(rng.integers(1, od.MAX_SETS + 1))
-    cuts = sorted(rng.choice(nc + 1, size=2 * k, replace=False))
-    runs = [(int(cuts[2 * q]), int(cuts[2 * q + 1]) - 1, int(rng.choice(od.N_RANGE))) for q in range(k)]
+    """One design drawn uniformly from the raw space (every ro, run layout and lobe count equally likely)."""
+    w = np.array([runs_count(nc, k) * len(od.N_RANGE) ** k for k in range(1, od.MAX_SETS + 1)], float)
+    k = int(rng.choice(np.arange(1, od.MAX_SETS + 1), p=w / w.sum()))
+    s = sorted(rng.choice(nc + k, size=2 * k, replace=False))      # 2k of nc + k slots, then shift:
+    runs = [(int(s[2 * q]) - q, int(s[2 * q + 1]) - q - 1, int(rng.choice(od.N_RANGE))) for q in range(k)]
     return float(rng.choice(od.RO_GRID)), runs
 
 

@@ -1,0 +1,24 @@
+round 0: 1 designs, 3 FEA cases, 206 s
+round 0: 8 designs, 24 FEA cases, 1439 s
+  GP LOO rmse on log f: 0.018; length scales [1.35000000e+00 9.60000000e-01 3.89417108e+07 6.32000000e+00
+ 4.40000000e-01]
+round 1: 4 designs, 12 FEA cases, 603 s
+  best so far: design 10 h_req 7.18 mm, n 4, alpha 22.39, ro 36.64, t_band 6.86, w_web 5.45
+  GP LOO rmse on log f: 0.016; length scales [1.1900000e+00 1.0000000e+00 3.8579886e+07 2.0100000e+00 4.1000000e-01]
+round 2: 4 designs, 12 FEA cases, 609 s
+  best so far: design 10 h_req 7.18 mm, n 4, alpha 22.39, ro 36.64, t_band 6.86, w_web 5.45
+  GP LOO rmse on log f: 0.015; length scales [  1.25   1.07 143.74   0.74   0.48]
+round 3: 4 designs, 12 FEA cases, 1028 s
+  best so far: design 18 h_req 7.16 mm, n 4, alpha 22.60, ro 36.75, t_band 8.75, w_web 5.82
+  GP LOO rmse on log f: 0.013; length scales [1.66000000e+00 1.28000000e+00 1.35380898e+06 8.70000000e-01
+ 5.60000000e-01]
+round 4: 4 designs, 12 FEA cases, 636 s
+  best so far: design 18 h_req 7.16 mm, n 4, alpha 22.60, ro 36.75, t_band 8.75, w_web 5.82
+  GP LOO rmse on log f: 0.017; length scales [1.30000000e+00 6.20000000e-01 6.07959378e+06 6.30000000e-01
+ 4.30000000e-01]
+round 5: 4 designs, 12 FEA cases, 590 s
+  best so far: design 18 h_req 7.16 mm, n 4, alpha 22.60, ro 36.75, t_band 8.75, w_web 5.82
+  GP LOO rmse on log f: 0.016; length scales [1.30000000e+00 6.10000000e-01 7.08162978e+07 6.50000000e-01
+ 4.50000000e-01]
+round 6: 4 designs, 12 FEA cases, 600 s
+  best so far: design 18 h_req 7.16 mm, n 4, alpha 22.60, ro 36.75, t_band 8.75, w_web 5.82

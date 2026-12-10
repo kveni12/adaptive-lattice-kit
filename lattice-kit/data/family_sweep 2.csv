@@ -1,0 +1,104 @@
+family,design,dry_served,dry_caps,lotion_served,lotion_caps,dry_max_hand_force_N,lotion_max_hand_force_N,height_mm,fits_hand,mu_needed_all_caps,size_mm,params
+cone,cone_b3_x1_L40,3,C01 C02 C03,0,,21.4,,200.4,False,0.241,280.4,beta=3 L=40 n_cones=1
+cone,cone_b3_x1_L60,6,C01 C02 C03 C04 C05 C06,0,,19.8,,200.4,False,0.241,320.4,beta=3 L=60 n_cones=1
+cone,cone_b3_x1_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,0,,21.7,,200.4,False,0.241,360.4,beta=3 L=80 n_cones=1
+cone,cone_b3_x2_L40,3,C01 C02 C03,0,,21.4,,104.9,False,0.241,214.9,beta=3 L=40 n_cones=2
+cone,cone_b3_x2_L60,6,C01 C02 C03 C04 C05 C06,0,,19.8,,104.9,False,0.241,254.9,beta=3 L=60 n_cones=2
+cone,cone_b3_x2_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,0,,21.7,,104.9,False,0.241,294.9,beta=3 L=80 n_cones=2
+cone,cone_b3_x3_L40,3,C01 C02 C03,0,,21.4,,76.3,False,0.241,216.3,beta=3 L=40 n_cones=3
+cone,cone_b3_x3_L60,6,C01 C02 C03 C04 C05 C06,0,,19.8,,76.3,False,0.241,256.3,beta=3 L=60 n_cones=3
+cone,cone_b3_x3_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,0,,21.7,,76.3,False,0.241,296.3,beta=3 L=80 n_cones=3
+cone,cone_b5_x1_L40,3,C01 C02 C03,0,,21.4,,120.0,False,0.401,200.0,beta=5 L=40 n_cones=1
+cone,cone_b5_x1_L60,6,C01 C02 C03 C04 C05 C06,0,,19.8,,120.0,False,0.401,240.0,beta=5 L=60 n_cones=1
+cone,cone_b5_x1_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,0,,21.7,,120.0,False,0.401,280.0,beta=5 L=80 n_cones=1
+cone,cone_b5_x2_L40,3,C01 C02 C03,0,,21.4,,62.9,True,0.401,172.9,beta=5 L=40 n_cones=2
+cone,cone_b5_x2_L60,6,C01 C02 C03 C04 C05 C06,0,,19.8,,62.9,True,0.401,212.9,beta=5 L=60 n_cones=2
+cone,cone_b5_x2_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,0,,21.7,,62.9,True,0.401,252.9,beta=5 L=80 n_cones=2
+cone,cone_b5_x3_L40,3,C01 C02 C03,0,,21.4,,45.7,True,0.401,185.7,beta=5 L=40 n_cones=3
+cone,cone_b5_x3_L60,6,C01 C02 C03 C04 C05 C06,0,,19.8,,45.7,True,0.401,225.7,beta=5 L=60 n_cones=3
+cone,cone_b5_x3_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,0,,21.7,,45.7,True,0.401,265.7,beta=5 L=80 n_cones=3
+cone,cone_b8_x1_L40,0,,0,,,,74.7,False,0.641,154.7,beta=8 L=40 n_cones=1
+cone,cone_b8_x1_L60,0,,0,,,,74.7,False,0.641,194.7,beta=8 L=60 n_cones=1
+cone,cone_b8_x1_L80,0,,0,,,,74.7,False,0.641,234.7,beta=8 L=80 n_cones=1
+cone,cone_b8_x2_L40,0,,0,,,,39.1,True,0.641,149.1,beta=8 L=40 n_cones=2
+cone,cone_b8_x2_L60,0,,0,,,,39.1,True,0.641,189.1,beta=8 L=60 n_cones=2
+cone,cone_b8_x2_L80,0,,0,,,,39.1,True,0.641,229.1,beta=8 L=80 n_cones=2
+cone,cone_b8_x3_L40,0,,0,,,,28.5,True,0.641,168.5,beta=8 L=40 n_cones=3
+cone,cone_b8_x3_L60,0,,0,,,,28.5,True,0.641,208.5,beta=8 L=60 n_cones=3
+cone,cone_b8_x3_L80,0,,0,,,,28.5,True,0.641,248.5,beta=8 L=80 n_cones=3
+cone,cone_b10_x1_L40,0,,0,,,,59.5,True,0.799,139.5,beta=10 L=40 n_cones=1
+cone,cone_b10_x1_L60,0,,0,,,,59.5,True,0.799,179.5,beta=10 L=60 n_cones=1
+cone,cone_b10_x1_L80,0,,0,,,,59.5,True,0.799,219.5,beta=10 L=80 n_cones=1
+cone,cone_b10_x2_L40,0,,0,,,,31.2,True,0.799,141.2,beta=10 L=40 n_cones=2
+cone,cone_b10_x2_L60,0,,0,,,,31.2,True,0.799,181.2,beta=10 L=60 n_cones=2
+cone,cone_b10_x2_L80,0,,0,,,,31.2,True,0.799,221.2,beta=10 L=80 n_cones=2
+cone,cone_b10_x3_L40,0,,0,,,,22.7,True,0.799,162.7,beta=10 L=40 n_cones=3
+cone,cone_b10_x3_L60,0,,0,,,,22.7,True,0.799,202.7,beta=10 L=60 n_cones=3
+cone,cone_b10_x3_L80,0,,0,,,,22.7,True,0.799,242.7,beta=10 L=80 n_cones=3
+cone,cone_b15_x1_L40,0,,0,,,,39.2,True,1.191,119.2,beta=15 L=40 n_cones=1
+cone,cone_b15_x1_L60,0,,0,,,,39.2,True,1.191,159.2,beta=15 L=60 n_cones=1
+cone,cone_b15_x1_L80,0,,0,,,,39.2,True,1.191,199.2,beta=15 L=80 n_cones=1
+cone,cone_b15_x2_L40,0,,0,,,,20.5,True,1.191,130.5,beta=15 L=40 n_cones=2
+cone,cone_b15_x2_L60,0,,0,,,,20.5,True,1.191,170.5,beta=15 L=60 n_cones=2
+cone,cone_b15_x2_L80,0,,0,,,,20.5,True,1.191,210.5,beta=15 L=80 n_cones=2
+cone,cone_b15_x3_L40,0,,0,,,,14.9,True,1.191,154.9,beta=15 L=40 n_cones=3
+cone,cone_b15_x3_L60,0,,0,,,,14.9,True,1.191,194.9,beta=15 L=60 n_cones=3
+cone,cone_b15_x3_L80,0,,0,,,,14.9,True,1.191,234.9,beta=15 L=80 n_cones=3
+cone,cone_b20_x1_L40,0,,0,,,,28.8,True,1.574,108.8,beta=20 L=40 n_cones=1
+cone,cone_b20_x1_L60,0,,0,,,,28.8,True,1.574,148.8,beta=20 L=60 n_cones=1
+cone,cone_b20_x1_L80,0,,0,,,,28.8,True,1.574,188.8,beta=20 L=80 n_cones=1
+cone,cone_b20_x2_L40,0,,0,,,,15.1,True,1.574,125.1,beta=20 L=40 n_cones=2
+cone,cone_b20_x2_L60,0,,0,,,,15.1,True,1.574,165.1,beta=20 L=60 n_cones=2
+cone,cone_b20_x2_L80,0,,0,,,,15.1,True,1.574,205.1,beta=20 L=80 n_cones=2
+cone,cone_b20_x3_L40,0,,0,,,,11.0,True,1.574,151.0,beta=20 L=40 n_cones=3
+cone,cone_b20_x3_L60,0,,0,,,,11.0,True,1.574,191.0,beta=20 L=60 n_cones=3
+cone,cone_b20_x3_L80,0,,0,,,,11.0,True,1.574,231.0,beta=20 L=80 n_cones=3
+toggle,toggle_v30_p10_r3_L60,6,C01 C02 C03 C04 C05 C06,6,C01 C02 C03 C04 C05 C06,19.8,19.8,,,0.135,100.0,theta=30 psi=10 ratio=3 L=60 t=10.0 web=20.0
+toggle,toggle_v30_p10_r3_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,21.7,21.7,,,0.135,120.0,theta=30 psi=10 ratio=3 L=80 t=10.0 web=20.0
+toggle,toggle_v30_p10_r5_L60,6,C01 C02 C03 C04 C05 C06,6,C01 C02 C03 C04 C05 C06,19.8,19.8,,,0.081,100.0,theta=30 psi=10 ratio=5 L=60 t=10.0 web=20.0
+toggle,toggle_v30_p10_r5_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,21.7,21.7,,,0.081,120.0,theta=30 psi=10 ratio=5 L=80 t=10.0 web=20.0
+toggle,toggle_v30_p15_r3_L60,6,C01 C02 C03 C04 C05 C06,0,,19.8,,,,0.205,100.0,theta=30 psi=15 ratio=3 L=60 t=10.0 web=20.0
+toggle,toggle_v30_p15_r3_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,0,,21.7,,,,0.205,120.0,theta=30 psi=15 ratio=3 L=80 t=10.0 web=20.0
+toggle,toggle_v30_p15_r5_L60,6,C01 C02 C03 C04 C05 C06,6,C01 C02 C03 C04 C05 C06,19.8,19.8,,,0.124,100.0,theta=30 psi=15 ratio=5 L=60 t=10.0 web=20.0
+toggle,toggle_v30_p15_r5_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,21.7,21.7,,,0.124,120.0,theta=30 psi=15 ratio=5 L=80 t=10.0 web=20.0
+toggle,toggle_v30_p20_r3_L60,6,C01 C02 C03 C04 C05 C06,0,,19.8,,,,0.279,100.0,theta=30 psi=20 ratio=3 L=60 t=10.0 web=20.0
+toggle,toggle_v30_p20_r3_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,0,,21.7,,,,0.279,120.0,theta=30 psi=20 ratio=3 L=80 t=10.0 web=20.0
+toggle,toggle_v30_p20_r5_L60,6,C01 C02 C03 C04 C05 C06,4,C01 C02 C03 C04,19.8,21.5,,,0.168,100.0,theta=30 psi=20 ratio=5 L=60 t=10.0 web=20.0
+toggle,toggle_v30_p20_r5_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,4,C01 C02 C03 C04,21.7,21.5,,,0.168,120.0,theta=30 psi=20 ratio=5 L=80 t=10.0 web=20.0
+toggle,toggle_v45_p10_r3_L60,6,C01 C02 C03 C04 C05 C06,2,C01 C02,19.8,22.2,,,0.191,100.0,theta=45 psi=10 ratio=3 L=60 t=10.0 web=20.0
+toggle,toggle_v45_p10_r3_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,2,C01 C02,21.7,22.2,,,0.191,120.0,theta=45 psi=10 ratio=3 L=80 t=10.0 web=20.0
+toggle,toggle_v45_p10_r5_L60,6,C01 C02 C03 C04 C05 C06,6,C01 C02 C03 C04 C05 C06,19.8,19.8,,,0.115,100.0,theta=45 psi=10 ratio=5 L=60 t=10.0 web=20.0
+toggle,toggle_v45_p10_r5_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,21.7,21.7,,,0.115,120.0,theta=45 psi=10 ratio=5 L=80 t=10.0 web=20.0
+toggle,toggle_v45_p15_r3_L60,6,C01 C02 C03 C04 C05 C06,0,,19.8,,,,0.291,100.0,theta=45 psi=15 ratio=3 L=60 t=10.0 web=20.0
+toggle,toggle_v45_p15_r3_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,0,,21.7,,,,0.291,120.0,theta=45 psi=15 ratio=3 L=80 t=10.0 web=20.0
+toggle,toggle_v45_p15_r5_L60,6,C01 C02 C03 C04 C05 C06,3,C01 C02 C03,19.8,21.6,,,0.174,100.0,theta=45 psi=15 ratio=5 L=60 t=10.0 web=20.0
+toggle,toggle_v45_p15_r5_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,3,C01 C02 C03,21.7,21.6,,,0.174,120.0,theta=45 psi=15 ratio=5 L=80 t=10.0 web=20.0
+toggle,toggle_v45_p20_r3_L60,6,C01 C02 C03 C04 C05 C06,0,,19.8,,,,0.395,100.0,theta=45 psi=20 ratio=3 L=60 t=10.0 web=20.0
+toggle,toggle_v45_p20_r3_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,0,,21.7,,,,0.395,120.0,theta=45 psi=20 ratio=3 L=80 t=10.0 web=20.0
+toggle,toggle_v45_p20_r5_L60,6,C01 C02 C03 C04 C05 C06,0,,19.8,,,,0.237,100.0,theta=45 psi=20 ratio=5 L=60 t=10.0 web=20.0
+toggle,toggle_v45_p20_r5_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,0,,21.7,,,,0.237,120.0,theta=45 psi=20 ratio=5 L=80 t=10.0 web=20.0
+toggle,toggle_v60_p10_r3_L60,6,C01 C02 C03 C04 C05 C06,0,,19.8,,,,0.234,100.0,theta=60 psi=10 ratio=3 L=60 t=10.0 web=20.0
+toggle,toggle_v60_p10_r3_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,0,,21.7,,,,0.234,120.0,theta=60 psi=10 ratio=3 L=80 t=10.0 web=20.0
+toggle,toggle_v60_p10_r5_L60,6,C01 C02 C03 C04 C05 C06,6,C01 C02 C03 C04 C05 C06,19.8,20.1,,,0.141,100.0,theta=60 psi=10 ratio=5 L=60 t=10.0 web=20.0
+toggle,toggle_v60_p10_r5_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,21.7,21.7,,,0.141,120.0,theta=60 psi=10 ratio=5 L=80 t=10.0 web=20.0
+toggle,toggle_v60_p15_r3_L60,6,C01 C02 C03 C04 C05 C06,0,,19.8,,,,0.356,100.0,theta=60 psi=15 ratio=3 L=60 t=10.0 web=20.0
+toggle,toggle_v60_p15_r3_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,0,,21.7,,,,0.356,120.0,theta=60 psi=15 ratio=3 L=80 t=10.0 web=20.0
+toggle,toggle_v60_p15_r5_L60,6,C01 C02 C03 C04 C05 C06,0,,19.8,,,,0.214,100.0,theta=60 psi=15 ratio=5 L=60 t=10.0 web=20.0
+toggle,toggle_v60_p15_r5_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,0,,21.7,,,,0.214,120.0,theta=60 psi=15 ratio=5 L=80 t=10.0 web=20.0
+toggle,toggle_v60_p20_r3_L60,6,C01 C02 C03 C04 C05 C06,0,,20.8,,,,0.484,100.0,theta=60 psi=20 ratio=3 L=60 t=10.0 web=20.0
+toggle,toggle_v60_p20_r3_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,0,,21.7,,,,0.484,120.0,theta=60 psi=20 ratio=3 L=80 t=10.0 web=20.0
+toggle,toggle_v60_p20_r5_L60,6,C01 C02 C03 C04 C05 C06,0,,19.8,,,,0.29,100.0,theta=60 psi=20 ratio=5 L=60 t=10.0 web=20.0
+toggle,toggle_v60_p20_r5_L80,11,C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11,0,,21.7,,,,0.29,120.0,theta=60 psi=20 ratio=5 L=80 t=10.0 web=20.0
+rib_socket,socket_t1.5_f30_L60,2,C01 C04,2,C01 C04,16.3,16.3,,,,100.0,t=1.5 beta_f=30 L=60 h=10.0 rib_h=0.4
+rib_socket,socket_t1.5_f30_L80,4,C01 C04 C07 C11,4,C01 C04 C07 C11,21.7,21.7,,,,120.0,t=1.5 beta_f=30 L=80 h=10.0 rib_h=0.4
+rib_socket,socket_t1.5_f45_L60,2,C01 C04,2,C01 C04,16.3,16.3,,,,100.0,t=1.5 beta_f=45 L=60 h=10.0 rib_h=0.4
+rib_socket,socket_t1.5_f45_L80,4,C01 C04 C07 C11,4,C01 C04 C07 C11,21.7,21.7,,,,120.0,t=1.5 beta_f=45 L=80 h=10.0 rib_h=0.4
+rib_socket,socket_t2.5_f30_L60,2,C01 C04,2,C01 C04,16.3,16.3,,,,100.0,t=2.5 beta_f=30 L=60 h=10.0 rib_h=0.4
+rib_socket,socket_t2.5_f30_L80,4,C01 C04 C07 C11,4,C01 C04 C07 C11,21.7,21.7,,,,120.0,t=2.5 beta_f=30 L=80 h=10.0 rib_h=0.4
+rib_socket,socket_t2.5_f45_L60,2,C01 C04,2,C01 C04,16.3,16.3,,,,100.0,t=2.5 beta_f=45 L=60 h=10.0 rib_h=0.4
+rib_socket,socket_t2.5_f45_L80,4,C01 C04 C07 C11,4,C01 C04 C07 C11,21.7,21.7,,,,120.0,t=2.5 beta_f=45 L=80 h=10.0 rib_h=0.4
+rib_socket,socket_t4.0_f30_L60,2,C01 C04,2,C01 C04,16.3,16.3,,,,100.0,t=4.0 beta_f=30 L=60 h=10.0 rib_h=0.4
+rib_socket,socket_t4.0_f30_L80,4,C01 C04 C07 C11,4,C01 C04 C07 C11,21.7,21.7,,,,120.0,t=4.0 beta_f=30 L=80 h=10.0 rib_h=0.4
+rib_socket,socket_t4.0_f45_L60,2,C01 C04,2,C01 C04,16.3,16.3,,,,100.0,t=4.0 beta_f=45 L=60 h=10.0 rib_h=0.4
+rib_socket,socket_t4.0_f45_L80,4,C01 C04 C07 C11,4,C01 C04 C07 C11,21.7,21.7,,,,120.0,t=4.0 beta_f=45 L=80 h=10.0 rib_h=0.4
+rubber_pad,rubber_pad,0,,0,,,,,,2.302,0.0,

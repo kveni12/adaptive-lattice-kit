@@ -258,3 +258,10 @@ off the data, FEA-check axis trimmed, lock and slip regions shaded in the lock-r
 the sensitivity plot, the gallery ordered by caps served. Two captions updated (gallery order, shaded lock region).
 The slide versions were redrawn from the same code. After the change: report 18 pages, check_report 0 FAIL 0 WARN,
 21 of 21 sources local, 0 overfull or undefined; deck 0 FAIL 0 WARN, notes 9:29; provenance 27 of 27 PASS.
+
+## Eighth check (Dec 9): MMC gap wording and the raw design space
+
+- **INCORRECT, fixed:** 06-comparison.tex said "a cap 3--6 mm smaller than the jaw needs about 140--630 N". The MMC jaw is 41 mm across (40 mm cap + 2 x 0.5 mm clearance) and our caps are 15--35 mm, so they are 6--26 mm smaller. The 140--630 N (143.5 N for C11 dry, 634.5 N for C01 with lotion, `data/squeeze_poc_caps.csv`) and the 23 N (3.2 / 0.138) were already right. The gap now comes from data in the `mmc` provenance claim.
+- **INCORRECT, fixed:** `raw_space_size` and `random_design` (study_search.py) required at least one left-out cap between two lobe sets, so the space excluded rings whose sets serve neighbouring caps, including the built ring (B = C07--C09, C = C10--C11). Count is now C(11+k, 2k) x 4^k summed over k = 1..3, x 21 radii = **4,281,816** (checked by brute force), and the sampler draws uniformly from it (k weighted by its share, then a uniform run layout).
+- Random baseline rerun (20 seeds x 6,400): feasible fraction 23.5 % -> **24.4 %**; final caps median 5 -> **6** (5 on 4 seeds, 6 on 16), still never 7; median reaches 4 at 46 draws, 5 at 220, 6 at about 2,605. Abstract, intro, technical, results, comparison table and text, conclusions, slides 5, 11, 12, 13 notes, convergence/comparison/gallery figures updated; derived_numbers.json regenerated (unchanged; it does not hold the random result).
+- After: report 0 FAIL / 0 WARN (18 pages), deck 0 FAIL / 0 WARN, provenance 27/27 PASS.

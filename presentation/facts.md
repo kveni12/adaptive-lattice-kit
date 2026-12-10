@@ -15,7 +15,7 @@ Given a person's caps (diameter d_i, height h_i, opening torque tau_i), the fric
 ## Representation and design space (LK/design_tool/opener_designer.py, study_search.py)
 - alpha = atan(mu/1.2): lotion 7.125 deg, tan 0.125; dry 22.6 deg.
 - r_o in 28-38 mm step 0.5 (21 values); sets = contiguous runs of caps sorted by diameter, <= 3 sets, caps may be left out; 3-6 lobes per set; body height in the window.
-- Raw space 1,413,720 designs; 23.5 % feasible under uniform sampling (random_baseline.json).
+- Raw space 4,281,816 designs; 24.4 % feasible under uniform sampling (random_baseline.json).
 - Exhaustive search ranks 6,397 candidates in 66 s (ablations.json).
 
 ## Mapping

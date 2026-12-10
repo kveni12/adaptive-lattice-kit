@@ -1,0 +1,10 @@
+{"round": 4,
+ "critique": "Round 3 FEA: moving design 7's layout from ro 30.0 to 30.3 (design 8) raised f at R 17.5 from 13.38 to 13.54 and at R 9 from 11.69 to 11.79, enough to bring C10 in (10.9 vs 11 mm) and C02 in (14.9 vs 15): 7 of 11, the best so far (C01 | C02 | C07-C11). C03 is now the only cap within reach and misses by 0.2 mm (15.2 vs 15, about 1.3 % of f at R 10). The C06-for-C01 trade (design 9) gives 6, so the small-cap layout is the right one. Halving the web (design 10) cost 1.7 % at R 9 and nothing elsewhere, which dropped C02: the web matters only for the 4-lobe 18-24 mm set. I checked the remaining levers with the geometry check: no ring above ro 30.35 keeps 6 lobes on 28 mm caps, a lower alpha does not widen that window and costs more in tan(alpha) than the hand rule gains in f, and band and web are at their upper bounds. Eight caps (adding C03) is the ceiling for this cap list, since C04/C05 (9 mm limit) are out and C06 cannot join a 4-lobe set. Round 4 therefore squeezes the last fraction of a percent and maps how robust the 7-cap design is.",
+ "designs": [
+  {"x": {"alpha": 7.125, "ro": 30.35, "t_band": 8.0, "w_web": 6.0, "d1": 16.5, "d2": 26.0},
+   "why": "Top edge of the 6-lobe window. f rose about 0.3 % per 0.1 mm of ro at R 9 in round 3; tests whether the last 0.05 mm plus any nonlinearity closes C03's 1.3 % gap (8 caps), and keeps the 7."},
+  {"x": {"alpha": 7.125, "ro": 30.35, "t_band": 8.0, "w_web": 4.5, "d1": 16.5, "d2": 26.0},
+   "why": "Same ring, mid web. Round 3 only bracketed web 3 and 6; tests whether f at R 9-12 is monotone in web width or peaks in between (a wider web also stiffens the lobe, shifting where it yields)."},
+  {"x": {"alpha": 7.125, "ro": 30.15, "t_band": 8.0, "w_web": 6.0, "d1": 16.5, "d2": 26.0},
+   "why": "Middle of the ro window. Tests how robust the 7-cap design is to ring size: C10 and C02 each sit 0.1 mm from their limits, so this shows whether a printed ring a bit small still serves 7."}
+ ]}

@@ -1,0 +1,10 @@
+{"round": 1,
+ "critique": "The sizing-rule ring serves 4 of 11 with lotion, and all 4 come from the large-cap set (5 lobes, 12.3 mm). The small-cap set (15-24 mm) is the whole problem: at a 32 mm pivot circle only 3 lobes fit without overlapping, so each lobe carries 5/3 of the load and needs 20.6-22.3 mm of height on caps that allow 9-15 mm. The lobe angle is already at the lock limit, so there is nothing to gain there. Two levers are left: (1) a smaller pivot circle so a 4th lobe fits on small caps, and (2) splitting the caps into three sets, because a smaller pivot circle makes each lobe swing further and one set can no longer span 28-35 mm. Checking geometry by hand: ro 26 pushes the large set past 130 deg of swing; ro 30 loses the 4th lobe on small caps. ro 27-27.5 with splits at 20.5 and 29 mm is the window. The hand rule then predicts 8 caps (C02 C03 | C06 C07 C08 | C09 C10 C11), with C01 short by only 0.4 mm and C04/C05 (10 mm tall pump-locks) out of reach. The hand rule was calibrated at ro 32, and the dry search found that a smaller pivot circle lowers the force a lobe carries before yield, so the main risk is that the FEA takes back some of these caps.",
+ "designs": [
+  {"x": {"alpha": 7.125, "ro": 27.0, "t_band": 6.0, "w_web": 5.5, "d1": 20.5, "d2": 29.0},
+   "why": "Core hypothesis: smallest pivot circle that keeps the large set under 130 deg swing, three sets so 4/5/6 lobes fit. Web 5.5 mm because the dry search found a wider web raises the yield force per mm."},
+  {"x": {"alpha": 7.125, "ro": 27.5, "t_band": 8.0, "w_web": 6.0, "d1": 20.5, "d2": 29.0},
+   "why": "Same sets, maximum web and band. If the smaller ring costs strength, this is the most material I can put back; C01 is only 0.4 mm short, so a ~3 % gain in yield force would add it."},
+  {"x": {"alpha": 7.125, "ro": 27.0, "t_band": 4.0, "w_web": 3.0, "d1": 20.5, "d2": 29.0},
+   "why": "Deliberate contrast with design 1: thinnest web and band at the same pivot circle and sets. Tells me whether web width still matters at the 7 deg lotion angle before I spend more runs on it."}
+ ]}
