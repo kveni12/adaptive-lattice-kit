@@ -322,7 +322,9 @@ def fig_comparison():
     y = np.arange(len(rows))[::-1]
     ax.barh(y, [r[1] for r in rows], color=[col[r[3]] for r in rows], height=0.62)
     for yy, r in zip(y, rows):
-        lab = f"{r[1]:g}" if not r[0].startswith("random") else f"{r[1]:g} (max {max(rnd['final'])})"
+        lab = f"{r[1]:g}"
+        if r[0].startswith("random") and max(rnd["final"]) != r[1]:
+            lab += f" (max {max(rnd['final'])})"           # median of the seeds; show the best only when it differs
         if r[2]:
             lab += f",  {r[2]} FEA runs"
         ax.text(r[1] + 0.1, yy, lab, va="center", fontsize=9, weight="bold" if r[3] == "ours" else "normal")

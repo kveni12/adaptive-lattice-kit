@@ -50,7 +50,7 @@ Run from `lattice-kit/`, with `PY=../../fenicsx-sim/env/bin/python`:
 | command | result | time |
 |---|---|---|
 | `$PY design_tool/opener_designer.py design_tool/profiles/search_lotion_h16.json` | the final ring: exhaustive search over 6,397 candidates, `design_tool/out/search_lotion_h16/design.json` | about 70 s |
-| `$PY design_tool/study_search.py random` | random-sampling baseline, 20 seeds, `data/study/random_baseline.json` | about 2 min |
+| `$PY design_tool/study_search.py random` | random-sampling baseline, 20 seeds, `data/study/random_baseline.json` | about 5 min |
 | `$PY design_tool/study_search.py ablate` | ablations, `data/study/ablations.json` | about 10 min |
 | `$PY design_tool/study_search.py sensitivity` | sim-to-real sensitivity of the built ring, `data/study/sensitivity_h16.json` | about 1 min |
 | `$PY design_tool/friction_robust.py 0.10 --save` (also 0.08, 0.11, 0.125, 0.15, 0.18) | friction-robust rings, `data/study/robust_mu_*.json` | about 1 min each |

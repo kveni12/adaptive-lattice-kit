@@ -287,3 +287,17 @@ Open: one nit (below). Not checked: slide images (Keynote not running, no LibreO
 about 9:28; provenance 27/27 PASS. compare_numbers: every remaining pair is two distinct quantities (e.g. 6,397
 candidates vs 6,400 draws; mesh values 1.573 / 1.563 / 1.576), and the unmatched values are derived or cited
 (4.28 = 4,281,816 / 1e6; patent and report numbers).
+
+## Tenth check (Dec 9): number consistency sweep
+
+- Fixed the ninth-check nit: Fig. 10 now labels random sampling "6" (the "(max N)" note appears only when the best
+  differs from the median); the caption says it is the median of 20 seeds of 6,400 draws.
+- Sweep: `check/uncovered_numbers.py` lists every number in the report sections and talk outline that no provenance
+  claim checks. Each one was traced by hand: inputs and parameters (22.2 N, 80 mm, 1.5, 1.1, 16 mm, 28-38 mm, PLA
+  E and yield), repeats of checked values, citation facts (Giordani 6 of 14, AF 5.0 lbf, MMC 30-50 mm, PLA 0.30 dry),
+  or values recomputed here: 12 pivot holes (union of 4/5/6-lobe patterns), 21 radii, alpha 7.125 / 22.6 deg,
+  tan 13.75 deg = 0.2447, margins 1.16-1.23 x 1.5 = 1.73-1.85, sensitivity ranges (/1.2, /0.8, x0.8, x(1-0.093)),
+  0.14 / 0.29 = about half, ablation rows (table, text and talk table against ablations.json). No disagreement found.
+- Deck vs outline: same numbers, including the tables on slides 4 and 15.
+- Fixed: REPRODUCE.md gave the random baseline as "about 2 min"; it takes about 5 min (297 s).
+- After: report 18 pages 0 FAIL / 0 WARN; deck 0 FAIL / 0 WARN; provenance 27/27 PASS.

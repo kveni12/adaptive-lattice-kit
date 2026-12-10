@@ -686,10 +686,10 @@ File: figures/friction_robust.pdf Graphic file (type pdf)
 ) (sections/06-comparison [12]
 File: figures/comparison.pdf Graphic file (type pdf)
 <use figures/comparison.pdf>
- [13] [14]) (sections/07-ablations [15])
-(sections/08-conclusions) (sections/09-future-work [16]) (main.bbl [17])
-[18] (main.aux)
+ [13] [14]) (sections/07-ablations)
+(sections/08-conclusions [15]) (sections/09-future-work [16]) (main.bbl
+[17]) [18] (main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 361218CDD967FADDE840B085747395BF;2576.
  )
-Output written on main.xdv (18 pages, 107044 bytes).
+Output written on main.xdv (18 pages, 107112 bytes).
